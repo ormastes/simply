@@ -16,7 +16,14 @@ The new comparator accepts equivalent captures only with the same browser,
 font, stylesheet, route, viewport, HTML and image identities. A changed
 input or pixel result requires explicit review. Portable negative tests
 check byte corruption, duplicate receipt rows and environment mismatch.
-The initial comparison validates the saved baseline bytes; it does not
-claim an independently repeated browser run. Full independent replay,
-pinned CI provisioning, WCAG/keyboard/overflow and real product captures
-remain open. No runtime or install qualification is inferred.
+The independent full Firefox replay ran on revision 3918b2bde89567a327a261a542dcd55db1d31cd0.
+Its [replay receipt](../../test/site_visual_baseline_2026-12-08_full/replay-receipt.sdn)
+records a distinct capture time; the corresponding image bytes matched the saved
+baseline in every row. Comparator exit 0:
+`PASS: 382 equivalent site captures match exact baseline bytes`.
+The identical media is represented by the original baseline files rather
+than duplicated. This proves repeatability for the observed pinned browser,
+font and page inputs, not other browser/OS configurations.
+
+Pinned CI provisioning, full-page WCAG/keyboard/overflow and real product
+captures remain open. No runtime or install qualification is inferred.
