@@ -30,7 +30,7 @@ mkdir "$tmp/tools"
 : > "$tmp/ids"
 {
   printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>simply — Tools</title><link rel="stylesheet" href="glass.css"></head><body class="detail"><main><nav aria-label="Breadcrumb"><a href="index.html">Simply</a> / <a href="projects.html">Projects</a></nav><header class="hero"><h1>Tools</h1><p>Source-declared products and root CLI commands. Installed entrypoints, package compatibility and workflow captures require separate release receipts.</p></header>'
-  printf '<section class="card"><p>Source inventory: <a href="%s/tree/%s"><code>%s</code></a></p><div class="tblwrap"><table><tr><th>Tool</th><th>Kind</th><th>Source package identity</th><th>Qualification</th></tr>\n' "$repo" "$revision" "$revision"
+  printf '<section class="card"><p>Source inventory: <a href="%s/tree/%s"><code>%s</code></a></p><div class="tblwrap" role="region" tabindex="0" aria-label="Source tool inventory"><table><tr><th>Tool</th><th>Kind</th><th>Source package identity</th><th>Qualification</th></tr>\n' "$repo" "$revision" "$revision"
   while IFS="$tab" read -r id project kind package usage purpose entry qualification owner; do
     title=$id
     [ "$kind" != cli-command ] || title=${id#cli-}

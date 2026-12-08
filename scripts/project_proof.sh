@@ -82,8 +82,8 @@ render_detail() {
 {
   printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>simply — Project proofs</title><link rel="stylesheet" href="glass.css"></head><body>'
   printf '%s\n' '<header class="hero"><h1>Simple project propagation</h1><p>Immutable, offline proof receipts. Last-observed revisions aid discovery but never count as working evidence.</p>'
-  printf '<p>Compatibility baseline: <a href="%s/tree/%s">%s</a> (<a href="%s/commit/%s"><code>%s</code></a>, beta).</p></header>' "$release_repo" "$release_tag" "$release_tag" "$release_repo" "$release_commit" "$release_commit"
-  printf '%s\n' '<section class="card"><h2>Advertised projects</h2><div class="tblwrap"><table><tr><th>project</th><th>branch</th><th>project revision</th><th>proof</th><th>SSpec / test</th><th>last known</th><th>follow-up</th></tr>'
+  printf '<p>Compatibility baseline: <a href="%s/tree/%s">%s</a> (<a href="%s/commit/%s"><code>%s</code></a>, beta).</p></header><main>' "$release_repo" "$release_tag" "$release_tag" "$release_repo" "$release_commit" "$release_commit"
+  printf '%s\n' '<section class="card"><h2>Advertised projects</h2><div class="tblwrap" role="region" tabindex="0" aria-label="Advertised project proof records"><table><tr><th>project</th><th>branch</th><th>project revision</th><th>proof</th><th>SSpec / test</th><th>last known</th><th>follow-up</th></tr>'
   while IFS='|' read -r id repo branch caps; do
     case "$id" in ''|'#'*) continue;; esac
     proof="$receipts/$id.sdn"; state=unverified; commit='—'; evidence='—'; command='—'; checked='—'; follow='receipt required'; visibility=unknown; observation_ok=0
@@ -155,7 +155,7 @@ EOF
     render_detail
     printf '<tr><td><a href="projects/%s/">%s</a><br><small>%s · %s</small></td><td>%s</td><td>%s</td><td><span class="st st-%s">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>\n' "$id" "$id" "$caps" "$visibility" "$branch" "$commit" "$state" "$state" "$evidence" "$checked" "$follow_display"
   done < "$catalog"
-  printf '%s\n' '</table></div><footer>A project becomes verified only through a clean checkout, a pinned commit, the pinned Simple beta tag/commit, and an explicit successful test receipt. Observations are maintenance-time discovery metadata only. This page never queries GitHub or runs projects.</footer></section><p><a href="index.html">Capability dashboard</a></p></body></html>'
+  printf '%s\n' '</table></div><footer>A project becomes verified only through a clean checkout, a pinned commit, the pinned Simple beta tag/commit, and an explicit successful test receipt. Observations are maintenance-time discovery metadata only. This page never queries GitHub or runs projects.</footer></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
 } > "$tmp/projects.html"
 # Publish only validated catalog IDs. Retire exclusively previously generated
 # pages; never delete an unrelated manually authored directory or file.
