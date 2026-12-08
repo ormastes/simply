@@ -96,6 +96,12 @@ render_capture() {
        ! iso_epoch "$cap_checked" >/dev/null; then cap_valid=0; fi
     case "$cap_theme" in light|dark) ;; *) cap_valid=0;; esac
     case "$cap_kind" in rendered-pty-transcript|rendered-pty-screen) ;; *) cap_valid=0;; esac
+    if [ "$cap_kind" = rendered-pty-screen ]; then
+      for cap_key in producer_binary_sha256 headless_raw_sha256; do
+        if ! cap_value=$(one "$cap_receipt" "$cap_key") ||
+           ! printf '%s' "$cap_value" | grep -Eq '^[0-9a-f]{64}$'; then cap_valid=0; fi
+      done
+    fi
     case "$cap_artifact_kind" in built-executable|source-archive) ;; *) cap_valid=0;; esac
     case "$cap_fixture_kind" in
       repository) [ "$cap_fixture_digest" = not-applicable ] || cap_valid=0;;
@@ -133,10 +139,12 @@ render_capture() {
   fi
   printf '<p><strong>Executed source example</strong> · %s · %s · %s</p>\n' "$cap_platform" "$cap_producer" "$cap_checked"
   cap_caption='Rendered excerpt of actual PTY output, not an application GUI.'
+  cap_transcript_label='Full captured transcript'
   if [ "$cap_kind" = rendered-pty-screen ]; then
     cap_caption='Decoded actual terminal screen, not a simulated interface.'
+    cap_transcript_label='Headless checks and final terminal screen'
   fi
-  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>%s <a href="../../%s/workflow.txt">Full captured transcript</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_caption" "$cap_media"
+  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>%s <a href="../../%s/workflow.txt">%s</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_caption" "$cap_media" "$cap_transcript_label"
   if [ "$cap_fixture_kind" = synthetic ]; then
     printf '<p>Fixture: <a href="../../%s/fixture.spl.txt">%s (synthetic)</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$cap_media" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
   else
