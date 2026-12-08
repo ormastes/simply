@@ -21,6 +21,8 @@ on:
       - scripts/update_project_observations.sh
       - test/project_provenance_showcase_test.sh
       - test/tool_catalog_test.sh
+      - test/site_visual_compare_test.sh
+      - scripts/compare_site_visual.sh
       - test/collect_project_proof_test.sh
       - test/worktree_clean_guard_test.sh
       - test/03_system/project_proof/project_provenance_showcase_spec.spl
@@ -97,6 +99,7 @@ jobs:
         run: |
           sh test/project_provenance_showcase_test.sh
           sh test/tool_catalog_test.sh
+          sh test/site_visual_compare_test.sh
           sh test/collect_project_proof_test.sh
           sh test/worktree_clean_guard_test.sh
       - name: Attempt exact-beta executable SSpec
