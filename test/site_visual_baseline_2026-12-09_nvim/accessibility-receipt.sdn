@@ -1,0 +1,42 @@
+schema: "simply.site-accessibility/v1"
+source_revision: "7f27c9cd38053eef2c7b74c5bdb9474c68b4aacd"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+executed_probe_sha256: "325795f7fec1169d7384b80d6bc446729500e1967cd11f9b05796b636e6e0129"
+raw_results_sha256: "a960a0c0554532ebdb8350704d8939161370dbec912d0dcfb17f992dafb5f4ee"
+browser: "Firefox 162.0, geckodriver 0.37.1, Selenium 4.31.1"
+scope: "Changed Neovim project page; light/dark desktop and true 320 CSS px. Sampled text contrast and first six keyboard focus observations, not WCAG certification."
+layout |theme, viewport, path, width, client, scroll, body, h1, main, unlabelledRegions, emptyLinks, motions, pass|
+    "light", 1440, "projects/simple.nvim/index.html", 1440, 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple.nvim/index.html", 320, 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple.nvim/index.html", 1440, 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple.nvim/index.html", 320, 320, 320, 320, 1, 1, 0, 0, 0, true
+focus |theme, viewport, path, tab, tag, visible, focus_visible, outline, role, label, pass|
+    "light", 1440, "projects/simple.nvim/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple.nvim/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple.nvim/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple.nvim/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple.nvim/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple.nvim/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple.nvim/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple.nvim/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple.nvim/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple.nvim/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple.nvim/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple.nvim/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple.nvim/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple.nvim/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple.nvim/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple.nvim/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple.nvim/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple.nvim/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple.nvim/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple.nvim/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple.nvim/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple.nvim/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple.nvim/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple.nvim/index.html", 6, "A", true, true, "solid", null, null, true
+contrast |theme, viewport, path, samples, min_ratio, pass|
+    "light", 1440, "projects/simple.nvim/index.html", 48, 3.804, true
+    "light", 320, "projects/simple.nvim/index.html", 13, 3.804, true
+    "dark", 1440, "projects/simple.nvim/index.html", 48, 6.319, true
+    "dark", 320, "projects/simple.nvim/index.html", 13, 5.512, true
