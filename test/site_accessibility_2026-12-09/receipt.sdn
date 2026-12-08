@@ -1,0 +1,962 @@
+schema: "simply.site-accessibility/v1"
+source_revision: "42f71db13b96df112d8a2ceb43aa490ac7ff63a6"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+executed_probe_sha256: "c2c10ae9e34fa935a7726962ae12b92ead8746ef06785341015e358f8c836b76"
+raw_results_sha256: "3f316eb6c4727c95c065cb6bfd845a52ac07d1cb8938017361e6359d8cc31a36"
+browser: "Firefox 162.0, geckodriver 0.37.1, Selenium 4.31.1"
+scope: "All 182 pages layout at 1440 and true 320 CSS px, light/dark; eight representative pages first six keyboard tabs and sampled contrast. Desktop full page; mobile visible viewport. Not WCAG certification or product proof."
+layout |theme, viewport, path, width, scroll, body, h1, main, unlabelledRegions, emptyLinks, motions, pass|
+    "light", 1440, "index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-baremetal/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-browser/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-erp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-ide/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-llm-cli-tools/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-mllvm-qemu-rtl/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-os/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-payment/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-qemu/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-restaurant/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-riscv/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-spostgre/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple-ubs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple.nvim/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple_cmake_tutorial/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple_cuda_example/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple_deeplearning_study/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple_game/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/simple_obsidian_tools/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "projects/svllm/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/build-runner/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-add/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-agents/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-arch/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-ast-link/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-brief/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-browser/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-bug-add/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-bug-closure-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-bug-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-bug-prevention/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-bug-resolve/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-build-progress/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-build/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-cache/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-caret/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-check-arch/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-check-capsule/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-check-dbs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-check-skip/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-clean/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-code/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-compile/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-constr/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-container/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-context/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-counterpart/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-cs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-dap/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-dashboard/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-debug-ui/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-debug/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-deps/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-desugar/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-diagram/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-diff/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-dist-build/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-doc-coverage/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-doc/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-duplicate-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-electron/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-env/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-feature-doc/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-feature-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-ffi-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-fix-dbs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-fix/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-fmt/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-game/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-gen-lean/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-grammar-doc/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-i18n/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-ide/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-info/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-init/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-inspect/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-install/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-ios/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-itf/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-jj/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-js/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-jupyter-kernel/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-launch-meta/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-leak-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-lex/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-linkers/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-lint/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-list/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-llm-process-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-llm-runtime-control/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-lock/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-log/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-lsp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-mcp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-md-diagram-update/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-mem/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-migrate/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-model3d/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-native-build/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-office/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-optimize/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-os/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-package/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-perf/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-pkg/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-play/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-plugin/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-process/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-provider/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-publish/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-qemu/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-qualify-ignore/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-query/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-record/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-release/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-remove/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-repl/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-replay/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-robust/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-run/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-saml/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-sbom/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-scv/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-sdn/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-search/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-security/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-sim/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-sound/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spec-coverage/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spec-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spec-to-sspec/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spipe-docgen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spipe-process-harness/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spl-coverage/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spm/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spritesheet/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-spy/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-sspec-maintain/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-stats/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-t32/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-tags/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-targets/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-task-daemon/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-task-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-test-daemon/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-test/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-theme-sync/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-tldr/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-todo-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-todo-scan/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-trace/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-traceability-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-tracking/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-tree/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-ui/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-update/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-var/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-verify/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-vscode/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-watch-daemon/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-watch/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-web/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-workaround-recover/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-workspace/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cli-wrapper-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/cmm-lsp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/compiler/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/devhub/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/lsp-mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/pkg/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/spipe/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/t32-cli/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/t32-lsp-mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/t32-mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 1440, "tools/test-runner/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 320, "index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-baremetal/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-browser/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-erp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-ide/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-llm-cli-tools/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-mllvm-qemu-rtl/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-os/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-payment/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-qemu/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-restaurant/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-riscv/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-spostgre/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple-ubs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple.nvim/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple_cmake_tutorial/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple_cuda_example/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple_deeplearning_study/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple_game/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/simple_obsidian_tools/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "projects/svllm/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/build-runner/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-add/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-agents/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-arch/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-ast-link/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-brief/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-browser/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-bug-add/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-bug-closure-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-bug-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-bug-prevention/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-bug-resolve/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-build-progress/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-build/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-cache/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-caret/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-check-arch/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-check-capsule/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-check-dbs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-check-skip/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-clean/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-code/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-compile/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-constr/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-container/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-context/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-counterpart/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-cs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-dap/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-dashboard/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-debug-ui/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-debug/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-deps/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-desugar/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-diagram/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-diff/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-dist-build/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-doc-coverage/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-doc/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-duplicate-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-electron/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-env/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-feature-doc/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-feature-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-ffi-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-fix-dbs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-fix/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-fmt/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-game/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-gen-lean/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-grammar-doc/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-i18n/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-ide/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-info/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-init/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-inspect/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-install/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-ios/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-itf/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-jj/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-js/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-jupyter-kernel/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-launch-meta/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-leak-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-lex/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-linkers/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-lint/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-list/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-llm-process-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-llm-runtime-control/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-lock/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-log/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-lsp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-mcp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-md-diagram-update/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-mem/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-migrate/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-model3d/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-native-build/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-office/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-optimize/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-orchestrator/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-os/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-package/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-perf/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-pkg/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-play/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-plugin/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-process/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-provider/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-publish/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-qemu/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-qualify-ignore/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-query/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-record/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-release/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-remove/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-repl/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-replay/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-robust/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-run/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-saml/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-sbom/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-scv/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-sdn/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-search/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-security/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-sim/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-sound/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spec-coverage/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spec-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spec-to-sspec/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spipe-docgen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spipe-process-harness/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spl-coverage/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spm/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spritesheet/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-spy/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-sspec-maintain/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-stats/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-t32/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-tags/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-targets/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-task-daemon/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-task-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-test-daemon/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-test/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-theme-sync/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-tldr/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-todo-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-todo-scan/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-trace/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-traceability-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-tracking/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-tree/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-ui/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-update/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-var/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-verify/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-vscode/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-watch-daemon/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-watch/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-web/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-workaround-recover/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-workspace/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cli-wrapper-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/cmm-lsp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/compiler/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/devhub/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/lsp-mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/pkg/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/spipe/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/t32-cli/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/t32-lsp-mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/t32-mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/test-runner/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 1440, "index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-baremetal/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-browser/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-erp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-ide/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-llm-cli-tools/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-mllvm-qemu-rtl/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-os/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-payment/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-qemu/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-restaurant/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-riscv/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-spostgre/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple-ubs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple.nvim/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple_cmake_tutorial/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple_cuda_example/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple_deeplearning_study/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple_game/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/simple_obsidian_tools/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "projects/svllm/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/build-runner/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-add/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-agents/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-arch/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-ast-link/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-brief/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-browser/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-bug-add/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-bug-closure-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-bug-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-bug-prevention/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-bug-resolve/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-build-progress/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-build/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-cache/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-caret/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-check-arch/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-check-capsule/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-check-dbs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-check-skip/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-clean/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-code/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-compile/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-constr/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-container/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-context/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-counterpart/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-cs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-dap/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-dashboard/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-debug-ui/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-debug/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-deps/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-desugar/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-diagram/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-diff/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-dist-build/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-doc-coverage/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-doc/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-duplicate-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-electron/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-env/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-feature-doc/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-feature-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-ffi-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-fix-dbs/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-fix/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-fmt/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-game/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-gen-lean/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-grammar-doc/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-i18n/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-ide/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-info/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-init/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-inspect/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-install/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-ios/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-itf/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-jj/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-js/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-jupyter-kernel/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-launch-meta/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-leak-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-lex/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-linkers/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-lint/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-list/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-llm-process-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-llm-runtime-control/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-lock/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-log/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-lsp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-mcp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-md-diagram-update/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-mem/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-migrate/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-model3d/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-native-build/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-office/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-optimize/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-os/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-package/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-perf/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-pkg/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-play/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-plugin/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-process/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-provider/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-publish/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-qemu/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-qualify-ignore/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-query/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-record/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-release/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-remove/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-repl/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-replay/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-robust/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-run/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-saml/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-sbom/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-scv/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-sdn/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-search/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-security/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-sim/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-sound/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spec-coverage/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spec-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spec-to-sspec/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spipe-docgen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spipe-process-harness/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spl-coverage/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spm/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spritesheet/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-spy/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-sspec-maintain/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-stats/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-t32/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-tags/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-targets/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-task-daemon/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-task-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-test-daemon/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-test/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-theme-sync/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-tldr/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-todo-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-todo-scan/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-trace/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-traceability-check/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-tracking/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-tree/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-ui/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-update/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-var/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-verify/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-vscode/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-watch-daemon/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-watch/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-web/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-workaround-recover/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-workspace/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cli-wrapper-gen/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/cmm-lsp/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/compiler/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/devhub/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/lsp-mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/pkg/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/spipe/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/t32-cli/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/t32-lsp-mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/t32-mcp-server/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/test-runner/index.html", 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 320, "index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-baremetal/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-browser/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-erp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-ide/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-llm-cli-tools/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-mllvm-qemu-rtl/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-os/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-payment/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-qemu/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-restaurant/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-riscv/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-spostgre/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple-ubs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple.nvim/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple_cmake_tutorial/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple_cuda_example/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple_deeplearning_study/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple_game/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/simple_obsidian_tools/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "projects/svllm/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/build-runner/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-add/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-agents/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-arch/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-ast-link/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-brief/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-browser/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-bug-add/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-bug-closure-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-bug-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-bug-prevention/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-bug-resolve/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-build-progress/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-build/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-cache/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-caret/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-check-arch/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-check-capsule/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-check-dbs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-check-skip/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-clean/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-code/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-compile/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-constr/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-container/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-context/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-counterpart/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-cs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-dap/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-dashboard/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-debug-ui/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-debug/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-deps/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-desugar/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-diagram/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-diff/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-dist-build/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-doc-coverage/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-doc/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-duplicate-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-electron/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-env/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-feature-doc/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-feature-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-ffi-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-fix-dbs/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-fix/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-fmt/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-game/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-gen-lean/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-grammar-doc/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-i18n/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-ide/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-info/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-init/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-inspect/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-install/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-ios/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-itf/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-jj/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-js/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-jupyter-kernel/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-launch-meta/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-leak-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-lex/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-linkers/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-lint/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-list/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-llm-process-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-llm-runtime-control/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-lock/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-log/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-lsp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-mcp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-md-diagram-update/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-mem/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-migrate/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-model3d/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-native-build/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-office/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-optimize/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-os/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-package/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-perf/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-pkg/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-play/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-plugin/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-process/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-provider/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-publish/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-qemu/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-qualify-ignore/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-query/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-record/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-release/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-remove/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-repl/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-replay/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-robust/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-run/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-saml/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-sbom/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-scv/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-sdn/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-search/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-security/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-sim/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-sound/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spec-coverage/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spec-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spec-to-sspec/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spipe-docgen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spipe-process-harness/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spl-coverage/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spm/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spritesheet/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-spy/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-sspec-maintain/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-stats/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-t32/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-tags/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-targets/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-task-daemon/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-task-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-test-daemon/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-test/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-theme-sync/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-tldr/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-todo-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-todo-scan/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-trace/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-traceability-check/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-tracking/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-tree/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-ui/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-update/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-var/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-verify/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-vscode/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-watch-daemon/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-watch/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-web/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-workaround-recover/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-workspace/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cli-wrapper-gen/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/cmm-lsp/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/compiler/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/devhub/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/lsp-mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/pkg/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/spipe/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/t32-cli/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/t32-lsp-mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/t32-mcp-server/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/test-runner/index.html", 320, 320, 320, 1, 1, 0, 0, 0, true
+focus |theme, viewport, path, tab, tag, visible, focus_visible, outline, role, label, pass|
+    "light", 1440, "index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects.html", 3, "DIV", true, true, "solid", "region", "Advertised project proof records", true
+    "light", 1440, "projects.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects.html", 6, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple-ide/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple-ide/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple-ide/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple-ide/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple-ide/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple-ide/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "projects/simple/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools.html", 4, "DIV", true, true, "solid", "region", "Source tool inventory", true
+    "light", 1440, "tools.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools.html", 6, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-build/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-build/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-build/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-build/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-build/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-build/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "projects.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "projects.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "projects.html", 3, "DIV", true, true, "solid", "region", "Advertised project proof records", true
+    "light", 320, "projects.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "projects.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "projects.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple-ide/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple-ide/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple-ide/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple-ide/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple-ide/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple-ide/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "projects/simple/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "tools.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "tools.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "tools.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "tools.html", 4, "DIV", true, true, "solid", "region", "Source tool inventory", true
+    "light", 320, "tools.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "tools.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-build/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-build/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-build/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-build/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-build/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-build/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-orchestrator/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-orchestrator/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-orchestrator/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-orchestrator/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-orchestrator/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/cli-orchestrator/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects.html", 3, "DIV", true, true, "solid", "region", "Advertised project proof records", true
+    "dark", 1440, "projects.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple-ide/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple-ide/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple-ide/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple-ide/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple-ide/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple-ide/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "projects/simple/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools.html", 4, "DIV", true, true, "solid", "region", "Source tool inventory", true
+    "dark", 1440, "tools.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-build/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-build/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-build/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-build/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-build/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-build/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects.html", 3, "DIV", true, true, "solid", "region", "Advertised project proof records", true
+    "dark", 320, "projects.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple-ide/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple-ide/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple-ide/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple-ide/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple-ide/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple-ide/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "projects/simple/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools.html", 4, "DIV", true, true, "solid", "region", "Source tool inventory", true
+    "dark", 320, "tools.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-build/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-build/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-build/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-build/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-build/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-build/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+contrast |theme, viewport, path, samples, min_ratio, pass|
+    "light", 1440, "index.html", 1402, 3.804, true
+    "light", 1440, "projects.html", 270, 3.727, true
+    "light", 1440, "projects/simple-ide/index.html", 35, 3.603, true
+    "light", 1440, "projects/simple/index.html", 41, 3.638, true
+    "light", 1440, "tools.html", 643, 3.804, true
+    "light", 1440, "tools/cli-build/index.html", 31, 3.543, true
+    "light", 1440, "tools/cli-orchestrator/index.html", 32, 3.543, true
+    "light", 1440, "tools/devhub/index.html", 30, 3.543, true
+    "light", 320, "index.html", 31, 3.804, true
+    "light", 320, "projects.html", 28, 3.645, true
+    "light", 320, "projects/simple-ide/index.html", 17, 3.586, true
+    "light", 320, "projects/simple/index.html", 22, 3.748, true
+    "light", 320, "tools.html", 30, 3.804, true
+    "light", 320, "tools/cli-build/index.html", 20, 3.512, true
+    "light", 320, "tools/cli-orchestrator/index.html", 20, 3.494, true
+    "light", 320, "tools/devhub/index.html", 18, 3.444, true
+    "dark", 1440, "index.html", 1402, 4.665, true
+    "dark", 1440, "projects.html", 270, 5.807, true
+    "dark", 1440, "projects/simple-ide/index.html", 35, 6.074, true
+    "dark", 1440, "projects/simple/index.html", 41, 6.157, true
+    "dark", 1440, "tools.html", 643, 6.319, true
+    "dark", 1440, "tools/cli-build/index.html", 31, 5.907, true
+    "dark", 1440, "tools/cli-orchestrator/index.html", 32, 5.907, true
+    "dark", 1440, "tools/devhub/index.html", 30, 5.907, true
+    "dark", 320, "index.html", 31, 6.319, true
+    "dark", 320, "projects.html", 28, 4.772, true
+    "dark", 320, "projects/simple-ide/index.html", 17, 5.807, true
+    "dark", 320, "projects/simple/index.html", 22, 6.581, true
+    "dark", 320, "tools.html", 30, 6.319, true
+    "dark", 320, "tools/cli-build/index.html", 20, 6.182, true
+    "dark", 320, "tools/cli-orchestrator/index.html", 20, 6.156, true
+    "dark", 320, "tools/devhub/index.html", 18, 6.111, true
