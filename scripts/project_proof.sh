@@ -64,14 +64,15 @@ render_capture() {
     return
   fi
   cap_valid=1
-  for cap_key in schema project repository commit fixture workflow capture_kind platform producer sdk package artifact_sha256 theme_revision theme_sha256 theme viewport result exit checked_at media_sha256 transcript_sha256 raw_transcript_sha256 browser capture_template_sha256 alt command_configure command_build command_run; do
+  for cap_key in schema project repository commit fixture fixture_kind fixture_sha256 workflow capture_kind platform producer sdk package artifact_kind artifact_sha256 theme_revision theme_sha256 theme viewport result exit checked_at media_sha256 transcript_sha256 raw_transcript_sha256 browser capture_template_sha256 alt command_configure command_build command_run; do
     if cap_value=$(one "$cap_receipt" "$cap_key") && [ -n "$cap_value" ]; then
       # Store only this fixed key set, never evaluate receipt text.
       case "$cap_key" in
         schema) cap_schema=$cap_value;; project) cap_project=$cap_value;; repository) cap_repo=$cap_value;;
-        commit) cap_commit=$cap_value;; fixture) cap_fixture=$cap_value;; workflow) cap_workflow=$cap_value;;
+        commit) cap_commit=$cap_value;; fixture) cap_fixture=$cap_value;;
+        fixture_kind) cap_fixture_kind=$cap_value;; fixture_sha256) cap_fixture_digest=$cap_value;; workflow) cap_workflow=$cap_value;;
         capture_kind) cap_kind=$cap_value;; platform) cap_platform=$cap_value;; producer) cap_producer=$cap_value;;
-        sdk) cap_sdk=$cap_value;; package) cap_package=$cap_value;; artifact_sha256) cap_artifact=$cap_value;;
+        sdk) cap_sdk=$cap_value;; package) cap_package=$cap_value;; artifact_kind) cap_artifact_kind=$cap_value;; artifact_sha256) cap_artifact=$cap_value;;
         theme_revision) cap_theme_revision=$cap_value;; theme_sha256) cap_theme_digest=$cap_value;;
         theme) cap_theme=$cap_value;; viewport) cap_viewport=$cap_value;; result) cap_result=$cap_value;;
         exit) cap_exit=$cap_value;; checked_at) cap_checked=$cap_value;; media_sha256) cap_image_digest=$cap_value;;
@@ -86,7 +87,7 @@ render_capture() {
   if [ "$cap_valid" -eq 1 ]; then
     if [ "$visibility" != public ] || [ "$cap_schema" != project-source-capture-v1 ] ||
        [ "$cap_project" != "$id" ] || [ "$cap_repo" != "$repo" ] ||
-       [ "$cap_kind" != rendered-pty-transcript ] || [ "$cap_sdk" != not-applicable ] ||
+       [ "$cap_sdk" != not-applicable ] ||
        [ "$cap_package" != source-example ] || [ "$cap_result" != passed ] || [ "$cap_exit" != 0 ] ||
        ! printf '%s' "$cap_commit" | grep -Eq '^[0-9a-f]{40}$' ||
        ! printf '%s' "$cap_theme_revision" | grep -Eq '^[0-9a-f]{40}$' ||
@@ -94,6 +95,13 @@ render_capture() {
        [ "$cap_viewport" != 1280x900 ] ||
        ! iso_epoch "$cap_checked" >/dev/null; then cap_valid=0; fi
     case "$cap_theme" in light|dark) ;; *) cap_valid=0;; esac
+    case "$cap_kind" in rendered-pty-transcript|rendered-pty-screen) ;; *) cap_valid=0;; esac
+    case "$cap_artifact_kind" in built-executable|source-archive) ;; *) cap_valid=0;; esac
+    case "$cap_fixture_kind" in
+      repository) [ "$cap_fixture_digest" = not-applicable ] || cap_valid=0;;
+      synthetic) printf '%s' "$cap_fixture_digest" | grep -Eq '^[0-9a-f]{64}$' || cap_valid=0;;
+      *) cap_valid=0;;
+    esac
     for cap_digest in "$cap_artifact" "$cap_theme_digest" "$cap_image_digest" "$cap_text_digest" "$cap_raw_digest" "$cap_template_digest"; do
       printf '%s' "$cap_digest" | grep -Eq '^[0-9a-f]{64}$' || cap_valid=0
     done
@@ -113,6 +121,10 @@ render_capture() {
        [ "$(od -An -tx1 -N24 "$cap_dir/terminal.png" | tr -d ' \n')" != 89504e470d0a1a0a0000000d494844520000050000000384 ] ||
        [ "$(sha256sum "$cap_dir/terminal.png" | cut -d' ' -f1)" != "$cap_image_digest" ] ||
        [ "$(sha256sum "$cap_dir/workflow.txt" | cut -d' ' -f1)" != "$cap_text_digest" ]; then cap_valid=0; fi
+    if [ "$cap_fixture_kind" = synthetic ]; then
+      if [ -L "$cap_dir/fixture.spl.txt" ] || [ ! -f "$cap_dir/fixture.spl.txt" ] ||
+         [ "$(sha256sum "$cap_dir/fixture.spl.txt" | cut -d' ' -f1)" != "$cap_fixture_digest" ]; then cap_valid=0; fi
+    fi
   fi
   if [ "$cap_valid" -ne 1 ]; then
     rejected=1
@@ -120,8 +132,16 @@ render_capture() {
     return
   fi
   printf '<p><strong>Executed source example</strong> · %s · %s · %s</p>\n' "$cap_platform" "$cap_producer" "$cap_checked"
-  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered excerpt of actual PTY output, not an application GUI. <a href="../../%s/workflow.txt">Full captured transcript</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_media"
-  printf '<p>Fixture: <a href="%s/tree/%s/%s">%s</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$repo" "$cap_commit" "$cap_fixture" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
+  cap_caption='Rendered excerpt of actual PTY output, not an application GUI.'
+  if [ "$cap_kind" = rendered-pty-screen ]; then
+    cap_caption='Decoded actual terminal screen, not a simulated interface.'
+  fi
+  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>%s <a href="../../%s/workflow.txt">Full captured transcript</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_caption" "$cap_media"
+  if [ "$cap_fixture_kind" = synthetic ]; then
+    printf '<p>Fixture: <a href="../../%s/fixture.spl.txt">%s (synthetic)</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$cap_media" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
+  else
+    printf '<p>Fixture: <a href="%s/tree/%s/%s">%s</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$repo" "$cap_commit" "$cap_fixture" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
+  fi
   printf '<p><code>%s</code><br><code>%s</code><br><code>%s</code></p>\n' "$cap_configure" "$cap_build" "$cap_run"
   printf '%s\n' '<p>Source-example execution is not Simple SDK or SPM installation qualification.</p>'
 }

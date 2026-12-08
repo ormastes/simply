@@ -1,0 +1,14 @@
+local function check(ok, label, actual)
+  print(label .. ": " .. tostring(actual))
+  if not ok then error("failed: " .. label) end
+end
+check(vim.bo.filetype == "simple", "filetype", vim.bo.filetype)
+check(vim.bo.shiftwidth == 4, "shiftwidth", vim.bo.shiftwidth)
+check(vim.bo.commentstring == "# %s", "commentstring", vim.bo.commentstring)
+check(vim.fn.exists(":SimpleBrief") == 2, "SimpleBrief command", vim.fn.exists(":SimpleBrief"))
+vim.cmd("SimpleBrief")
+check(vim.fn.foldclosed(2) ~= -1, "folded body line 2", vim.fn.foldclosed(2))
+check(vim.fn.foldclosed(6) ~= -1, "folded body line 6", vim.fn.foldclosed(6))
+vim.cmd("SimpleBriefExpand")
+check(vim.fn.foldclosed(2) == -1, "expanded body line 2", vim.fn.foldclosed(2))
+print("PASS: simple.nvim filetype + Brief + BriefExpand")

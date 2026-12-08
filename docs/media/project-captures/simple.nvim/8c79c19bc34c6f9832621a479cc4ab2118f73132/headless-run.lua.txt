@@ -1,0 +1,7 @@
+local ok, reason = pcall(dofile, "check.lua")
+if not ok then
+  print(reason)
+  vim.cmd("cquit 1")
+else
+  vim.cmd("qa!")
+end
