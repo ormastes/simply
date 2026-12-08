@@ -58,8 +58,9 @@ html_text() { sed 's/\&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g'; }
 # Admit only fixed, versioned media paths and matched hashes; never promote state.
 render_capture() {
   cap_receipt="$root/data/project_captures/$id.sdn"
-  if [ ! -e "$cap_receipt" ]; then
-    printf '%s\n' '<p>No release-qualified themed capture is recorded. Proof receipts and screenshots are separate evidence.</p>'
+  if [ -L "$root/data/project_captures" ] || [ ! -d "$root/data/project_captures" ] || [ -L "$cap_receipt" ] || [ ! -f "$cap_receipt" ]; then
+    rejected=1
+    printf '%s\n' '<p>Source capture rejected: receipt is not a regular non-symlink file. No release-qualified themed capture is recorded.</p>'
     return
   fi
   cap_valid=1
@@ -109,6 +110,7 @@ render_capture() {
        [ ! -f "$cap_dir/terminal.png" ] || [ ! -f "$cap_dir/workflow.txt" ] || [ ! -f "$cap_dir/glass.css" ] || [ ! -f "$cap_dir/capture-template.html.txt" ] ||
        [ "$(sha256sum "$cap_dir/capture-template.html.txt" | cut -d' ' -f1)" != "$cap_template_digest" ] ||
        [ "$(sha256sum "$cap_dir/glass.css" | cut -d' ' -f1)" != "$cap_theme_digest" ] ||
+       [ "$(od -An -tx1 -N24 "$cap_dir/terminal.png" | tr -d ' \n')" != 89504e470d0a1a0a0000000d494844520000050000000384 ] ||
        [ "$(sha256sum "$cap_dir/terminal.png" | cut -d' ' -f1)" != "$cap_image_digest" ] ||
        [ "$(sha256sum "$cap_dir/workflow.txt" | cut -d' ' -f1)" != "$cap_text_digest" ]; then cap_valid=0; fi
   fi
@@ -118,7 +120,7 @@ render_capture() {
     return
   fi
   printf '<p><strong>Executed source example</strong> · %s · %s · %s</p>\n' "$cap_platform" "$cap_producer" "$cap_checked"
-  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="lazy" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered excerpt of actual PTY output, not an application GUI. <a href="../../%s/workflow.txt">Full captured transcript</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_media"
+  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered excerpt of actual PTY output, not an application GUI. <a href="../../%s/workflow.txt">Full captured transcript</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_media"
   printf '<p>Fixture: <a href="%s/tree/%s/%s">%s</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$repo" "$cap_commit" "$cap_fixture" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
   printf '<p><code>%s</code><br><code>%s</code><br><code>%s</code></p>\n' "$cap_configure" "$cap_build" "$cap_run"
   printf '%s\n' '<p>Source-example execution is not Simple SDK or SPM installation qualification.</p>'
@@ -130,22 +132,35 @@ render_detail() {
     printf '<title>%s — simply project</title><link rel="stylesheet" href="../../glass.css"></head><body class="detail"><main>\n' "$id"
     printf '%s\n' '<nav aria-label="Breadcrumb"><a href="../../index.html">Simply</a> / <a href="../../projects.html">Projects</a></nav>'
     printf '<header class="hero"><p class="eyebrow">Project · %s</p><h1>%s</h1><p>Capability registry: %s</p><p><span class="st st-%s">%s</span></p></header>\n' "$visibility" "$id" "$caps" "$state" "$state"
+    capture_present=0
+    if [ -L "$root/data/project_captures" ] || { [ -e "$root/data/project_captures" ] && [ ! -d "$root/data/project_captures" ]; } ||
+       [ -L "$root/data/project_captures/$id.sdn" ] || [ -e "$root/data/project_captures/$id.sdn" ]; then
+      capture_present=1
+      printf '%s\n' '<section class="card"><h2>Workflow capture</h2>'
+      if [ "$visibility" = public ]; then
+        printf '<p><a class="source-action" href="%s">View source repository</a></p>' "$repo"
+      fi
+      render_capture
+      printf '%s\n' '</section>'
+    fi
     printf '<section class="card"><h2>Purpose and capabilities</h2><ul>'
     awk -F'|' -v caps="$caps" 'BEGIN { n=split(caps, ids, ","); for(i=1;i<=n;i++) want[ids[i]]=1 } $1 in want { print $1 " — " $3 }' "$root/data/registry.sdn" | while IFS= read -r item; do
       printf '<li>%s</li>\n' "$(printf '%s' "$item" | html_text)"
     done
     printf '%s\n' '</ul>'
     if [ "$id" = simple ]; then printf '%s\n' '<p><a href="../../tools.html">Explore source-declared SDK tools and CLI commands</a></p>'; fi
-    printf '%s\n' '</section><div class="detail-grid"><section class="card"><h2>Availability</h2>'
+    if [ "$capture_present" -eq 1 ]; then
+      printf '%s\n' '</section><section class="card"><h2>Availability</h2>'
+    else
+      printf '%s\n' '</section><div class="detail-grid"><section class="card"><h2>Availability</h2>'
+    fi
     if [ "$visibility" = public ]; then
       printf '<p><a class="source-action" href="%s">View source repository</a></p>' "$repo"
     else
       printf '%s' '<p>Source availability is private or unknown; no public install is claimed.</p>'
     fi
-    if [ -e "$root/data/project_captures/$id.sdn" ]; then
-      printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section></div><section class="card"><h2>Workflow capture</h2>'
-      render_capture
-      printf '%s\n' '</section>'
+    if [ "$capture_present" -eq 1 ]; then
+      printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section>'
     else
       printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section><section class="card"><h2>Workflow capture</h2><p>No release-qualified themed capture is recorded. Proof receipts and screenshots are separate evidence.</p></section></div>'
     fi

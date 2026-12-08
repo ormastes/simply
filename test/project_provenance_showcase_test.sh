@@ -131,10 +131,28 @@ grep -Fq 'st-unverified' "$capture_page"
 grep -Fq 'Source-example execution is not Simple SDK or SPM installation qualification.' "$capture_page"
 grep -Fq 'Full captured transcript' "$capture_page"
 capture_media="$work/docs/media/project-captures/simple_cmake_tutorial/0e7dd5c5d2a63a8944f6062d7cfb734be36b4624/terminal.png"
+capture_receipt="$work/data/project_captures/simple_cmake_tutorial.sdn"
+cp "$capture_media" "$work/capture-valid.png"
+cp "$capture_receipt" "$work/capture-valid.sdn"
+# Valid PNG and matching digest, but wrong viewport must still fail closed.
+cp "$root/test/site_visual_baseline_2026-12-09_accessibility/index.html-320-900-light.png" "$capture_media"
+wrong_digest=$(sha256sum "$capture_media" | cut -d' ' -f1)
+sed -i "s/^media_sha256=.*/media_sha256=$wrong_digest/" "$capture_receipt"
+set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
+test "$status" -eq 3
+grep -Fq 'Source capture rejected' "$capture_page"
+cp "$work/capture-valid.png" "$capture_media"
+cp "$work/capture-valid.sdn" "$capture_receipt"
 printf 'corrupt' >> "$capture_media"
 set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
 test "$status" -eq 3
 grep -Fq 'Source capture rejected' "$capture_page"
 grep -Fq 'st-unverified' "$capture_page"
 if grep -Fq 'Executed source example' "$capture_page"; then exit 1; fi
+capture_receipt="$work/data/project_captures/simple_cmake_tutorial.sdn"
+mv "$capture_receipt" "$work/capture.valid"
+ln -s "$work/nonexistent-capture.sdn" "$capture_receipt"
+set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
+test "$status" -eq 3
+grep -Fq 'Source capture rejected: receipt is not a regular non-symlink file' "$capture_page"
 echo 'PASS: simulator covers proof states, immutable observations, private metadata, malformed evidence, catalog routes, and independent source captures'
