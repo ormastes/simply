@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "7f27c9cd38053eef2c7b74c5bdb9474c68b4aacd"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-08T17:23:16Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "projects/simple.nvim/index.html", "light", 1280, 900, "201ae7426eeb53e140183f954a72e0c554e95cb66df304a4d53998fd653f7e25", "d6dcdf707201aae84125c90c6795d673ed6c84e4237e380b85639adc83796a6a", "projects_simple.nvim_index.html-1280-900-light.png"
+    "projects/simple.nvim/index.html", "light", 320, 900, "201ae7426eeb53e140183f954a72e0c554e95cb66df304a4d53998fd653f7e25", "a76cff540fed00c614b40e95af7762048a79a4ea3376b7fce9733997aeef3a7a", "projects_simple.nvim_index.html-320-900-light.png"
+    "projects/simple.nvim/index.html", "dark", 1280, 900, "201ae7426eeb53e140183f954a72e0c554e95cb66df304a4d53998fd653f7e25", "bbb510cadc7dc6ac64423cda6f8b3232157ddd48b90750dec16b37fa1810b966", "projects_simple.nvim_index.html-1280-900-dark.png"
+    "projects/simple.nvim/index.html", "dark", 320, 900, "201ae7426eeb53e140183f954a72e0c554e95cb66df304a4d53998fd653f7e25", "188960ee53aa83b78e88c2c358264244bd26c44a17bc87ca8f8279c8d640b720", "projects_simple.nvim_index.html-320-900-dark.png"
