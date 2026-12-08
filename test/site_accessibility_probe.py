@@ -44,7 +44,7 @@ def run(theme):
         motions:[...document.querySelectorAll("*")].filter(e=>{const s=getComputedStyle(e);return s.animationName!=="none"&&s.animationDuration.split(",").some(x=>parseFloat(x)>0)||s.transitionProperty!=="none"&&s.transitionDuration.split(",").some(x=>parseFloat(x)>0)}).length};
     ''')
     row={'theme':theme,'viewport':viewport,'path':path,**evidence}
-    row['pass']=evidence['width']==viewport and evidence['scroll']<=evidence['width'] and evidence['body']<=evidence['width'] and evidence['dark']==(theme=='dark') and evidence['reduced'] and bool(evidence['title']) and evidence['lang']=='en' and evidence['h1']==1 and evidence['main']==1 and evidence['unlabelledRegions']==0 and evidence['emptyLinks']==0 and evidence['motions']==0
+    row['pass']=evidence['width']==viewport and evidence['scroll']<=evidence['client'] and evidence['body']<=evidence['client'] and evidence['dark']==(theme=='dark') and evidence['reduced'] and bool(evidence['title']) and evidence['lang']=='en' and evidence['h1']==1 and evidence['main']==1 and evidence['unlabelledRegions']==0 and evidence['emptyLinks']==0 and evidence['motions']==0
     layout.append(row)
     if path not in representative:continue
     # Actual keyboard traversal of the first six focusable elements.
@@ -105,7 +105,7 @@ def run(theme):
      vals=[(ratio(f,image.getpixel(p)),f,image.getpixel(p)) for p in samples for f in r['colors']]
      worst=min(vals,key=lambda v:v[0]);minimum=min(minimum,worst[0]);total+=1
      if worst[0]+0.0001<r['threshold']:fails.append({'text':r['text'],'selector':r['selector'],'ratio':round(worst[0],3),'required':r['threshold'],'fg':worst[1],'bg':worst[2]})
-    contrasts.append({'theme':theme,'viewport':viewport,'path':path,'samples':total,'min_ratio':round(minimum,3),'failures':fails,'pass':not fails})
+    contrasts.append({'theme':theme,'viewport':viewport,'path':path,'samples':total,'min_ratio':round(minimum,3) if total else None,'failures':fails,'pass':total>0 and not fails})
   print(theme,'routes/layout',sum(x['theme']==theme for x in layout),'layout failures',sum(x['theme']==theme and not x['pass'] for x in layout),'contrast failures',sum(len(x['failures']) for x in contrasts if x['theme']==theme),flush=True)
  finally:d.quit()
 for theme in ['light','dark']:run(theme)
