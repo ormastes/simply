@@ -65,7 +65,9 @@ render_detail() {
     awk -F'|' -v caps="$caps" 'BEGIN { n=split(caps, ids, ","); for(i=1;i<=n;i++) want[ids[i]]=1 } $1 in want { print $1 " — " $3 }' "$root/data/registry.sdn" | while IFS= read -r item; do
       printf '<li>%s</li>\n' "$(printf '%s' "$item" | html_text)"
     done
-    printf '%s\n' '</ul></section><div class="detail-grid"><section class="card"><h2>Availability</h2>'
+    printf '%s\n' '</ul>'
+    if [ "$id" = simple ]; then printf '%s\n' '<p><a href="../../tools.html">Explore source-declared SDK tools and CLI commands</a></p>'; fi
+    printf '%s\n' '</section><div class="detail-grid"><section class="card"><h2>Availability</h2>'
     if [ "$visibility" = public ]; then
       printf '<p><a class="source-action" href="%s">View source repository</a></p>' "$repo"
     else

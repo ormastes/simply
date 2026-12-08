@@ -24,6 +24,12 @@ manifest="$out/site-visual-receipt.sdn"
   printf 'source_revision: "%s"\n' "$(git -C "$root" rev-parse HEAD)"
   printf 'browser: "%s"\n' "$("$browser" --version | head -1)"
   printf 'stylesheet_sha256: "%s"\n' "$(sha256sum "$root/docs/glass.css" | cut -d' ' -f1)"
+  if command -v fc-match >/dev/null 2>&1; then
+    font=$(fc-match -f '%{file}' system-ui)
+    if [ -f "$font" ]; then
+      printf 'system_ui_font_sha256: "%s"\n' "$(sha256sum "$font" | cut -d' ' -f1)"
+    fi
+  fi
   printf 'captured_at: "%s"\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'scope: "site screenshot only; no product execution or install proof"\n'
   printf 'captures |route, theme, width, height, html_sha256, image_sha256, file|\n'
@@ -44,14 +50,23 @@ capture() {
 for theme in light dark; do
   capture index.html "$theme" 1280 900
   capture projects.html "$theme" 1280 900
+  capture tools.html "$theme" 1280 900
   while IFS= read -r id; do
     case "$id" in ''|*[!A-Za-z0-9_.-]*|.|..) exit 2;; esac
     capture "projects/$id/index.html" "$theme" 1280 900
   done < "$root/docs/projects/.generated-project-ids"
+  while IFS= read -r id; do
+    case "$id" in ''|*[!a-z0-9-]*) exit 2;; esac
+    capture "tools/$id/index.html" "$theme" 1280 900
+  done < "$root/docs/tools/.generated-tool-ids"
   capture index.html "$theme" 320 900
   capture projects.html "$theme" 320 900
+  capture tools.html "$theme" 320 900
   for id in simple simple-ide simple-llm-cli-tools; do
     capture "projects/$id/index.html" "$theme" 320 900
+  done
+  for id in pkg cli-test devhub; do
+    capture "tools/$id/index.html" "$theme" 320 900
   done
 done
 mv "$profile/receipt" "$manifest"

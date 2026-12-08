@@ -225,7 +225,7 @@ END {
     printf "<div class=big>%d%%<span> composite over the %d row(s) with evidence</span></div>", int(compsum / proven + 0.5), proven
   else
     printf "<div class=big>—<span> no row has test evidence</span></div>"
-  printf "<p class=links><a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md\">implementation map</a> · <a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/completion_criteria.md\">completion criteria</a> · <a href=\"projects.html\">project proofs</a> · <a href=\"https://github.com/ormastes/simply/tree/main/examples\">examples</a></p></header>"
+  printf "<p class=links><a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md\">implementation map</a> · <a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/completion_criteria.md\">completion criteria</a> · <a href=\"projects.html\">project proofs</a> · <a href=\"tools.html\">tools</a> · <a href=\"https://github.com/ormastes/simply/tree/main/examples\">examples</a></p></header>"
 
   # --- staleness banner ---
   nw = 0
@@ -295,6 +295,7 @@ END {
 }' WARNIN="$TMP/warn" "$RESULTS" data/tests.sdn data/registry.sdn > "$TMP/index.html" 2>"$TMP/awkerr" || {
   echo "FAIL — generator error:" >&2; cat "$TMP/awkerr" >&2; exit 2; }
 
+sh scripts/tool_catalog.sh || exit 2
 mv "$TMP/index.html" docs/index.html
 mv "$TMP/registry.sdn" data/registry.sdn
 proof_status=0
