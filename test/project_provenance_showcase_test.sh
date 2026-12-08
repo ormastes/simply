@@ -127,6 +127,7 @@ test -f "$work/docs/projects/manual-note/index.html"
 # The source example is independent of the Simple release proof state.
 nvim_page="$work/docs/projects/simple.nvim/index.html"
 grep -Fq 'Decoded actual terminal screen, not a simulated interface.' "$nvim_page"
+grep -Fq 'Headless checks and final terminal screen' "$nvim_page"
 grep -Fq 'fixture.spl (synthetic)' "$nvim_page"
 grep -Fq 'st-unverified' "$nvim_page"
 nvim_fixture="$work/docs/media/project-captures/simple.nvim/8c79c19bc34c6f9832621a479cc4ab2118f73132/fixture.spl.txt"
@@ -137,6 +138,19 @@ test "$status" -eq 3
 grep -Fq 'Source capture rejected' "$nvim_page"
 grep -Fq 'st-unverified' "$nvim_page"
 cp "$work/nvim-fixture.valid" "$nvim_fixture"
+sh "$work/scripts/project_proof.sh" >/dev/null
+nvim_receipt="$work/data/project_captures/simple.nvim.sdn"
+cp "$nvim_receipt" "$work/nvim-receipt.valid"
+sed -i '/^producer_binary_sha256=/d' "$nvim_receipt"
+set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
+test "$status" -eq 3
+grep -Fq 'Source capture rejected' "$nvim_page"
+cp "$work/nvim-receipt.valid" "$nvim_receipt"
+sed -i 's/^headless_raw_sha256=.*/headless_raw_sha256=invalid/' "$nvim_receipt"
+set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
+test "$status" -eq 3
+grep -Fq 'Source capture rejected' "$nvim_page"
+cp "$work/nvim-receipt.valid" "$nvim_receipt"
 sh "$work/scripts/project_proof.sh" >/dev/null
 capture_page="$work/docs/projects/simple_cmake_tutorial/index.html"
 grep -Fq 'Executed source example' "$capture_page"
