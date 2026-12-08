@@ -3,7 +3,12 @@
 # visual baselines cannot accidentally become qualified product media.
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-[ "$#" -eq 1 ] || { echo "usage: $0 OUTPUT_DIRECTORY" >&2; exit 2; }
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "usage: $0 OUTPUT_DIRECTORY [ROUTE]" >&2; exit 2; }
+route_filter=${2:-}
+if [ -n "$route_filter" ]; then
+  printf '%s' "$route_filter" | grep -Eq '^(index|projects|tools)[.]html$|^(projects|tools)/[[:alnum:]_][[:alnum:]_.-]*/index[.]html$' || { echo 'invalid route' >&2; exit 2; }
+  [ -f "$root/docs/$route_filter" ] || { echo 'unknown route' >&2; exit 2; }
+fi
 mkdir -p "$1"
 out=$(CDPATH= cd -- "$1" && pwd -P)
 case "$out/" in "$root/docs/"*) echo 'visual output must be outside docs' >&2; exit 2;; esac
@@ -48,6 +53,11 @@ capture() {
   printf '    "%s", "%s", %s, %s, "%s", "%s", "%s"\n'     "$route" "$theme" "$width" "$height"     "$(sha256sum "$page" | cut -d' ' -f1)"     "$(sha256sum "$out/$name" | cut -d' ' -f1)" "$name" >> "$profile/receipt"
 }
 for theme in light dark; do
+  if [ -n "$route_filter" ]; then
+    capture "$route_filter" "$theme" 1280 900
+    capture "$route_filter" "$theme" 320 900
+    continue
+  fi
   capture index.html "$theme" 1280 900
   capture projects.html "$theme" 1280 900
   capture tools.html "$theme" 1280 900

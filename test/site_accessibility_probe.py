@@ -16,6 +16,11 @@ representative=['index.html','projects.html','tools.html','projects/simple-ide/i
 assert all(x in routes for x in representative)
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
 mode=sys.argv[2] if len(sys.argv)>2 else 'full'
+if mode.startswith('route:'):
+ route=mode.removeprefix('route:');assert route in routes
+ representative=[route]
+elif mode not in ('full','representative'):
+ raise ValueError('expected full, representative, or route:<existing page>')
 layout=[]; contrasts=[]; focus=[]
 def run(theme):
  o=Options();o.add_argument('-headless');o.binary_location=os.environ.get('FIREFOX_BIN','/snap/firefox/current/usr/lib/firefox/firefox')

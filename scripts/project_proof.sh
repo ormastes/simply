@@ -54,6 +54,75 @@ fi
 mkdir -p "$tmp/projects"
 : > "$tmp/project-ids"
 html_text() { sed 's/\&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g'; }
+# Source-example evidence is independent of release proof/installation.
+# Admit only fixed, versioned media paths and matched hashes; never promote state.
+render_capture() {
+  cap_receipt="$root/data/project_captures/$id.sdn"
+  if [ ! -e "$cap_receipt" ]; then
+    printf '%s\n' '<p>No release-qualified themed capture is recorded. Proof receipts and screenshots are separate evidence.</p>'
+    return
+  fi
+  cap_valid=1
+  for cap_key in schema project repository commit fixture workflow capture_kind platform producer sdk package artifact_sha256 theme_revision theme_sha256 theme viewport result exit checked_at media_sha256 transcript_sha256 raw_transcript_sha256 browser capture_template_sha256 alt command_configure command_build command_run; do
+    if cap_value=$(one "$cap_receipt" "$cap_key") && [ -n "$cap_value" ]; then
+      # Store only this fixed key set, never evaluate receipt text.
+      case "$cap_key" in
+        schema) cap_schema=$cap_value;; project) cap_project=$cap_value;; repository) cap_repo=$cap_value;;
+        commit) cap_commit=$cap_value;; fixture) cap_fixture=$cap_value;; workflow) cap_workflow=$cap_value;;
+        capture_kind) cap_kind=$cap_value;; platform) cap_platform=$cap_value;; producer) cap_producer=$cap_value;;
+        sdk) cap_sdk=$cap_value;; package) cap_package=$cap_value;; artifact_sha256) cap_artifact=$cap_value;;
+        theme_revision) cap_theme_revision=$cap_value;; theme_sha256) cap_theme_digest=$cap_value;;
+        theme) cap_theme=$cap_value;; viewport) cap_viewport=$cap_value;; result) cap_result=$cap_value;;
+        exit) cap_exit=$cap_value;; checked_at) cap_checked=$cap_value;; media_sha256) cap_image_digest=$cap_value;;
+        transcript_sha256) cap_text_digest=$cap_value;; raw_transcript_sha256) cap_raw_digest=$cap_value;;
+        browser) cap_browser=$cap_value;; capture_template_sha256) cap_template_digest=$cap_value;;
+        alt) cap_alt=$cap_value;; command_configure) cap_configure=$cap_value;;
+        command_build) cap_build=$cap_value;; command_run) cap_run=$cap_value;;
+      esac
+    else cap_valid=0
+    fi
+  done
+  if [ "$cap_valid" -eq 1 ]; then
+    if [ "$visibility" != public ] || [ "$cap_schema" != project-source-capture-v1 ] ||
+       [ "$cap_project" != "$id" ] || [ "$cap_repo" != "$repo" ] ||
+       [ "$cap_kind" != rendered-pty-transcript ] || [ "$cap_sdk" != not-applicable ] ||
+       [ "$cap_package" != source-example ] || [ "$cap_result" != passed ] || [ "$cap_exit" != 0 ] ||
+       ! printf '%s' "$cap_commit" | grep -Eq '^[0-9a-f]{40}$' ||
+       ! printf '%s' "$cap_theme_revision" | grep -Eq '^[0-9a-f]{40}$' ||
+       ! printf '%s' "$cap_fixture" | grep -Eq '^[[:alnum:]_][[:alnum:]_.-]*(/[[:alnum:]_][[:alnum:]_.-]*)*$' ||
+       [ "$cap_viewport" != 1280x900 ] ||
+       ! iso_epoch "$cap_checked" >/dev/null; then cap_valid=0; fi
+    case "$cap_theme" in light|dark) ;; *) cap_valid=0;; esac
+    for cap_digest in "$cap_artifact" "$cap_theme_digest" "$cap_image_digest" "$cap_text_digest" "$cap_raw_digest" "$cap_template_digest"; do
+      printf '%s' "$cap_digest" | grep -Eq '^[0-9a-f]{64}$' || cap_valid=0
+    done
+    for cap_value in "$cap_fixture" "$cap_workflow" "$cap_platform" "$cap_producer" "$cap_browser" "$cap_alt" "$cap_configure" "$cap_build" "$cap_run"; do
+      safe_text "$cap_value" || cap_valid=0
+    done
+  fi
+  if [ "$cap_valid" -eq 1 ]; then
+    cap_media="media/project-captures/$id/$cap_commit"
+    cap_dir="$root/docs/$cap_media"
+    if [ -L "$root/docs/media" ] || [ -L "$root/docs/media/project-captures" ] ||
+       [ -L "$root/docs/media/project-captures/$id" ] || [ -L "$cap_dir" ] ||
+       [ -L "$cap_dir/terminal.png" ] || [ -L "$cap_dir/workflow.txt" ] || [ -L "$cap_dir/glass.css" ] || [ -L "$cap_dir/capture-template.html.txt" ] ||
+       [ ! -f "$cap_dir/terminal.png" ] || [ ! -f "$cap_dir/workflow.txt" ] || [ ! -f "$cap_dir/glass.css" ] || [ ! -f "$cap_dir/capture-template.html.txt" ] ||
+       [ "$(sha256sum "$cap_dir/capture-template.html.txt" | cut -d' ' -f1)" != "$cap_template_digest" ] ||
+       [ "$(sha256sum "$cap_dir/glass.css" | cut -d' ' -f1)" != "$cap_theme_digest" ] ||
+       [ "$(sha256sum "$cap_dir/terminal.png" | cut -d' ' -f1)" != "$cap_image_digest" ] ||
+       [ "$(sha256sum "$cap_dir/workflow.txt" | cut -d' ' -f1)" != "$cap_text_digest" ]; then cap_valid=0; fi
+  fi
+  if [ "$cap_valid" -ne 1 ]; then
+    rejected=1
+    printf '%s\n' '<p>Source capture rejected: provenance or media digest mismatch. No release-qualified themed capture is recorded.</p>'
+    return
+  fi
+  printf '<p><strong>Executed source example</strong> · %s · %s · %s</p>\n' "$cap_platform" "$cap_producer" "$cap_checked"
+  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="lazy" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered excerpt of actual PTY output, not an application GUI. <a href="../../%s/workflow.txt">Full captured transcript</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_media"
+  printf '<p>Fixture: <a href="%s/tree/%s/%s">%s</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$repo" "$cap_commit" "$cap_fixture" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
+  printf '<p><code>%s</code><br><code>%s</code><br><code>%s</code></p>\n' "$cap_configure" "$cap_build" "$cap_run"
+  printf '%s\n' '<p>Source-example execution is not Simple SDK or SPM installation qualification.</p>'
+}
 render_detail() {
   mkdir -p "$tmp/projects/$id"
   {
@@ -73,7 +142,13 @@ render_detail() {
     else
       printf '%s' '<p>Source availability is private or unknown; no public install is claimed.</p>'
     fi
-    printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section><section class="card"><h2>Workflow capture</h2><p>No release-qualified themed capture is recorded. Proof receipts and screenshots are separate evidence.</p></section></div>'
+    if [ -e "$root/data/project_captures/$id.sdn" ]; then
+      printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section></div><section class="card"><h2>Workflow capture</h2>'
+      render_capture
+      printf '%s\n' '</section>'
+    else
+      printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section><section class="card"><h2>Workflow capture</h2><p>No release-qualified themed capture is recorded. Proof receipts and screenshots are separate evidence.</p></section></div>'
+    fi
     printf '<section class="card"><h2>Revision and verification</h2><dl class="proof-details"><dt>Catalog branch</dt><dd>%s</dd><dt>Project revision</dt><dd>%s</dd><dt>Compatibility baseline</dt><dd><a href="%s/commit/%s">%s (%s)</a></dd><dt>Proof status</dt><dd><span class="st st-%s">%s</span></dd><dt>SSpec / test evidence</dt><dd>%s</dd><dt>Last checked</dt><dd>%s</dd><dt>Follow-up</dt><dd>%s</dd></dl></section>\n' "$branch" "$commit" "$release_repo" "$release_commit" "$release_tag" "$release_commit" "$state" "$state" "$evidence" "$checked" "$follow_display"
     printf '%s\n' '<footer><a href="../../projects.html">All projects</a> · Observed revisions are discovery, not proof.</footer></main></body></html>'
   } > "$tmp/projects/$id/index.html"

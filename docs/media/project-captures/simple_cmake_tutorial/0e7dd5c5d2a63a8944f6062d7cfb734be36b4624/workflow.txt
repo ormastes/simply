@@ -1,0 +1,45 @@
+Script started on 2026-12-09 02:01:19+09:00 [COMMAND="set -eux; cmake --version; cmake -S 1.Hello_World -B build/hello; cmake --build build/hello; ./build/hello/hello_world" <not executed on terminal>]
++ cmake --version
+cmake version 4.2.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
++ cmake -S 1.Hello_World -B build/hello
+-- The C compiler identification is Clang 23.1.6
+-- The CXX compiler identification is Clang 23.1.6
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: <home>/.local/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: <home>/.local/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello
++ cmake --build build/hello
+<home>/.simple/sysroot/usr/bin/cmake -S/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/1.Hello_World -B/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello --check-build-system CMakeFiles/Makefile.cmake 0
+<home>/.simple/sysroot/usr/bin/cmake -E cmake_progress_start /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello/CMakeFiles /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello'
+/usr/bin/gmake  -f CMakeFiles/hello_world.dir/build.make CMakeFiles/hello_world.dir/depend
+gmake[2]: Entering directory '/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello'
+cd /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello && <home>/.simple/sysroot/usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/1.Hello_World /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/1.Hello_World /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello/CMakeFiles/hello_world.dir/DependInfo.cmake "--color=" hello_world
+gmake[2]: Leaving directory '/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello'
+/usr/bin/gmake  -f CMakeFiles/hello_world.dir/build.make CMakeFiles/hello_world.dir/build
+gmake[2]: Entering directory '/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello'
+[ 50%] Building CXX object CMakeFiles/hello_world.dir/main.cpp.o
+<home>/.local/bin/clang++    -MD -MT CMakeFiles/hello_world.dir/main.cpp.o -MF CMakeFiles/hello_world.dir/main.cpp.o.d -o CMakeFiles/hello_world.dir/main.cpp.o -c /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/1.Hello_World/main.cpp
+[100%] Linking CXX executable hello_world
+<home>/.simple/sysroot/usr/bin/cmake -E cmake_link_script CMakeFiles/hello_world.dir/link.txt --verbose=1
+<home>/.local/bin/clang++ -Xlinker --dependency-file=CMakeFiles/hello_world.dir/link.d CMakeFiles/hello_world.dir/main.cpp.o -o hello_world
+gmake[2]: Leaving directory '/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello'
+[100%] Built target hello_world
+gmake[1]: Leaving directory '/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello'
+<home>/.simple/sysroot/usr/bin/cmake -E cmake_progress_start /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello/CMakeFiles 0
++ ./build/hello/hello_world
+Hello World!
+
+Script done on 2026-12-09 02:01:21+09:00 [COMMAND_EXIT_CODE="0"]

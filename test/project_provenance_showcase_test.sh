@@ -30,6 +30,8 @@ work=$(mktemp -d); trap 'rm -rf "$tmp" "$work"' EXIT
 cp -R "$root/scripts" "$work/"
 mkdir -p "$work/docs"
 cp "$root/docs/glass.css" "$work/docs/"
+mkdir -p "$work/docs/media"
+cp -R "$root/docs/media/project-captures" "$work/docs/media/"
 mv "$tmp/data" "$work/data"
 proof="$work/data/project_proofs/simple.sdn"; valid="$work/valid.sdn"; cp "$proof" "$valid"
 reject() {
@@ -122,4 +124,17 @@ sh "$work/scripts/project_proof.sh" >/dev/null
 test ! -e "$work/docs/projects/fixture-project/index.html"
 test -f "$work/docs/projects/manual-note/index.html"
 
-echo 'PASS: simulator covers proof states, immutable observations, private metadata, malformed evidence, and catalog detail routes'
+# The source example is independent of the Simple release proof state.
+capture_page="$work/docs/projects/simple_cmake_tutorial/index.html"
+grep -Fq 'Executed source example' "$capture_page"
+grep -Fq 'st-unverified' "$capture_page"
+grep -Fq 'Source-example execution is not Simple SDK or SPM installation qualification.' "$capture_page"
+grep -Fq 'Full captured transcript' "$capture_page"
+capture_media="$work/docs/media/project-captures/simple_cmake_tutorial/0e7dd5c5d2a63a8944f6062d7cfb734be36b4624/terminal.png"
+printf 'corrupt' >> "$capture_media"
+set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
+test "$status" -eq 3
+grep -Fq 'Source capture rejected' "$capture_page"
+grep -Fq 'st-unverified' "$capture_page"
+if grep -Fq 'Executed source example' "$capture_page"; then exit 1; fi
+echo 'PASS: simulator covers proof states, immutable observations, private metadata, malformed evidence, catalog routes, and independent source captures'

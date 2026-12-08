@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Captured CMake terminal workflow</title><link rel="stylesheet" href="glass.css"><style>main{max-width:1140px;margin:2rem auto}.capture{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.35 monospace;background:var(--proof-bg);padding:1.2rem;border-radius:12px}body{padding:0 1rem}.hero h1{font-size:2.6rem;line-height:1.15;margin:.5rem 0 1rem}.hero{padding:1rem 0}</style></head><body class="detail"><main><header class="hero"><p class="eyebrow">Actual PTY transcript · rendered capture</p><h1>Simple CMake Tutorial — Hello World</h1><p>Source 0e7dd5c5 · CMake configure, build and run · Linux x86_64</p></header><section class="card"><pre class="capture">&lt;home&gt;/.local/bin/clang++    -MD -MT CMakeFiles/hello_world.dir/main.cpp.o -MF CMakeFiles/hello_world.dir/main.cpp.o.d -o CMakeFiles/hello_world.dir/main.cpp.o -c /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/1.Hello_World/main.cpp
+[100%] Linking CXX executable hello_world
+&lt;home&gt;/.simple/sysroot/usr/bin/cmake -E cmake_link_script CMakeFiles/hello_world.dir/link.txt --verbose=1
+&lt;home&gt;/.local/bin/clang++ -Xlinker --dependency-file=CMakeFiles/hello_world.dir/link.d CMakeFiles/hello_world.dir/main.cpp.o -o hello_world
+gmake[2]: Leaving directory &#x27;/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello&#x27;
+[100%] Built target hello_world
+gmake[1]: Leaving directory &#x27;/tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello&#x27;
+&lt;home&gt;/.simple/sysroot/usr/bin/cmake -E cmake_progress_start /tmp/simply-cmake-tutorial-0e7dd5c5-20261209/build/hello/CMakeFiles 0
++ ./build/hello/hello_world
+Hello World!
+
+Script done on 2026-12-09 02:01:21+09:00 [COMMAND_EXIT_CODE=&quot;0&quot;]</pre><p>Contiguous end of captured terminal output. Full transcript retained; local home prefix redacted.</p></section></main></body></html>
