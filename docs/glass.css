@@ -4,6 +4,7 @@
    Keep in sync with the OS theme when either side changes. */
 :root {
   --bg: #eef1f7;
+  --proof-bg: #f8f9fc;
   --bg-glow-a: #c7d6ff;
   --bg-glow-b: #ffd9ec;
   --text: #1b2233;
@@ -19,6 +20,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0e1220;
+    --proof-bg: #171c2b;
     --bg-glow-a: #1c2c5e;
     --bg-glow-b: #4a1e46;
     --text: #e8ecf6;
@@ -111,3 +113,27 @@ td.ct .e { color: var(--muted); }
 .card.stale h2 { color: var(--warn); }
 .card.stale ul { margin: 0.4rem 0 0; padding-left: 1.2rem; font-size: 0.85rem; }
 h2 small { color: var(--muted); font-weight: 400; }
+
+
+/* Project routes share the site token source, with solid proof surfaces. */
+.detail main { max-width: 72rem; margin: auto; min-width: 0; }
+.detail nav { margin: 0 0 1.5rem; }
+.detail .hero { text-align: left; max-width: none; }
+.detail .hero h1 { overflow-wrap: anywhere; }
+.detail .eyebrow { color: var(--muted); }
+.detail .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.detail .detail-grid .card { margin: 0; width: 100%; min-width: 0; }
+.detail .proof-details { margin: 0; display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr); gap: 0.6rem 1rem; }
+.detail .proof-details dt { color: var(--muted); font-weight: 600; }
+.detail .proof-details dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.detail code { background: var(--proof-bg); border-radius: 0.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.detail .source-action { display: inline-block; padding: 0.55rem 0.8rem; border: 1px solid currentColor; border-radius: 0.6rem; }
+.detail a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 40rem) {
+  .detail .detail-grid, .detail .proof-details { grid-template-columns: minmax(0, 1fr); }
+  .detail .proof-details dd { margin-bottom: 0.7rem; }
+  .detail .card { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail * { scroll-behavior: auto; transition: none; animation: none; }
+}

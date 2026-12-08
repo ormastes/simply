@@ -17,6 +17,11 @@ the world's major software classes in the
   with SimpleOS).
 - `docs/projects.html` — immutable project-propagation proofs, pinned to the
   current Simple beta rather than moving branches.
+- `docs/projects/<project-id>/` — generated project details using the same
+  receipt projection, with catalog capabilities, source availability, and
+  explicit missing install/capture evidence. New catalog IDs get routes
+  automatically; no tool routes are claimed without an installed entrypoint
+  inventory.
 - `examples/` — the Simple example corpus, migrated from ormastes/simple.
 - `scripts/update_site.sh` — regenerates the site from the registry; run daily
   by CI.

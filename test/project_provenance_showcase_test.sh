@@ -40,10 +40,26 @@ reject() {
 
 sh "$work/scripts/project_proof.sh" >/dev/null
 grep -q 'simple.*st-verified' "$work/docs/projects.html"
+# The detail renderer uses the very same validated projection as the aggregate.
+grep -Fq 'href="projects/simple/"' "$work/docs/projects.html"
+grep -Fq 'st-verified' "$work/docs/projects/simple/index.html"
+grep -Fq 'href="../../glass.css"' "$work/docs/projects/simple/index.html"
+grep -Fq 'No release-qualified SPM installation command' "$work/docs/projects/simple/index.html"
+grep -Fq 'No release-qualified themed capture' "$work/docs/projects/simple/index.html"
+while IFS='|' read -r project _; do
+  case "$project" in ''|'#'*) continue;; esac
+  test -f "$work/docs/projects/$project/index.html"
+  grep -Fxq "$project" "$work/docs/projects/.generated-project-ids"
+done < "$work/data/projects.sdn"
+test "$(wc -l < "$work/docs/projects/.generated-project-ids")" -eq "$(grep -cv '^#' "$work/data/projects.sdn")"
+
 
 mv "$proof" "$proof.absent"
 sh "$work/scripts/project_proof.sh" >/dev/null
 grep -q 'simple.*st-unverified' "$work/docs/projects.html"
+grep -Fq 'st-unverified' "$work/docs/projects/simple/index.html"
+! grep -Fq 'st-verified' "$work/docs/projects/simple/index.html"
+
 grep -q 'observed, not proof' "$work/docs/projects.html"
 grep -q 'private revision withheld' "$work/docs/projects.html"
 mv "$proof.absent" "$proof"
@@ -81,4 +97,29 @@ set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
 grep -q 'st-failed' "$work/docs/projects.html"
 mv "$work/observations.valid" "$work/data/project_observations.sdn"
 
-echo 'PASS: simulator covers proof states, immutable observations, private metadata, and malformed evidence'
+# Catalog additions and retirements drive routes without hand-coded pages.
+cp "$valid" "$proof"
+printf '%s\n' 'fixture-project|https://github.com/ormastes/fixture-project|main|I01' >> "$work/data/projects.sdn"
+printf '%s\n' 'fixture-project|main|private|none|none|private|2026-09-07T12:00:00Z' >> "$work/data/project_observations.sdn"
+sh "$work/scripts/project_proof.sh" >/dev/null
+test -f "$work/docs/projects/fixture-project/index.html"
+grep -Fq 'st-unverified' "$work/docs/projects/fixture-project/index.html"
+! grep -Fq 'View source repository' "$work/docs/projects/fixture-project/index.html"
+mkdir -p "$work/docs/projects/manual-note"
+printf '%s\n' 'manually authored' > "$work/docs/projects/manual-note/index.html"
+
+# Duplicate identities must fail before writing index or new detail output.
+cp "$work/docs/projects.html" "$work/index.before"
+printf '%s\n' 'fixture-project|https://github.com/ormastes/fixture-project|main|I01' >> "$work/data/projects.sdn"
+set +e
+sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?
+set -e
+test "$status" -eq 1
+cmp "$work/index.before" "$work/docs/projects.html"
+sed -i '/^fixture-project|/d' "$work/data/projects.sdn"
+sed -i '/^fixture-project|/d' "$work/data/project_observations.sdn"
+sh "$work/scripts/project_proof.sh" >/dev/null
+test ! -e "$work/docs/projects/fixture-project/index.html"
+test -f "$work/docs/projects/manual-note/index.html"
+
+echo 'PASS: simulator covers proof states, immutable observations, private metadata, malformed evidence, and catalog detail routes'
