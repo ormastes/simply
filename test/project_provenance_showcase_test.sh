@@ -125,6 +125,19 @@ test ! -e "$work/docs/projects/fixture-project/index.html"
 test -f "$work/docs/projects/manual-note/index.html"
 
 # The source example is independent of the Simple release proof state.
+nvim_page="$work/docs/projects/simple.nvim/index.html"
+grep -Fq 'Decoded actual terminal screen, not a simulated interface.' "$nvim_page"
+grep -Fq 'fixture.spl (synthetic)' "$nvim_page"
+grep -Fq 'st-unverified' "$nvim_page"
+nvim_fixture="$work/docs/media/project-captures/simple.nvim/8c79c19bc34c6f9832621a479cc4ab2118f73132/fixture.spl.txt"
+cp "$nvim_fixture" "$work/nvim-fixture.valid"
+printf 'changed' >> "$nvim_fixture"
+set +e; sh "$work/scripts/project_proof.sh" >/dev/null 2>&1; status=$?; set -e
+test "$status" -eq 3
+grep -Fq 'Source capture rejected' "$nvim_page"
+grep -Fq 'st-unverified' "$nvim_page"
+cp "$work/nvim-fixture.valid" "$nvim_fixture"
+sh "$work/scripts/project_proof.sh" >/dev/null
 capture_page="$work/docs/projects/simple_cmake_tutorial/index.html"
 grep -Fq 'Executed source example' "$capture_page"
 grep -Fq 'st-unverified' "$capture_page"

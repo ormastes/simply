@@ -1,0 +1,18 @@
+vim.opt.runtimepath:prepend(vim.env.SIMPLE_NVIM_PLUGIN)
+vim.cmd("filetype plugin indent on")
+require("simple").setup({
+  lsp = { enabled = false },
+  treesitter = { ensure_installed = false },
+  math = { enabled = false },
+  commands = { enabled = true },
+  keymaps = { enabled = false },
+})
+vim.opt.number = true
+vim.opt.foldcolumn = "1"
+vim.opt.background = "dark"
+local hl = vim.api.nvim_set_hl
+hl(0, "Normal", { fg = "#e8edf8", bg = "#111522" })
+hl(0, "Folded", { fg = "#9caeff", bg = "#232c49", bold = true })
+hl(0, "LineNr", { fg = "#9aa4ba", bg = "#111522" })
+hl(0, "FoldColumn", { fg = "#9caeff", bg = "#111522" })
+hl(0, "StatusLine", { fg = "#e8edf8", bg = "#303a62", bold = true })

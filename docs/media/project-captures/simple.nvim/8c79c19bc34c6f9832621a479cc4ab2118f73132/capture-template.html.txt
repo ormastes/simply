@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Captured Neovim terminal</title><link rel="stylesheet" href="glass.css"><style>main{max-width:1140px;margin:2rem auto}.capture{white-space:pre;font:15px/1.15 monospace;background:#0e1220;padding:1rem;border-radius:12px;overflow:hidden}body{padding:0 1rem}.hero h1{font-size:2.6rem;line-height:1.15;margin:.5rem 0 1rem}.hero{padding:1rem 0}</style></head><body class="detail"><main><header class="hero"><p class="eyebrow">Actual Neovim PTY screen · decoded terminal replay</p><h1>simple.nvim — Brief view</h1><p>Project 8c79c19b · Neovim 0.11.6 · actual :SimpleBrief command · Linux x86_64</p></header><section class="card"><pre class="capture"><span style="color:#7b9dff;background-color:#0e1220">+</span><span style="color:#98a2ba;background-color:#0e1220">  1 </span><span style="color:#7b9dff;background-color:#171c2b;font-weight:bold">fn square(value: i64) -&gt; i64 ... (4 lines)·····················································</span>
+<span style="color:#7b9dff;background-color:#0e1220">+</span><span style="color:#98a2ba;background-color:#0e1220">  5 </span><span style="color:#7b9dff;background-color:#171c2b;font-weight:bold">fn main() ... (3 lines)········································································</span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#4f5258;background-color:#0e1220">~                                                                                                   </span>
+<span style="color:#e8ecf6;background-color:#1c2c5e;font-weight:bold">fixture.spl                                                                       5,1            All</span>
+<span style="color:#e8ecf6;background-color:#0e1220">Simple Brief View: showing signatures only. Use :SimpleBriefExpand to expand.                       </span></pre><p>Actual 100×28 terminal grid immediately before alternate-screen exit. LSP and optional parser disabled; local fold fallback exercised.</p></section></main></body></html>
