@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "7a5d5f7825e5203600d2f4fbff7b812f1ca59814"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-08T17:13:02Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "projects/simple_cmake_tutorial/index.html", "light", 1280, 900, "bd70d3646b306df967db76a880599f0fdfb7c2bbe20442ee1eda7f02748cbfec", "7d03ea2a3ddf32d9019d84491e9c351b7c8311f5920f3e6f7153cd660b1b3253", "projects_simple_cmake_tutorial_index.html-1280-900-light.png"
+    "projects/simple_cmake_tutorial/index.html", "light", 320, 900, "bd70d3646b306df967db76a880599f0fdfb7c2bbe20442ee1eda7f02748cbfec", "2481fd36f0e1a33604135ebd072bf2f2517b1037aac6b670196b30fd1e2790be", "projects_simple_cmake_tutorial_index.html-320-900-light.png"
+    "projects/simple_cmake_tutorial/index.html", "dark", 1280, 900, "bd70d3646b306df967db76a880599f0fdfb7c2bbe20442ee1eda7f02748cbfec", "499ca947cd72a41e3f72ca7cf1a00d164329953b687501ace0df133113d55754", "projects_simple_cmake_tutorial_index.html-1280-900-dark.png"
+    "projects/simple_cmake_tutorial/index.html", "dark", 320, 900, "bd70d3646b306df967db76a880599f0fdfb7c2bbe20442ee1eda7f02748cbfec", "8f14bf70af9c4a4e93d7a1c0210e74b7748a3eed449707c79a1529a884cf706c", "projects_simple_cmake_tutorial_index.html-320-900-dark.png"
