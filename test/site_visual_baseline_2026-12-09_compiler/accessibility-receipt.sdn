@@ -1,0 +1,10 @@
+schema: "simply.site-route-accessibility-observation/v1"
+source_revision: "6397a84bd0c37d164c461e0334825ca216563d8d"
+route: "tools/compiler/index.html"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+probe_sha256: "325795f7fec1169d7384b80d6bc446729500e1967cd11f9b05796b636e6e0129"
+raw_results_sha256: "ce0c564c7523a1aa5386e53f7337f48235360857dacfe43718b2846f710606d4"
+observations |type, passed, total|
+    "layout", 4, 4
+    "focus", 24, 24
+    "contrast", 4, 4
