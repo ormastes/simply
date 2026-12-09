@@ -1,9 +1,9 @@
 schema: "simply.site-route-accessibility-observation/v1"
-source_revision: "29e74c98be215bef445c09ebf327096fbd307141"
+source_revision: "fab97a4ee4ef536869c84dbb0515fe45891fd7a7"
 route: "tools/cli-spm/index.html"
 stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
 probe_sha256: "325795f7fec1169d7384b80d6bc446729500e1967cd11f9b05796b636e6e0129"
-raw_results_sha256: "aea5c3fac472772728bffad5849232066da1c22c748786be2e37b1ef85cfd5e3"
+raw_results_sha256: "a295ca5e645da80dba4a3840110ce9dcd14d6f57f3cda5eda22a98aaab5e467b"
 observations |type, passed, total|
     "layout", 4, 4
     "focus", 24, 24
