@@ -49,7 +49,7 @@ test ! -e "$tmp/docs/tools/cli-fixture-tool/index.html"
 test -f "$tmp/docs/tools/manual-note/index.html"
 # A local standalone observation cannot promote the installed command.
 mkdir -p "$tmp/data/tool_captures" "$tmp/docs/media"
-cp "$root/data/tool_captures/cli-orchestrator.sdn" "$root/data/tool_captures/devhub.sdn" "$root/data/tool_captures/cli-caret.sdn" "$tmp/data/tool_captures/"
+cp "$root/data/tool_captures/cli-orchestrator.sdn" "$root/data/tool_captures/devhub.sdn" "$root/data/tool_captures/cli-caret.sdn" "$root/data/tool_captures/compiler.sdn" "$tmp/data/tool_captures/"
 cp -R "$root/docs/media/tool-captures" "$tmp/docs/media/"
 sh "$renderer" >/dev/null
 page="$tmp/docs/tools/cli-orchestrator/index.html"
@@ -62,6 +62,18 @@ grep -Fq 'Actual local native-fixture browser observation' "$devhub_page"
 grep -Fq 'Installed qualification unverified' "$devhub_page"
 grep -Fq 'No release-qualified SPM installation command' "$devhub_page"
 grep -Fq 'Selectable workflow observation' "$devhub_page"
+compiler_page="$tmp/docs/tools/compiler/index.html"
+grep -Fq 'using the admitted Stage 2 executable' "$compiler_page"
+grep -Fq 'Installed qualification unverified' "$compiler_page"
+grep -Fq 'Stage 2 admission receipt excerpt' "$compiler_page"
+compiler_assets="$tmp/docs/media/tool-captures/compiler/d6e1edd777d2dba6f9c88d1170b7b8fcaa72ab3e"
+for command in targets linkers; do
+  printf '$ simple %s\n' "$command"
+  cat "$compiler_assets/$command.stdout.txt"
+  printf '[exit 0; stderr empty]\n'
+  if [ "$command" = targets ]; then printf '\n'; fi
+done > "$tmp/compiler-transcript"
+cmp "$tmp/compiler-transcript" "$compiler_assets/workflow.txt"
 caret_page="$tmp/docs/tools/cli-caret/index.html"
 grep -Fq 'The native fixture returned the complete page HTML' "$caret_page"
 grep -Fq 'Hosted Caret access, browser interaction and installed CLI execution remain unverified' "$caret_page"

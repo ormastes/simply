@@ -35,3 +35,15 @@ compiler, fixture executable, browser and both admitted and refused outputs.
 The capture timestamp uses the retained PNG's modification time. The receipt
 provides no evidence of a hosted query, authenticated interaction or installed
 `simple caret` execution.
+
+The compiler observation ran the documented `targets` and `linkers` commands
+in an empty private workspace using the admitted Stage 2 executable. Each
+command returned exit 0 and empty stderr. The two stdout files retain all bytes
+including the compile examples printed by the executable. Firefox rendered
+these bytes with command and exit labels. The linker statuses describe this
+host. Neither compile examples nor cross-target builds were executed.
+
+The source revision identifies the checkout. The admission excerpt also binds
+the exact build input snapshot and the complete original admission receipt by
+digest. The linked historical startup receipt independently identifies the
+producer, while this observation supplies the command results.

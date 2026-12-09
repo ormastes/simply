@@ -1,0 +1,10 @@
+Available native linkers:
+
+  mold      Modern linker (fastest, recommended)  [installed]
+  lld       LLVM linker (fast, widely available)  [installed]
+  ld        GNU linker (default, always available)  [installed]
+
+Auto-detection preference: mold > lld > ld
+
+Usage:
+  simple compile app.spl --linker mold

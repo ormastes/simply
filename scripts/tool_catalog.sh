@@ -41,6 +41,9 @@ render_tool_capture() {
   cap_theme=$(cap_one theme) || return 2
   case "$cap_kind:$cap_lineage:$cap_theme" in
     rendered-stdout:unverified:dark) cap_pairs="theme_sha256:glass.css media_sha256:terminal.png transcript_sha256:workflow.txt template_sha256:capture-template.html.txt";;
+    rendered-compiler-discovery:stage2-admitted:dark)
+      [ "$id" = compiler ] || return 2
+      cap_pairs="theme_sha256:glass.css media_sha256:terminal.png transcript_sha256:workflow.txt template_sha256:capture-template.html.txt targets_sha256:targets.stdout.txt linkers_sha256:linkers.stdout.txt admission_excerpt_sha256:admission.env.txt";;
     browser-local-ui:native-fixture:light)
       cap_pairs="theme_sha256:theme.css media_sha256:dashboard.png transcript_sha256:workflow.txt dom_sha256:rendered-dom.html.txt";;
     native-returned-html:native-fixture:dark)
@@ -86,6 +89,12 @@ render_tool_capture() {
     printf '<p>Related local standalone observation, not the installed command or a release-qualified capture. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
     printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered retained stdout; not a live terminal screenshot. %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
     printf '<p><a href="../../%s/workflow.txt">Selectable transcript</a> · <a href="%s/tree/%s">Evidence revision</a> · <a href="%s/tree/%s">Fixture revision</a></p><p>Producer SHA-256: <code>%s</code>. Source lineage, SDK and package unverified.</p>\n' "$cap_rel" "$repo" "$cap_evidence" "$repo" "$cap_fixture" "$cap_producer"
+  elif [ "$cap_kind" = rendered-compiler-discovery ]; then
+    grep -Fxq "candidate_sha256=$cap_producer" "$cap_dir/admission.env.txt" &&
+      grep -Fxq 'status=admitted' "$cap_dir/admission.env.txt" || return 2
+    printf '<p>Run <code>simple targets</code> to see the target names and <code>simple linkers</code> to see which linkers the compiler detects on the current host. Both commands exited 0 on %s using the admitted Stage 2 executable. The printed compile commands are usage examples.</p>\n' "$(printf '%s' "$cap_platform" | html_text)"
+    printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered stdout from both commands, %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
+    printf '<p><a href="../../%s/workflow.txt">Selectable transcript</a> · <a href="../../%s/admission.env.txt">Stage 2 admission receipt excerpt</a> · <a href="%s/tree/%s">Source checkout revision</a> · <a href="%s/blob/%s/doc/03_plan/release/1.0.0/completion_c4_stage2_startup_baseline_2026-12-09.md">Prior compiler identity evidence</a></p><p>Producer SHA-256: <code>%s</code>. Installed SDK and package qualification remain unverified.</p>\n' "$cap_rel" "$cap_rel" "$repo" "$cap_fixture" "$repo" "$cap_evidence" "$cap_producer"
   elif [ "$cap_kind" = browser-local-ui ]; then
     printf '<p>Actual local native-fixture browser observation, not installed or authenticated team-server qualification. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
     printf '<figure style="margin:0"><img src="../../%s/dashboard.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Actual browser screenshot of the local fixture UI. %s, light 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
