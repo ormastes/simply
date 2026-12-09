@@ -1,0 +1,13 @@
+source_revision: "1ce0b7bf6ac45a11ff83a7c670f1666828ee8a3e"
+compiler_sha256: "11634635f66634cc8f8f56a6a5667d63ddc17f98282b99c747e570e225c53464"
+probe_sha256: "897b6b2f49c5297fe5d4a0002c4551cb0bcae3fb54baa1f07e7d9002d4f1b10a"
+fixture: "test/fixtures/llm_caret/a2ui_trace_evidence/main.spl"
+capture: "GDB binary-memory dump of complete returned page text from the exact fixture executable; Firefox local file screenshot"
+browser: "Mozilla Firefox 162.0"
+viewport_width: 1280
+viewport_height: 900
+theme: "existing dark workbench stylesheet"
+scope: "synthetic fixture; collapsed semantic details; no hosted query or browser interaction"
+|case, html, html_sha256, png, png_sha256, browser_exit|
+"admitted", "admitted-page.html", "264582af81764ac02c3f3b3d874e30e388b00ff58c3a2a2398adb20e09696557", "admitted-page.png", "5c21b4d79830101fecb46fffcc3ba31fc5a5a485e2c9956844e87bcae121003a", 0
+"refused", "refused-page.html", "323ffec0869c20c8e2d1d805d96289ecc633a70589a98b235fb7a13d3844868d", "refused-page.png", "ea0b7a1890d512c32707b450370f4c7960ddb706ef5140da14971fd147952d51", 0

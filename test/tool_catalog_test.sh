@@ -49,7 +49,7 @@ test ! -e "$tmp/docs/tools/cli-fixture-tool/index.html"
 test -f "$tmp/docs/tools/manual-note/index.html"
 # A local standalone observation cannot promote the installed command.
 mkdir -p "$tmp/data/tool_captures" "$tmp/docs/media"
-cp "$root/data/tool_captures/cli-orchestrator.sdn" "$root/data/tool_captures/devhub.sdn" "$tmp/data/tool_captures/"
+cp "$root/data/tool_captures/cli-orchestrator.sdn" "$root/data/tool_captures/devhub.sdn" "$root/data/tool_captures/cli-caret.sdn" "$tmp/data/tool_captures/"
 cp -R "$root/docs/media/tool-captures" "$tmp/docs/media/"
 sh "$renderer" >/dev/null
 page="$tmp/docs/tools/cli-orchestrator/index.html"
@@ -62,6 +62,21 @@ grep -Fq 'Actual local native-fixture browser observation' "$devhub_page"
 grep -Fq 'Installed qualification unverified' "$devhub_page"
 grep -Fq 'No release-qualified SPM installation command' "$devhub_page"
 grep -Fq 'Selectable workflow observation' "$devhub_page"
+caret_page="$tmp/docs/tools/cli-caret/index.html"
+grep -Fq 'The native fixture returned the complete page HTML' "$caret_page"
+grep -Fq 'Hosted Caret access, browser interaction and installed CLI execution remain unverified' "$caret_page"
+grep -Fq 'Installed qualification unverified' "$caret_page"
+grep -Fq 'Exact returned HTML (text)' "$caret_page"
+cp "$caret_page" "$tmp/original-caret-page"
+caret_assets="$tmp/docs/media/tool-captures/cli-caret/1ce0b7bf6ac45a11ff83a7c670f1666828ee8a3e"
+cp "$caret_assets/admitted-page.html.txt" "$tmp/original-caret-html"
+printf 'changed' >> "$caret_assets/admitted-page.html.txt"
+set +e
+sh "$renderer" >/dev/null 2>&1; status=$?
+set -e
+test "$status" -eq 2
+cmp "$tmp/original-caret-page" "$caret_page"
+cp "$tmp/original-caret-html" "$caret_assets/admitted-page.html.txt"
 cp "$page" "$tmp/observed-page"
 media="$tmp/docs/media/tool-captures/cli-orchestrator/1becf872baa1f738e77175b531c8bef239f25b7c/terminal.png"
 printf 'tampered' >> "$media"

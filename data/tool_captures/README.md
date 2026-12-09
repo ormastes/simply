@@ -25,3 +25,13 @@ not a reconstruction. The retained DOM-as-text and its extracted composed CSS
 identify the product's Fluid OS light theme from the fixture source revision.
 The prior build receipt identifies the compiler and producer. This does not
 qualify the DevHub installed wrapper, authenticated team server or SPM package.
+
+The `cli-caret` capture shows the Caret Workbench trace page for a synthetic
+snapshot. In Simple PR 15698 a debugger saved the complete HTML returned by
+the native fixture. Firefox opened that file locally. The shipped PNG and
+HTML-as-text are exact copies for the admitted case, and `theme.css` contains
+the embedded stylesheet bytes. The original receipt records the source,
+compiler, fixture executable, browser and both admitted and refused outputs.
+The capture timestamp uses the retained PNG's modification time. The receipt
+provides no evidence of a hosted query, authenticated interaction or installed
+`simple caret` execution.

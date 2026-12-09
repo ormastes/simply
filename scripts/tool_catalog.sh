@@ -42,11 +42,17 @@ render_tool_capture() {
   case "$cap_kind:$cap_lineage:$cap_theme" in
     rendered-stdout:unverified:dark) cap_pairs="theme_sha256:glass.css media_sha256:terminal.png transcript_sha256:workflow.txt template_sha256:capture-template.html.txt";;
     browser-local-ui:native-fixture:light)
-      cap_compiler=$(cap_one compiler_sha256) || return 2
-      printf '%s' "$cap_compiler" | grep -Eq '^[0-9a-f]{64}$' || return 2
       cap_pairs="theme_sha256:theme.css media_sha256:dashboard.png transcript_sha256:workflow.txt dom_sha256:rendered-dom.html.txt";;
+    native-returned-html:native-fixture:dark)
+      cap_fixture_path=$(cap_one fixture_path) || return 2
+      printf '%s' "$cap_fixture_path" | grep -Eq '^test/fixtures/([a-z0-9_]+/)+[a-z0-9_]+[.]spl$' || return 2
+      cap_pairs="theme_sha256:theme.css media_sha256:admitted-page.png html_sha256:admitted-page.html.txt receipt_sha256:receipt.sdn";;
     *) return 2;;
   esac
+  if [ "$cap_lineage" = native-fixture ]; then
+    cap_compiler=$(cap_one compiler_sha256) || return 2
+    printf '%s' "$cap_compiler" | grep -Eq '^[0-9a-f]{64}$' || return 2
+  fi
   cap_fixture=$(cap_one fixture_revision) || return 2
   cap_evidence=$(cap_one evidence_revision) || return 2
   cap_producer=$(cap_one producer_sha256) || return 2
@@ -80,10 +86,22 @@ render_tool_capture() {
     printf '<p>Related local standalone observation, not the installed command or a release-qualified capture. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
     printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered retained stdout; not a live terminal screenshot. %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
     printf '<p><a href="../../%s/workflow.txt">Selectable transcript</a> · <a href="%s/tree/%s">Evidence revision</a> · <a href="%s/tree/%s">Fixture revision</a></p><p>Producer SHA-256: <code>%s</code>. Source lineage, SDK and package unverified.</p>\n' "$cap_rel" "$repo" "$cap_evidence" "$repo" "$cap_fixture" "$cap_producer"
-  else
+  elif [ "$cap_kind" = browser-local-ui ]; then
     printf '<p>Actual local native-fixture browser observation, not installed or authenticated team-server qualification. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
     printf '<figure style="margin:0"><img src="../../%s/dashboard.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Actual browser screenshot of the local fixture UI. %s, light 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
     printf '<p><a href="../../%s/workflow.txt">Selectable workflow observation</a> · <a href="%s/tree/%s">Prior fixture evidence</a> · <a href="%s/tree/%s">Fixture revision</a></p><p>Producer SHA-256: <code>%s</code>. Compiler SHA-256: <code>%s</code>. Installed SDK and package unverified.</p>\n' "$cap_rel" "$repo" "$cap_evidence" "$repo" "$cap_fixture" "$cap_producer" "$cap_compiler"
+  else
+    cap_upstream="$cap_dir/receipt.sdn"
+    [ "$cap_theme_revision" = "$cap_fixture" ] &&
+      grep -Fxq "source_revision: \"$cap_fixture\"" "$cap_upstream" &&
+      grep -Fxq "fixture: \"$cap_fixture_path\"" "$cap_upstream" &&
+      grep -Fxq "compiler_sha256: \"$cap_compiler\"" "$cap_upstream" &&
+      grep -Fxq "probe_sha256: \"$cap_producer\"" "$cap_upstream" &&
+      grep -Fxq "browser: \"$cap_browser\"" "$cap_upstream" &&
+      grep -Fxq "\"admitted\", \"admitted-page.html\", \"$(cap_one html_sha256)\", \"admitted-page.png\", \"$(cap_one media_sha256)\", 0" "$cap_upstream" || return 2
+    printf '<p>%s. The native fixture returned the complete page HTML. %s opened the saved file locally. Hosted Caret access, browser interaction and installed CLI execution remain unverified.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_browser" | html_text)"
+    printf '<figure style="margin:0"><img src="../../%s/admitted-page.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Local rendering of the admitted fixture page in the dark workbench theme, 1280×900.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)"
+    printf '<p><a href="../../%s/admitted-page.html.txt">Exact returned HTML (text)</a> · <a href="../../%s/receipt.sdn">Capture receipt</a> · <a href="%s/blob/%s/%s">Native fixture source</a> · <a href="%s/tree/%s">Evidence revision</a></p><p>Producer SHA-256: <code>%s</code>. Compiler SHA-256: <code>%s</code>. Installed SDK and package unverified.</p>\n' "$cap_rel" "$cap_rel" "$repo" "$cap_fixture" "$cap_fixture_path" "$repo" "$cap_evidence" "$cap_producer" "$cap_compiler"
   fi
 }
 [ ! -L "$root/data/tool_captures" ] || exit 2
