@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "045526dcd71d8471ee4b19a62b88b195254a9503"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-09T06:33:51Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "tools/mcp-server/index.html", "light", 1280, 900, "b4b67a4fb2909e05beb1ee77635f066e9816569660ae3056352ccc4bfcc6c4ca", "6a5ac78d98696bd17255e5b241fe8704e81bfdf8229c6d1234851aadedeb4690", "tools_mcp-server_index.html-1280-900-light.png"
+    "tools/mcp-server/index.html", "light", 320, 900, "b4b67a4fb2909e05beb1ee77635f066e9816569660ae3056352ccc4bfcc6c4ca", "851e8b4213a5178f896f9d56ef2a30217393b8cb2982e0618e3087da899d7f5f", "tools_mcp-server_index.html-320-900-light.png"
+    "tools/mcp-server/index.html", "dark", 1280, 900, "b4b67a4fb2909e05beb1ee77635f066e9816569660ae3056352ccc4bfcc6c4ca", "c253b0884b1e6e495ac8f2e86850e3e9ca8f7eaac9320cb0fd21d811ded37f92", "tools_mcp-server_index.html-1280-900-dark.png"
+    "tools/mcp-server/index.html", "dark", 320, 900, "b4b67a4fb2909e05beb1ee77635f066e9816569660ae3056352ccc4bfcc6c4ca", "4a6b15d6c39f9fce6f821cc7c1571e75f198fa09f654f57cc4b8ab79efd7a968", "tools_mcp-server_index.html-320-900-dark.png"
