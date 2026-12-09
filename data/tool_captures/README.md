@@ -48,7 +48,7 @@ the exact build input snapshot and the complete original admission receipt by
 digest. The linked historical startup receipt independently identifies the
 producer, while this observation supplies the command results.
 
-The SPM observation uses the frozen signed graph retained in Simple PR 15745.
+The SPM observation uses the frozen package graph and signed registry metadata retained in Simple PR 15745.
 The local native fixture and SPM registry install dispatch both call
 `run_registry_install_command`. The fixture also invokes the production managed
 verification handler. The frozen install activated a four-package graph. A subsequent install
