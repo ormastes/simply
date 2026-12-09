@@ -1,0 +1,10 @@
+Actual native loopback DevHub dashboard observation
+Fixture: test/fixtures/devhub/headless_gui/main.spl
+Action: click Tasks; preview only; no command executed
+Browser title: DevHub
+Visible status: Tasks selected
+Selected detail: Tasks
+Command preview: devhub tasks list --state open
+Viewport: 1280x900 CSS px, scale 1, light
+Server terminated after screenshot: exit -15
+No tracker request or terminal command executed.

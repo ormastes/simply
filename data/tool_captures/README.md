@@ -15,3 +15,13 @@ installed `simple orchestrator` invocation, or container workflow**. The evidenc
 revision and fixture pin differ from the source catalog pin; each retains its
 own meaning. The standalone binary has unverified source/SDK/package lineage.
 The site keeps the existing installed qualification and installation refusal.
+
+The `devhub` observation is a different capture kind: an actual Firefox screen
+of the native local loopback fixture from Simple PR 15605. A fresh synthetic
+workspace and configuration paths were used. The browser selected Tasks and
+observed `Tasks selected` plus the exact command preview; no command or tracker
+request was executed. The PNG is an actual 1280×900 CSS-pixel browser capture,
+not a reconstruction. The retained DOM-as-text and its extracted composed CSS
+identify the product's Fluid OS light theme from the fixture source revision.
+The prior build receipt identifies the compiler and producer. This does not
+qualify the DevHub installed wrapper, authenticated team server or SPM package.

@@ -34,9 +34,19 @@ cap_one() {
 render_tool_capture() {
   [ ! -L "$root/data/tool_captures" ] && [ ! -L "$cap_receipt" ] && [ -f "$cap_receipt" ] || return 2
   [ "$(cap_one schema)" = tool-observation-capture-v1 ] && [ "$(cap_one tool)" = "$id" ] &&
-    [ "$(cap_one result)" = observed-not-qualified ] && [ "$(cap_one capture_kind)" = rendered-stdout ] &&
-    [ "$(cap_one producer_lineage)" = unverified ] && [ "$(cap_one sdk)" = unverified ] &&
+    [ "$(cap_one result)" = observed-not-qualified ] && [ "$(cap_one sdk)" = unverified ] &&
     [ "$(cap_one package)" = unverified ] || return 2
+  cap_kind=$(cap_one capture_kind) || return 2
+  cap_lineage=$(cap_one producer_lineage) || return 2
+  cap_theme=$(cap_one theme) || return 2
+  case "$cap_kind:$cap_lineage:$cap_theme" in
+    rendered-stdout:unverified:dark) cap_pairs="theme_sha256:glass.css media_sha256:terminal.png transcript_sha256:workflow.txt template_sha256:capture-template.html.txt";;
+    browser-local-ui:native-fixture:light)
+      cap_compiler=$(cap_one compiler_sha256) || return 2
+      printf '%s' "$cap_compiler" | grep -Eq '^[0-9a-f]{64}$' || return 2
+      cap_pairs="theme_sha256:theme.css media_sha256:dashboard.png transcript_sha256:workflow.txt dom_sha256:rendered-dom.html.txt";;
+    *) return 2;;
+  esac
   cap_fixture=$(cap_one fixture_revision) || return 2
   cap_evidence=$(cap_one evidence_revision) || return 2
   cap_producer=$(cap_one producer_sha256) || return 2
@@ -47,7 +57,7 @@ render_tool_capture() {
   cap_platform=$(cap_one platform) || return 2
   cap_workflow=$(cap_one workflow) || return 2
   cap_browser=$(cap_one browser) || return 2
-  [ "$(cap_one theme)" = dark ] && [ "$(cap_one viewport)" = 1280x900 ] || return 2
+  [ "$(cap_one viewport)" = 1280x900 ] || return 2
   for cap_revision in "$cap_fixture" "$cap_evidence" "$cap_theme_revision"; do
     printf '%s' "$cap_revision" | grep -Eq '^[0-9a-f]{40}$' || return 2
   done
@@ -59,15 +69,22 @@ render_tool_capture() {
   cap_dir="$root/docs/$cap_rel"
   [ ! -L "$root/docs/media" ] && [ ! -L "$root/docs/media/tool-captures" ] &&
     [ ! -L "$root/docs/media/tool-captures/$id" ] && [ ! -L "$cap_dir" ] && [ -d "$cap_dir" ] || return 2
-  for cap_pair in 'theme_sha256 glass.css' 'media_sha256 terminal.png' 'transcript_sha256 workflow.txt' 'template_sha256 capture-template.html.txt'; do
-    set -- $cap_pair
-    cap_hash=$(cap_one "$1") || return 2
+  for cap_pair in $cap_pairs; do
+    cap_key=${cap_pair%%:*}
+    cap_file=${cap_pair#*:}
+    cap_hash=$(cap_one "$cap_key") || return 2
     printf '%s' "$cap_hash" | grep -Eq '^[0-9a-f]{64}$' || return 2
-    [ ! -L "$cap_dir/$2" ] && [ -f "$cap_dir/$2" ] && [ "$(sha256sum "$cap_dir/$2" | cut -d' ' -f1)" = "$cap_hash" ] || return 2
+    [ ! -L "$cap_dir/$cap_file" ] && [ -f "$cap_dir/$cap_file" ] && [ "$(sha256sum "$cap_dir/$cap_file" | cut -d' ' -f1)" = "$cap_hash" ] || return 2
   done
-  printf '<p>Related local standalone observation, not the installed command or a release-qualified capture. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
-  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered retained stdout; not a live terminal screenshot. %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
-  printf '<p><a href="../../%s/workflow.txt">Selectable transcript</a> · <a href="%s/tree/%s">Evidence revision</a> · <a href="%s/tree/%s">Fixture revision</a></p><p>Producer SHA-256: <code>%s</code>. Source lineage, SDK and package unverified.</p>\n' "$cap_rel" "$repo" "$cap_evidence" "$repo" "$cap_fixture" "$cap_producer"
+  if [ "$cap_kind" = rendered-stdout ]; then
+    printf '<p>Related local standalone observation, not the installed command or a release-qualified capture. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
+    printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered retained stdout; not a live terminal screenshot. %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
+    printf '<p><a href="../../%s/workflow.txt">Selectable transcript</a> · <a href="%s/tree/%s">Evidence revision</a> · <a href="%s/tree/%s">Fixture revision</a></p><p>Producer SHA-256: <code>%s</code>. Source lineage, SDK and package unverified.</p>\n' "$cap_rel" "$repo" "$cap_evidence" "$repo" "$cap_fixture" "$cap_producer"
+  else
+    printf '<p>Actual local native-fixture browser observation, not installed or authenticated team-server qualification. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
+    printf '<figure style="margin:0"><img src="../../%s/dashboard.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Actual browser screenshot of the local fixture UI. %s, light 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
+    printf '<p><a href="../../%s/workflow.txt">Selectable workflow observation</a> · <a href="%s/tree/%s">Prior fixture evidence</a> · <a href="%s/tree/%s">Fixture revision</a></p><p>Producer SHA-256: <code>%s</code>. Compiler SHA-256: <code>%s</code>. Installed SDK and package unverified.</p>\n' "$cap_rel" "$repo" "$cap_evidence" "$repo" "$cap_fixture" "$cap_producer" "$cap_compiler"
+  fi
 }
 [ ! -L "$root/data/tool_captures" ] || exit 2
 mkdir "$tmp/tools"
