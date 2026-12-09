@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "20d9b0b21f50fb15232b17b443d13b69c0d89eb0"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-09T04:09:53Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "tools/devhub/index.html", "light", 1280, 900, "d6561a249dede0ad703807a74fa0d0959a067b200b53818ac70b4034c8fd5365", "9b9f9fe4fdbeed7624093789aa433a08a9ad083d388853625c38f6cac31baaa5", "tools_devhub_index.html-1280-900-light.png"
+    "tools/devhub/index.html", "light", 320, 900, "d6561a249dede0ad703807a74fa0d0959a067b200b53818ac70b4034c8fd5365", "1954621ffb3994b9b61cec9c30deb4f90dba98269a0726edc53453cb4fcc9854", "tools_devhub_index.html-320-900-light.png"
+    "tools/devhub/index.html", "dark", 1280, 900, "d6561a249dede0ad703807a74fa0d0959a067b200b53818ac70b4034c8fd5365", "bf557e6a15c046ff14b7e08d2a5af9bcdcf78ab27ec297f7c34dfe9419a6c503", "tools_devhub_index.html-1280-900-dark.png"
+    "tools/devhub/index.html", "dark", 320, 900, "d6561a249dede0ad703807a74fa0d0959a067b200b53818ac70b4034c8fd5365", "13a595bdc903d2bdd0968a89db024a5e140b0dc6399e0ca32c668ec973becf7c", "tools_devhub_index.html-320-900-dark.png"
