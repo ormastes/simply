@@ -79,3 +79,5 @@ input schemas. The figure displays decoded fields and the first six tool names
 in response order. Server identity and version are self-reported.
 
 The `lsp-mcp-server` receipt records a standalone local LSP MCP initialization and exact tool-discovery frames; the checksum sidecar matched, no tool was invoked. The launcher requested private network/namespace isolation and a cleared environment. The retained source link is a protocol context, not evidence of the binary build lineage.
+
+The `cli-scv` receipt renders the actual A11 signed checkpoint preparation fixture, upstream receipt, exact stdout and preserved private ACTIVE sentinel. It is read-only in-memory preparation; the final retained outer archive was a rejected control. Not the installed CLI, restore effect or remote publication.

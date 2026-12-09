@@ -1,0 +1,8 @@
+Actual native signed checkpoint preparation fixture (not installed SCV CLI)
+Test source: 380db283092a9c9f31d91ba3728b7a9c21f2c6b4
+Build exit: 0
+Run exit: 0
+Retained actual stdout:
+PASS exact signed SCV checkpoint bytes prepared; private owner generation stayed intact
+Private owner ACTIVE sentinel: prior-owner-generation
+The positive envelope/revisions were checked in memory. The outer archive was overwritten by later negative controls; retained archive is the final rejected wrong-path control. No restore write, activation or remote publication.

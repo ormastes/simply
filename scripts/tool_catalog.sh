@@ -50,6 +50,9 @@ render_tool_capture() {
     rendered-lsp-mcp-stdio:unverified:dark)
       [ "$id" = lsp-mcp-server ] || return 2
       cap_pairs="theme_sha256:glass.css media_sha256:terminal.png transcript_sha256:workflow.txt template_sha256:capture-template.html.txt sidecar_sha256:binary.sha256.txt requests_sha256:requests.wire responses_sha256:responses.wire exit_sha256:process.exit stderr_sha256:stderr.txt";;
+    rendered-scv-checkpoint-owner:native-fixture:dark)
+      [ "$id" = cli-scv ] || return 2
+      cap_pairs="theme_sha256:glass.css media_sha256:terminal.png template_sha256:capture-template.html.txt transcript_sha256:workflow.txt receipt_sha256:owner-receipt.sdn stdout_sha256:fixture.stdout.txt build_exit_sha256:build.exit run_exit_sha256:run.exit sentinel_sha256:active-sentinel.txt";;
     rendered-package-owner:native-fixture:dark)
       [ "$id" = cli-spm ] || return 2
       cap_pairs="theme_sha256:glass.css media_sha256:terminal.png template_sha256:capture-template.html.txt receipt_sha256:owner-receipt.sdn frozen_sha256:frozen-harness.txt verify_sha256:managed-verify.txt refusal_sha256:stale-generation.txt";;
@@ -124,6 +127,23 @@ render_tool_capture() {
     printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Decoded fields from the observed JSON-RPC frames, rendered in %s at 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
     printf '<p><a href="../../%s/workflow.txt">Selectable protocol summary</a> · <a href="../../%s/requests.wire" download>Request frames</a> · <a href="../../%s/responses.wire" download>Complete response frames</a> · <a href="../../%s/binary.sha256.txt">Local binary checksum</a></p>\n' "$cap_rel" "$cap_rel" "$cap_rel" "$cap_rel"
     printf '<p><a href="%s/blob/%s/scripts/check/check-mcp-native-smoke.shs">Framed request sequence</a> · <a href="%s/blob/%s/src/app/simple_lsp_mcp/main.spl">LSP MCP source entry</a></p><p>Local executable SHA-256: <code>%s</code>. The sidecar matched this binary. Its build lineage, installed package and SDK remain unverified.</p>\n' "$repo" "$cap_fixture" "$repo" "$cap_evidence" "$cap_producer"
+  elif [ "$cap_kind" = rendered-scv-checkpoint-owner ]; then
+    cap_upstream="$cap_dir/owner-receipt.sdn"
+    cap_compiler=$(cap_one compiler_sha256) || return 2
+    grep -Fxq "source_revision: \"$cap_fixture\"" "$cap_upstream" &&
+      grep -Fxq "probe_sha256: \"$cap_producer\"" "$cap_upstream" &&
+      grep -Fxq "compiler_sha256: \"$cap_compiler\"" "$cap_upstream" &&
+      grep -Fxq 'attempt5_build_exit: 0' "$cap_upstream" && grep -Fxq 'attempt5_run_exit: 0' "$cap_upstream" &&
+      grep -Fq 'retained_archive_role: "final rejected wrong-path control;' "$cap_upstream" &&
+      grep -Fq "$(cap_one stdout_sha256)" "$cap_upstream" && grep -Fq "$(cap_one sentinel_sha256)" "$cap_upstream" &&
+      [ "$(cap_one build_exit)" = 0 ] && [ "$(cat "$cap_dir/build.exit")" = 0 ] &&
+      [ "$(cap_one run_exit)" = 0 ] && [ "$(cat "$cap_dir/run.exit")" = 0 ] &&
+      [ "$(cat "$cap_dir/active-sentinel.txt")" = prior-owner-generation ] &&
+      grep -Fxq 'PASS exact signed SCV checkpoint bytes prepared; private owner generation stayed intact' "$cap_dir/fixture.stdout.txt" || return 2
+    printf '<p>A private native fixture called the SCV signed checkpoint preparation owner. It checked the exact envelope bytes and revisions in memory and preserved the prior private owner generation. The retained outer archive is the final rejected wrong-path control. The build and fixture exited 0; no restore write, activation or remote publication occurred.</p>\n'
+    printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered exact fixture output and retained sentinel, %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
+    printf '<p><a href="../../%s/workflow.txt">Selectable observation</a> · <a href="../../%s/fixture.stdout.txt">Actual fixture stdout</a> · <a href="../../%s/owner-receipt.sdn">Exact upstream receipt</a></p>\n' "$cap_rel" "$cap_rel" "$cap_rel"
+    printf '<p><a href="%s/blob/%s/test/fixtures/devhub/checkpoint_scv_prepare/main.spl">Native fixture entry</a> · <a href="%s/blob/%s/doc/03_plan/release/1.0.0/completion_a11_scv_checkpoint_preparation_tmpfs_2026-12-09.sdn">Release evidence</a></p><p>Native fixture SHA-256: <code>%s</code>. This is not the installed SCV CLI or restore qualification.</p>\n' "$repo" "$cap_fixture" "$repo" "$cap_evidence" "$cap_producer"
   elif [ "$cap_kind" = rendered-package-owner ]; then
     cap_upstream="$cap_dir/owner-receipt.sdn"
     grep -Fxq "tested_source: \"$cap_fixture\"" "$cap_upstream" &&
