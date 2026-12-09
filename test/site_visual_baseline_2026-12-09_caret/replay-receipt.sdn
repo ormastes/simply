@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "971ab188c41bcdac0d0a0ea08e2a9d68f998e3f9"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-09T04:20:00Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "tools/cli-caret/index.html", "light", 1280, 900, "d539f034c9bdba10ee2d2e241b90072ac479063cf573853e26f3313fc761cf32", "e1193e41a61d387c109970f88d7ddbc29e197b4ff7d2e9ed327e1a4f5591eeb5", "tools_cli-caret_index.html-1280-900-light.png"
+    "tools/cli-caret/index.html", "light", 320, 900, "d539f034c9bdba10ee2d2e241b90072ac479063cf573853e26f3313fc761cf32", "26e5e5b958c0d6bdf429b54ff26ee865b2017a206ee46d9dd1766ed662fd3ce3", "tools_cli-caret_index.html-320-900-light.png"
+    "tools/cli-caret/index.html", "dark", 1280, 900, "d539f034c9bdba10ee2d2e241b90072ac479063cf573853e26f3313fc761cf32", "e34f6b3a5e37e8792fa9c4a6bfab2d927c809a5203aa52fedffc0b6dd5e380ed", "tools_cli-caret_index.html-1280-900-dark.png"
+    "tools/cli-caret/index.html", "dark", 320, 900, "d539f034c9bdba10ee2d2e241b90072ac479063cf573853e26f3313fc761cf32", "dff605b3dee8e15c8e658301b2068bb771431db6e2f155bdbdce834464bdd53a", "tools_cli-caret_index.html-320-900-dark.png"
