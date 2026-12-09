@@ -8,3 +8,9 @@
 - Next: qualify a compatible packaged Obsidian executable/SDK or resolve the syntax differences in the appropriate owner, then repeat the actual note operation. Keep the project page unqualified and without a themed capture until that happens.
 
 Raw command, frames, exit and producer output are retained under `test/project_qualification_2026-12-09/obsidian/`. This is a failed qualification observation, not a successful project capture or install receipt.
+
+## Changed-source diagnostic follow-up
+
+Private candidate `34b4ce091254212cb76881308380c3eeaac692e8` (not published upstream) replaces legacy slash docblocks with hash comments and moves `ScoredNote` to module scope for the existing sorter. With the same admitted producer and request, the single offline rerun parsed all 28 modules successfully. It progressed to HIR and then exited 1, with 33 fatal HIR records across ten modules and zero JSON-RPC replies. Examples include unresolved `input`/`print_raw`, undefined `query_str`, and integer/Option mismatches. An I/O and type-contract repair needs project-owner review before further qualification. The original public project revision remains unqualified.
+
+The exact change and raw second-run receipt are retained in `test/project_qualification_2026-12-09/obsidian-cycle2/`. Neither result is a capture or a verified installation.
