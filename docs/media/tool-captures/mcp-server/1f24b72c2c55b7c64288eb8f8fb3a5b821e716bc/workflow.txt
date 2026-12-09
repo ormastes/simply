@@ -15,3 +15,56 @@ notifications/tools/list_changed
 
 Process exit: 0
 Stderr: empty
+
+Launcher provenance
+Transcribed from the original operator invocation. The host checkout prefix in
+the executable bind source is shown as <simple-checkout>. All other argument
+values and their order are literal. Each line after the marker is one argument.
+The launching process supplied only PATH=/usr/bin:/bin to Bubblewrap. The
+child inherited a 524288-byte output-file limit and a 536870912-byte address
+space limit. The caller set a 12-second timeout. The containment evidence is
+the launch configuration; the exchange recorded no namespace inspection.
+
+Bubblewrap argv
+/usr/bin/bwrap
+--unshare-all
+--die-with-parent
+--clearenv
+--ro-bind
+/usr
+/usr
+--symlink
+usr/lib
+/lib
+--symlink
+usr/lib64
+/lib64
+--symlink
+usr/bin
+/bin
+--proc
+/proc
+--dev
+/dev
+--tmpfs
+/tmp
+--dir
+/work
+--dir
+/work/home
+--setenv
+HOME
+/work/home
+--setenv
+PATH
+/usr/bin:/bin
+--setenv
+LANG
+C
+--ro-bind
+<simple-checkout>/bin/release/x86_64-unknown-linux-gnu/simple_mcp_server
+/simple_mcp_server
+--chdir
+/work
+--
+/simple_mcp_server

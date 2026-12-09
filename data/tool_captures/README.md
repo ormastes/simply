@@ -65,10 +65,12 @@ network registry fetch or payload rollback was observed.
 The MCP server observation ran the standalone Linux executable
 `bin/release/x86_64-unknown-linux-gnu/simple_mcp_server` once. Its local
 SHA-256 sidecar matched the executable. The referenced native-smoke source
-provides the input frames, not the build lineage. Bubblewrap isolated the
-network and process namespaces, cleared the inherited environment and mounted
-the executable and system tools read-only. The process used an empty private
-working directory and home. No tools were called.
+provides the input frames, not the build lineage. The [selectable protocol summary](../../docs/media/tool-captures/mcp-server/1f24b72c2c55b7c64288eb8f8fb3a5b821e716bc/workflow.txt)
+retains the Bubblewrap argument vector transcribed from the original invocation.
+Only the host checkout prefix is normalized. The flags request isolated
+namespaces, a cleared child environment, read-only executable and system
+mounts, and an empty private working directory and home. This is launch
+configuration evidence. No namespace inspection or MCP tool call was recorded.
 
 The two wire files retain the exact 345 request bytes and 9,720 response
 bytes, including framing. The server returned two correlated JSON-RPC

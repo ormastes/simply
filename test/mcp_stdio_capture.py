@@ -37,3 +37,12 @@ assert change["method"] == "notifications/tools/list_changed" and "id" not in ch
 summary = (assets / "workflow.txt").read_text()
 assert "Tools returned: 20" in summary
 assert all(tool["name"] in summary for tool in entries[:6])
+
+launcher = summary.split("\nBubblewrap argv\n", 1)[1].splitlines()
+assert launcher[:4] == ["/usr/bin/bwrap", "--unshare-all", "--die-with-parent", "--clearenv"]
+assert launcher[4:7] == ["--ro-bind", "/usr", "/usr"]
+assert launcher[-7:] == [
+    "--ro-bind",
+    "<simple-checkout>/bin/release/x86_64-unknown-linux-gnu/simple_mcp_server",
+    "/simple_mcp_server", "--chdir", "/work", "--", "/simple_mcp_server",
+]
