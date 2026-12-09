@@ -61,3 +61,17 @@ frozen harness output, exact verification and refusal logs, upstream execution
 receipt, native entry, SPM dispatch source and checker commands. The full
 package dispatcher failed to link in this run. No installed SPM invocation,
 network registry fetch or payload rollback was observed.
+
+The MCP server observation ran the standalone Linux executable
+`bin/release/x86_64-unknown-linux-gnu/simple_mcp_server` once. Its local
+SHA-256 sidecar matched the executable. The referenced native-smoke source
+provides the input frames, not the build lineage. Bubblewrap isolated the
+network and process namespaces, cleared the inherited environment and mounted
+the executable and system tools read-only. The process used an empty private
+working directory and home. No tools were called.
+
+The two wire files retain the exact 345 request bytes and 9,720 response
+bytes, including framing. The server returned two correlated JSON-RPC
+responses and one list-changed notification. It advertised 20 tools with
+input schemas. The figure displays decoded fields and the first six tool names
+in response order. Server identity and version are self-reported.

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en" style="color-scheme:dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Discover MCP tools over stdio</title><link rel="stylesheet" href="glass.css"><style>body{margin:0;background:#101623;color:#f0f3fa;font:18px system-ui,sans-serif}main{max-width:1080px;margin:32px auto}h1{font-size:32px}h2{font-size:19px}section{background:#1c2739;border:1px solid #6d829e;border-radius:12px;padding:0 22px;margin:14px 0}pre{font:18px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}p{color:#cedae9}</style><main><h1>Discover MCP tools over stdio</h1><p>Local standalone executable · decoded protocol fields · Linux x86_64</p><section><h2>Initialize</h2><pre>Response ID: &quot;1&quot;
+Protocol version: 2025-06-18
+Reported server: simple-mcp-full 4.0.0</pre></section><section><h2>List tools</h2><pre>Response ID: &quot;2&quot;
+Tools returned: 20
+First six tool names in response order:
+source_open   simple_read   simple_edit
+simple_multi_edit   simple_check   simple_symbols</pre></section><section><h2>Final notification</h2><pre>notifications/tools/list_changed</pre></section><p>Process exit 0 · stderr empty</p></main></html>

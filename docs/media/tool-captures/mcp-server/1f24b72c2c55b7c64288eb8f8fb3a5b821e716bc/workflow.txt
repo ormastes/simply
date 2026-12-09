@@ -1,0 +1,17 @@
+Initialize
+Response ID: "1"
+Protocol version: 2025-06-18
+Reported server: simple-mcp-full 4.0.0
+
+List tools
+Response ID: "2"
+Tools returned: 20
+First six tool names in response order:
+source_open   simple_read   simple_edit
+simple_multi_edit   simple_check   simple_symbols
+
+Final notification
+notifications/tools/list_changed
+
+Process exit: 0
+Stderr: empty
