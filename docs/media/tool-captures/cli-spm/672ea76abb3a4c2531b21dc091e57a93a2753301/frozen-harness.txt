@@ -1,0 +1,22 @@
+snapshot-1: 1
+pkg install: Frozen registry install requires an existing registry lock
+
+snapshot-1: 0
+{archive_sha256: 0b12a114dc7c5f87fd97562f237317f0742113d62a17c07aeac2e97896235a74, status: activated}
+
+snapshot-2: 0
+{archive_sha256: 0b12a114dc7c5f87fd97562f237317f0742113d62a17c07aeac2e97896235a74, status: activated}
+
+snapshot-2: 0
+{archive_sha256: 0b12a114dc7c5f87fd97562f237317f0742113d62a17c07aeac2e97896235a74, status: already_active}
+
+snapshot-2: 1
+pkg install: Graph lock inputs differ from requested install
+
+snapshot-2: 1
+pkg install: Frozen graph nodes or edges differ from current authenticated sidecar declarations
+
+snapshot-3: 1
+pkg install: Registry policy denies this version: fixture-deny
+
+PASS frozen exact replay, no newer sidecar reads, input binding and current policy enforcement; fixture=/home/yoon/dev/simple-completion-c1-locked-owner-native-20261209/fixtures/pkg-graph-z999gg4o

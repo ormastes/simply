@@ -47,3 +47,17 @@ The source revision identifies the checkout. The admission excerpt also binds
 the exact build input snapshot and the complete original admission receipt by
 digest. The linked historical startup receipt independently identifies the
 producer, while this observation supplies the command results.
+
+The SPM observation uses the frozen signed graph retained in Simple PR 15745.
+The local native fixture and SPM registry install dispatch both call
+`run_registry_install_command`. The fixture also invokes the production managed
+verification handler. The frozen install activated a four-package graph. A subsequent install
+using the same lock without the frozen flag reported `already_active`. Its separate checker parsed the verification JSON from
+stdout and confirmed exact member bytes. The verifier and older-generation
+log files retain stdout followed by stderr as written by the original checker.
+
+The screenshot renders excerpts of these logs. The page also links the full
+frozen harness output, exact verification and refusal logs, upstream execution
+receipt, native entry, SPM dispatch source and checker commands. The full
+package dispatcher failed to link in this run. No installed SPM invocation,
+network registry fetch or payload rollback was observed.

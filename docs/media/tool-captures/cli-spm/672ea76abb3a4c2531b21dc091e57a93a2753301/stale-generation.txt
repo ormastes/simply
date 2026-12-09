@@ -1,0 +1,1 @@
+pkg install: Signed package registry snapshot rolls back accepted metadata or policy

@@ -1,0 +1,1 @@
+{"status":"member_bytes_verified","pointer_sha256":"a3c367fb00e93eabddc0721ed9b95a5f556b2f22f9cc1e9cfcf2347c696b11ff","packages":4,"files":12,"bytes":2966}

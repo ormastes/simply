@@ -44,6 +44,9 @@ render_tool_capture() {
     rendered-compiler-discovery:stage2-admitted:dark)
       [ "$id" = compiler ] || return 2
       cap_pairs="theme_sha256:glass.css media_sha256:terminal.png transcript_sha256:workflow.txt template_sha256:capture-template.html.txt targets_sha256:targets.stdout.txt linkers_sha256:linkers.stdout.txt admission_excerpt_sha256:admission.env.txt";;
+    rendered-package-owner:native-fixture:dark)
+      [ "$id" = cli-spm ] || return 2
+      cap_pairs="theme_sha256:glass.css media_sha256:terminal.png template_sha256:capture-template.html.txt receipt_sha256:owner-receipt.sdn frozen_sha256:frozen-harness.txt verify_sha256:managed-verify.txt refusal_sha256:stale-generation.txt";;
     browser-local-ui:native-fixture:light)
       cap_pairs="theme_sha256:theme.css media_sha256:dashboard.png transcript_sha256:workflow.txt dom_sha256:rendered-dom.html.txt";;
     native-returned-html:native-fixture:dark)
@@ -95,6 +98,22 @@ render_tool_capture() {
     printf '<p>Run <code>simple targets</code> to see the target names and <code>simple linkers</code> to see which linkers the compiler detects on the current host. Both commands exited 0 on %s using the admitted Stage 2 executable. The printed compile commands are usage examples.</p>\n' "$(printf '%s' "$cap_platform" | html_text)"
     printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered stdout from both commands, %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
     printf '<p><a href="../../%s/workflow.txt">Selectable transcript</a> · <a href="../../%s/admission.env.txt">Stage 2 admission receipt excerpt</a> · <a href="%s/tree/%s">Source checkout revision</a> · <a href="%s/blob/%s/doc/03_plan/release/1.0.0/completion_c4_stage2_startup_baseline_2026-12-09.md">Prior compiler identity evidence</a></p><p>Producer SHA-256: <code>%s</code>. Installed SDK and package qualification remain unverified.</p>\n' "$cap_rel" "$cap_rel" "$repo" "$cap_fixture" "$repo" "$cap_evidence" "$cap_producer"
+  elif [ "$cap_kind" = rendered-package-owner ]; then
+    cap_upstream="$cap_dir/owner-receipt.sdn"
+    grep -Fxq "tested_source: \"$cap_fixture\"" "$cap_upstream" &&
+      grep -Fxq "owner_sha256: \"$cap_producer\"" "$cap_upstream" &&
+      grep -Fxq "compiler_sha256: \"$cap_compiler\"" "$cap_upstream" &&
+      grep -Fxq 'entry: "test/fixtures/pkg/offline_locked_activation/main.spl"' "$cap_upstream" &&
+      grep -Fxq 'installed_cli_qualified: false' "$cap_upstream" &&
+      grep -Fxq 'managed_verify_exit: 0' "$cap_upstream" &&
+      grep -Fxq 'older_generation_exit: 1' "$cap_upstream" &&
+      grep -Fxq "    \"signed_frozen_harness\", \"$(cap_one frozen_sha256)\"" "$cap_upstream" &&
+      grep -Fxq "    \"managed_verification\", \"$(cap_one verify_sha256)\"" "$cap_upstream" &&
+      grep -Fxq "    \"signed_generation_refusal\", \"$(cap_one refusal_sha256)\"" "$cap_upstream" || return 2
+    printf '<p>A local native fixture called the registry install handler shared with SPM. A frozen install activated four packages from a private signed registry. A subsequent install using the same lock without the frozen flag reported <code>already_active</code>. The managed verifier checked 12 files totaling 2,966 bytes. A subsequent request using older signed metadata exited 1 and preserved the active pointer.</p>\n'
+    printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered excerpts from retained fixture output. %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
+    printf '<p><a href="../../%s/frozen-harness.txt">Frozen install harness output</a> · <a href="../../%s/managed-verify.txt">Managed verification JSON</a> · <a href="../../%s/stale-generation.txt">Stale generation refusal</a> · <a href="../../%s/owner-receipt.sdn">Native execution receipt</a></p>\n' "$cap_rel" "$cap_rel" "$cap_rel" "$cap_rel"
+    printf '<p><a href="%s/blob/%s/src/app/spm/cmd_install.spl">SPM install source</a> · <a href="%s/blob/%s/test/fixtures/pkg/offline_locked_activation/main.spl">Native fixture entry</a> · <a href="%s/blob/%s/test/fixtures/pkg/offline_locked_activation/check_retained.py">Verification commands and assertions</a></p><p>Fixture SHA-256: <code>%s</code>. Compiler SHA-256: <code>%s</code>. The full package dispatcher failed to link. Installed SPM, connected registry access and payload rollback remain unverified.</p>\n' "$repo" "$cap_fixture" "$repo" "$cap_fixture" "$repo" "$cap_evidence" "$cap_producer" "$cap_compiler"
   elif [ "$cap_kind" = browser-local-ui ]; then
     printf '<p>Actual local native-fixture browser observation, not installed or authenticated team-server qualification. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
     printf '<figure style="margin:0"><img src="../../%s/dashboard.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Actual browser screenshot of the local fixture UI. %s, light 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
