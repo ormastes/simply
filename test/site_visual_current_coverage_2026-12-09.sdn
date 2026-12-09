@@ -1,11 +1,11 @@
 schema: "simply.site-visual-current-coverage/v1"
-source_revision: "045526dcd71d8471ee4b19a62b88b195254a9503"
+source_revision: "5598b1685e0cedaa55b4102c23e136082be3068f"
 stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
 scope: "Current HTML and stylesheet byte identity joined to retained actual captures and independent replay; not product proof or current SDK qualification"
 current_html_routes: 182
 desktop_route_count: 182
-mobile_representative_routes: 16
-matched_images: 396
+mobile_representative_routes: 17
+matched_images: 398
 coverage |route, theme, width, height, baseline_directory, capture_revision, html_sha256, image_sha256, file|
     "index.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "614761519602adbe0e43d528167423ca33399dfef6d9fc01cbbdf94e246d64f0", "index.html-320-900-dark.png"
     "index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "46f4f7a1ca314576101a4e352768ba5f7792104f9fd4c1fb8e353b2ced784c49", "index.html-1280-900-dark.png"
@@ -383,8 +383,10 @@ coverage |route, theme, width, height, baseline_directory, capture_revision, htm
     "tools/devhub/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_devhub", "20d9b0b21f50fb15232b17b443d13b69c0d89eb0", "d6561a249dede0ad703807a74fa0d0959a067b200b53818ac70b4034c8fd5365", "bf557e6a15c046ff14b7e08d2a5af9bcdcf78ab27ec297f7c34dfe9419a6c503", "tools_devhub_index.html-1280-900-dark.png"
     "tools/devhub/index.html", "light", 320, 900, "test/site_visual_baseline_2026-12-09_devhub", "20d9b0b21f50fb15232b17b443d13b69c0d89eb0", "d6561a249dede0ad703807a74fa0d0959a067b200b53818ac70b4034c8fd5365", "1954621ffb3994b9b61cec9c30deb4f90dba98269a0726edc53453cb4fcc9854", "tools_devhub_index.html-320-900-light.png"
     "tools/devhub/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_devhub", "20d9b0b21f50fb15232b17b443d13b69c0d89eb0", "d6561a249dede0ad703807a74fa0d0959a067b200b53818ac70b4034c8fd5365", "9b9f9fe4fdbeed7624093789aa433a08a9ad083d388853625c38f6cac31baaa5", "tools_devhub_index.html-1280-900-light.png"
-    "tools/lsp-mcp-server/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "bc30d5c261772ed06d241aef82f7fdfee39128f6663866314506197e182a1e0c", "f0d04dfa22f50e57e280525d4f81675689ef0681c0f25f3a545179d8c673c8b1", "tools_lsp-mcp-server_index.html-1280-900-dark.png"
-    "tools/lsp-mcp-server/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "bc30d5c261772ed06d241aef82f7fdfee39128f6663866314506197e182a1e0c", "fc1fd9ddf6f6c8e84d6523a324825f13b924c1bf50d959fc3db32df672f9e32e", "tools_lsp-mcp-server_index.html-1280-900-light.png"
+    "tools/lsp-mcp-server/index.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_lsp_mcp", "5598b1685e0cedaa55b4102c23e136082be3068f", "8171c31086be1618eac2e7157cac19483cf950fd2d2f593d59e2441146354b90", "3aadb0da54a551285046ae0cb12415decaf72d3c30377a1f6617a63ddaf27299", "tools_lsp-mcp-server_index.html-320-900-dark.png"
+    "tools/lsp-mcp-server/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_lsp_mcp", "5598b1685e0cedaa55b4102c23e136082be3068f", "8171c31086be1618eac2e7157cac19483cf950fd2d2f593d59e2441146354b90", "0834821ba66b077d8f4eb4e1fbe00591b230db0a00db66e757b082886eeebf26", "tools_lsp-mcp-server_index.html-1280-900-dark.png"
+    "tools/lsp-mcp-server/index.html", "light", 320, 900, "test/site_visual_baseline_2026-12-09_lsp_mcp", "5598b1685e0cedaa55b4102c23e136082be3068f", "8171c31086be1618eac2e7157cac19483cf950fd2d2f593d59e2441146354b90", "67ed4d0f2bb1128b112e0b0b86cfb6703920e23c896b792c63059f1d65491666", "tools_lsp-mcp-server_index.html-320-900-light.png"
+    "tools/lsp-mcp-server/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_lsp_mcp", "5598b1685e0cedaa55b4102c23e136082be3068f", "8171c31086be1618eac2e7157cac19483cf950fd2d2f593d59e2441146354b90", "057e3a181054a3e227e956605e14097cd62ffcbcfe3b46b36ba0802d90fb217c", "tools_lsp-mcp-server_index.html-1280-900-light.png"
     "tools/mcp-server/index.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_mcp", "045526dcd71d8471ee4b19a62b88b195254a9503", "b4b67a4fb2909e05beb1ee77635f066e9816569660ae3056352ccc4bfcc6c4ca", "4a6b15d6c39f9fce6f821cc7c1571e75f198fa09f654f57cc4b8ab79efd7a968", "tools_mcp-server_index.html-320-900-dark.png"
     "tools/mcp-server/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_mcp", "045526dcd71d8471ee4b19a62b88b195254a9503", "b4b67a4fb2909e05beb1ee77635f066e9816569660ae3056352ccc4bfcc6c4ca", "c253b0884b1e6e495ac8f2e86850e3e9ca8f7eaac9320cb0fd21d811ded37f92", "tools_mcp-server_index.html-1280-900-dark.png"
     "tools/mcp-server/index.html", "light", 320, 900, "test/site_visual_baseline_2026-12-09_mcp", "045526dcd71d8471ee4b19a62b88b195254a9503", "b4b67a4fb2909e05beb1ee77635f066e9816569660ae3056352ccc4bfcc6c4ca", "851e8b4213a5178f896f9d56ef2a30217393b8cb2982e0618e3087da899d7f5f", "tools_mcp-server_index.html-320-900-light.png"
