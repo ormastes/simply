@@ -1,11 +1,11 @@
 schema: "simply.site-visual-current-coverage/v1"
-source_revision: "5598b1685e0cedaa55b4102c23e136082be3068f"
+source_revision: "314d6195f4780ec2a1a1d70deb296355c1420c41"
 stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
 scope: "Current HTML and stylesheet byte identity joined to retained actual captures and independent replay; not product proof or current SDK qualification"
 current_html_routes: 182
 desktop_route_count: 182
-mobile_representative_routes: 17
-matched_images: 398
+mobile_representative_routes: 18
+matched_images: 400
 coverage |route, theme, width, height, baseline_directory, capture_revision, html_sha256, image_sha256, file|
     "index.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "614761519602adbe0e43d528167423ca33399dfef6d9fc01cbbdf94e246d64f0", "index.html-320-900-dark.png"
     "index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "46f4f7a1ca314576101a4e352768ba5f7792104f9fd4c1fb8e353b2ced784c49", "index.html-1280-900-dark.png"
@@ -283,8 +283,10 @@ coverage |route, theme, width, height, baseline_directory, capture_revision, htm
     "tools/cli-saml/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "e813dca69acbf5afc45e7a8d23bf47132f2ed8507aafa41680a8df4134bab84d", "6fee8b7c2b116b7961f2cc00e4b42ae5cd28f98bb4ef3406f6333cd79602b8bc", "tools_cli-saml_index.html-1280-900-light.png"
     "tools/cli-sbom/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "904ebea7192e5305bbe9c58c215b1eadabe32fba0cb21eb67a9925c33b50157a", "b6ec50dbea11c1297bb4b1bbd8a89b37c96018272046934c8497bf6bd3aa236c", "tools_cli-sbom_index.html-1280-900-dark.png"
     "tools/cli-sbom/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "904ebea7192e5305bbe9c58c215b1eadabe32fba0cb21eb67a9925c33b50157a", "88fdec0882d020c43484d400204e7557a0a1056b8076a919177d2a79b211bcfc", "tools_cli-sbom_index.html-1280-900-light.png"
-    "tools/cli-scv/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "dd1bd8fce8d523c3bd47290a86768413fc7e5ca1e9fe598e40009c11786b8484", "2950c878ecb25ebb78bc747ad7b03d62c112be6f8d635970b3f5921242fc76f9", "tools_cli-scv_index.html-1280-900-dark.png"
-    "tools/cli-scv/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "dd1bd8fce8d523c3bd47290a86768413fc7e5ca1e9fe598e40009c11786b8484", "bd135c34f88ca4247a4c4ba331e6086bd8fedaad62bd02dcf88c2100288a8839", "tools_cli-scv_index.html-1280-900-light.png"
+    "tools/cli-scv/index.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_scv", "314d6195f4780ec2a1a1d70deb296355c1420c41", "d3e807d12b3ae4581a719540ed68502e8aa80f373afee6c907b56dd1f2113cbd", "0f0f2c7894f80637a7ede3891ef870beb09cb679d9d413e22ec27a89b754a67c", "tools_cli-scv_index.html-320-900-dark.png"
+    "tools/cli-scv/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_scv", "314d6195f4780ec2a1a1d70deb296355c1420c41", "d3e807d12b3ae4581a719540ed68502e8aa80f373afee6c907b56dd1f2113cbd", "e7c8f1073f0530eaff3bfff987dcea25e8bcb48d80a293addf1c5161970c043e", "tools_cli-scv_index.html-1280-900-dark.png"
+    "tools/cli-scv/index.html", "light", 320, 900, "test/site_visual_baseline_2026-12-09_scv", "314d6195f4780ec2a1a1d70deb296355c1420c41", "d3e807d12b3ae4581a719540ed68502e8aa80f373afee6c907b56dd1f2113cbd", "d71378c6b098350076f3df605942cdd400dc3491fbfd385691ec30c45d72f71b", "tools_cli-scv_index.html-320-900-light.png"
+    "tools/cli-scv/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_scv", "314d6195f4780ec2a1a1d70deb296355c1420c41", "d3e807d12b3ae4581a719540ed68502e8aa80f373afee6c907b56dd1f2113cbd", "bdb444f78b8f02cc8b9944cc610dedd1ccd2982152a579fd9df3fb9c1cdcbc8f", "tools_cli-scv_index.html-1280-900-light.png"
     "tools/cli-sdn/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "e7fd86aff4020e340c369bb69d599ac01c359cf04676b4f691da9d2bd3702dc6", "878c77a694ce75e4541d6c0ec0e675ef62e9cc16e4b9addf79f60f8caa5a1185", "tools_cli-sdn_index.html-1280-900-dark.png"
     "tools/cli-sdn/index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "e7fd86aff4020e340c369bb69d599ac01c359cf04676b4f691da9d2bd3702dc6", "0e07e216de79ca8eb38fa016bd059d0224835fd71b73af96413080c5af5fc2a7", "tools_cli-sdn_index.html-1280-900-light.png"
     "tools/cli-search/index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "947831a83de239c3b9fa8d8255316ab1263b249a0aab571195f83ad278a388ab", "87532881ea5a8b5fba139736bf7698eea753f1af6d2252a78c6a004ecded3ccf", "tools_cli-search_index.html-1280-900-dark.png"

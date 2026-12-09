@@ -1,0 +1,10 @@
+schema: "simply.site-route-accessibility-observation/v1"
+source_revision: "314d6195f4780ec2a1a1d70deb296355c1420c41"
+route: "tools/cli-scv/index.html"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+probe_sha256: "325795f7fec1169d7384b80d6bc446729500e1967cd11f9b05796b636e6e0129"
+raw_results_sha256: "213267177badf14e4acc91e5c4f1b295ad6de37e1f8faa8f50d2d5afdc6124c1"
+observations |type, passed, total|
+    "layout", 4, 4
+    "focus", 24, 24
+    "contrast", 4, 4
