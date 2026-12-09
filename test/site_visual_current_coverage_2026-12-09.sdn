@@ -1,5 +1,5 @@
 schema: "simply.site-visual-current-coverage/v1"
-source_revision: "6397a84bd0c37d164c461e0334825ca216563d8d"
+source_revision: "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71"
 stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
 scope: "Current HTML and stylesheet byte identity joined to retained actual captures and independent replay; not product proof or current SDK qualification"
 current_html_routes: 182
@@ -7,10 +7,10 @@ desktop_route_count: 182
 mobile_representative_routes: 14
 matched_images: 392
 coverage |route, theme, width, height, baseline_directory, capture_revision, html_sha256, image_sha256, file|
-    "index.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_home", "d50c5d5f8134529208ef37b31b7d0e1bea7f9c35", "574f3909eaac166068ef381e18979e2e907b6bdc57614ef067afbd40a8df59ce", "614761519602adbe0e43d528167423ca33399dfef6d9fc01cbbdf94e246d64f0", "index.html-320-900-dark.png"
-    "index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_home", "d50c5d5f8134529208ef37b31b7d0e1bea7f9c35", "574f3909eaac166068ef381e18979e2e907b6bdc57614ef067afbd40a8df59ce", "46f4f7a1ca314576101a4e352768ba5f7792104f9fd4c1fb8e353b2ced784c49", "index.html-1280-900-dark.png"
-    "index.html", "light", 320, 900, "test/site_visual_baseline_2026-12-09_home", "d50c5d5f8134529208ef37b31b7d0e1bea7f9c35", "574f3909eaac166068ef381e18979e2e907b6bdc57614ef067afbd40a8df59ce", "3b7ef8dd7d54c90a836adc2fd0900d7d54a0530bbf4d270f037d74d47d17234e", "index.html-320-900-light.png"
-    "index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_home", "d50c5d5f8134529208ef37b31b7d0e1bea7f9c35", "574f3909eaac166068ef381e18979e2e907b6bdc57614ef067afbd40a8df59ce", "6eda78b72670ea736523c8c804f3ba7860e5b1b5fa9bda0f09f09760c28fe454", "index.html-1280-900-light.png"
+    "index.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "614761519602adbe0e43d528167423ca33399dfef6d9fc01cbbdf94e246d64f0", "index.html-320-900-dark.png"
+    "index.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "46f4f7a1ca314576101a4e352768ba5f7792104f9fd4c1fb8e353b2ced784c49", "index.html-1280-900-dark.png"
+    "index.html", "light", 320, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "3b7ef8dd7d54c90a836adc2fd0900d7d54a0530bbf4d270f037d74d47d17234e", "index.html-320-900-light.png"
+    "index.html", "light", 1280, 900, "test/site_visual_baseline_2026-12-09_home_refresh", "6d3305bcfdcd99b4db2147ba9ddd892b2ace9c71", "0e0a44f52f9f95691ecd4c8d790bff1fdc6c3ab4b97399eb2964c461db1f2b63", "6eda78b72670ea736523c8c804f3ba7860e5b1b5fa9bda0f09f09760c28fe454", "index.html-1280-900-light.png"
     "projects.html", "dark", 320, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "4687e591ac87b0a51f28d4e385a454892c0ce2c87a7153af8bc8a059ed07a0bb", "bc509c1868179d4133dfee66e258f758910053c5433d8f02958d152f9695d310", "projects.html-320-900-dark.png"
     "projects.html", "dark", 1280, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "4687e591ac87b0a51f28d4e385a454892c0ce2c87a7153af8bc8a059ed07a0bb", "951449601f1013a058aaead49b5179ed0f8cd9a74a87f7064070fb610a96376c", "projects.html-1280-900-dark.png"
     "projects.html", "light", 320, 900, "test/site_visual_baseline_2026-12-09_accessibility", "42f71db13b96df112d8a2ceb43aa490ac7ff63a6", "4687e591ac87b0a51f28d4e385a454892c0ce2c87a7153af8bc8a059ed07a0bb", "fc8a53330e79fcde01d482dc3054db31f80a5b26b00a203d7cba57a89c3f8e38", "projects.html-320-900-light.png"
