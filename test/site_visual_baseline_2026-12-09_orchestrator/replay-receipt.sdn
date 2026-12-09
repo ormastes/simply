@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "f010b007b4dfc10ae03791a2e43c42dcc72c0e78"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-09T03:57:27Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "tools/cli-orchestrator/index.html", "light", 1280, 900, "a1290c238495da2a548a4bf52339990ec72f72aa944bc255cfb72251bb41cf9d", "efa59d25ff989db6440890b75194ebde8366bc75a6325d9bda4cb1e3b8b0d300", "tools_cli-orchestrator_index.html-1280-900-light.png"
+    "tools/cli-orchestrator/index.html", "light", 320, 900, "a1290c238495da2a548a4bf52339990ec72f72aa944bc255cfb72251bb41cf9d", "d11670cd85b1ed4d07712c33c2620429dc9db7ca833a3fa741bf2d46990bdf67", "tools_cli-orchestrator_index.html-320-900-light.png"
+    "tools/cli-orchestrator/index.html", "dark", 1280, 900, "a1290c238495da2a548a4bf52339990ec72f72aa944bc255cfb72251bb41cf9d", "c2e1f211d2bb2265d83a9168c63bbc36323c433363a1d66defb839a2b227b21d", "tools_cli-orchestrator_index.html-1280-900-dark.png"
+    "tools/cli-orchestrator/index.html", "dark", 320, 900, "a1290c238495da2a548a4bf52339990ec72f72aa944bc255cfb72251bb41cf9d", "3043f14616a46113f22909e47e979dabe7ed961ee4826688cfc2433c1ea414c1", "tools_cli-orchestrator_index.html-320-900-dark.png"
