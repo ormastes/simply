@@ -26,6 +26,50 @@ awk -F'"' '
 ' "$catalog" > "$tmp/rows" || { echo 'FAIL: invalid source tool inventory' >&2; exit 2; }
 tab=$(printf '\t')
 html_text() { sed 's/\&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g'; }
+# Optional observed workflow evidence. It never promotes installation or product
+# qualification. Receipt fields are data only, and assets must match hashes.
+cap_one() {
+  awk -v k="$1" 'index($0,k "=")==1 {n++;v=substr($0,length(k)+2)} END {if(n!=1||v==""||v~/[\t\r]/)exit 1;print v}' "$cap_receipt"
+}
+render_tool_capture() {
+  [ ! -L "$root/data/tool_captures" ] && [ ! -L "$cap_receipt" ] && [ -f "$cap_receipt" ] || return 2
+  [ "$(cap_one schema)" = tool-observation-capture-v1 ] && [ "$(cap_one tool)" = "$id" ] &&
+    [ "$(cap_one result)" = observed-not-qualified ] && [ "$(cap_one capture_kind)" = rendered-stdout ] &&
+    [ "$(cap_one producer_lineage)" = unverified ] && [ "$(cap_one sdk)" = unverified ] &&
+    [ "$(cap_one package)" = unverified ] || return 2
+  cap_fixture=$(cap_one fixture_revision) || return 2
+  cap_evidence=$(cap_one evidence_revision) || return 2
+  cap_producer=$(cap_one producer_sha256) || return 2
+  cap_theme_revision=$(cap_one theme_revision) || return 2
+  cap_checked=$(cap_one checked_at) || return 2
+  cap_captured=$(cap_one captured_at) || return 2
+  cap_alt=$(cap_one alt) || return 2
+  cap_platform=$(cap_one platform) || return 2
+  cap_workflow=$(cap_one workflow) || return 2
+  cap_browser=$(cap_one browser) || return 2
+  [ "$(cap_one theme)" = dark ] && [ "$(cap_one viewport)" = 1280x900 ] || return 2
+  for cap_revision in "$cap_fixture" "$cap_evidence" "$cap_theme_revision"; do
+    printf '%s' "$cap_revision" | grep -Eq '^[0-9a-f]{40}$' || return 2
+  done
+  printf '%s' "$cap_producer" | grep -Eq '^[0-9a-f]{64}$' || return 2
+  for cap_time in "$cap_checked" "$cap_captured"; do
+    printf '%s' "$cap_time" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$' || return 2
+  done
+  cap_rel="media/tool-captures/$id/$cap_fixture"
+  cap_dir="$root/docs/$cap_rel"
+  [ ! -L "$root/docs/media" ] && [ ! -L "$root/docs/media/tool-captures" ] &&
+    [ ! -L "$root/docs/media/tool-captures/$id" ] && [ ! -L "$cap_dir" ] && [ -d "$cap_dir" ] || return 2
+  for cap_pair in 'theme_sha256 glass.css' 'media_sha256 terminal.png' 'transcript_sha256 workflow.txt' 'template_sha256 capture-template.html.txt'; do
+    set -- $cap_pair
+    cap_hash=$(cap_one "$1") || return 2
+    printf '%s' "$cap_hash" | grep -Eq '^[0-9a-f]{64}$' || return 2
+    [ ! -L "$cap_dir/$2" ] && [ -f "$cap_dir/$2" ] && [ "$(sha256sum "$cap_dir/$2" | cut -d' ' -f1)" = "$cap_hash" ] || return 2
+  done
+  printf '<p>Related local standalone observation, not the installed command or a release-qualified capture. %s · %s · %s.</p>\n' "$(printf '%s' "$cap_workflow" | html_text)" "$(printf '%s' "$cap_platform" | html_text)" "$cap_checked"
+  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>Rendered retained stdout; not a live terminal screenshot. %s, dark 1280×900, %s.</figcaption></figure>\n' "$cap_rel" "$(printf '%s' "$cap_alt" | html_text)" "$(printf '%s' "$cap_browser" | html_text)" "$cap_captured"
+  printf '<p><a href="../../%s/workflow.txt">Selectable transcript</a> · <a href="%s/tree/%s">Evidence revision</a> · <a href="%s/tree/%s">Fixture revision</a></p><p>Producer SHA-256: <code>%s</code>. Source lineage, SDK and package unverified.</p>\n' "$cap_rel" "$repo" "$cap_evidence" "$repo" "$cap_fixture" "$cap_producer"
+}
+[ ! -L "$root/data/tool_captures" ] || exit 2
 mkdir "$tmp/tools"
 : > "$tmp/ids"
 {
@@ -44,7 +88,14 @@ mkdir "$tmp/tools"
       printf '<div class="detail-grid"><section class="card"><h2>Usage and installation</h2>'
       if [ "$usage" = none ]; then printf '%s' '<p>No installed invocation has been validated.</p>'
       else printf '<p>Source registry usage (not executed): <code>%s</code></p>' "$display_usage"; fi
-      printf '%s\n' '<p>No release-qualified SPM installation command is recorded.</p></section><section class="card"><h2>Workflow capture</h2><p>No release-qualified themed product capture is recorded.</p></section></div>'
+      cap_receipt="$root/data/tool_captures/$id.sdn"
+      if [ -e "$cap_receipt" ] || [ -L "$cap_receipt" ]; then
+        printf '%s\n' '<p>No release-qualified SPM installation command is recorded.</p></section><section class="card"><h2>Workflow capture</h2>'
+        render_tool_capture || { echo "FAIL: invalid tool observation capture $id" >&2; exit 2; }
+        printf '%s\n' '</section></div>'
+      else
+        printf '%s\n' '<p>No release-qualified SPM installation command is recorded.</p></section><section class="card"><h2>Workflow capture</h2><p>No release-qualified themed product capture is recorded.</p></section></div>'
+      fi
       printf '<section class="card"><h2>Source and evidence</h2><dl class="proof-details"><dt>Parent project</dt><dd><a href="../../projects/simple/">Simple</a></dd><dt>Source revision</dt><dd><a href="%s/tree/%s"><code>%s</code></a></dd><dt>Source package identity</dt><dd>' "$repo" "$revision" "$revision"
       if [ "$package" = none ]; then printf 'Not resolved'; else printf '<code>%s</code> (not an installed package receipt)' "$package"; fi
       printf '</dd><dt>Source declaration</dt><dd><a href="%s/blob/%s/%s"><code>%s</code></a></dd><dt>Entrypoint</dt><dd>' "$repo" "$revision" "$owner" "$owner"

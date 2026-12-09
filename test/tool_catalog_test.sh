@@ -47,4 +47,22 @@ cp "$tmp/catalog.valid" "$catalog"
 sh "$renderer" >/dev/null
 test ! -e "$tmp/docs/tools/cli-fixture-tool/index.html"
 test -f "$tmp/docs/tools/manual-note/index.html"
+# A local standalone observation cannot promote the installed command.
+mkdir -p "$tmp/data/tool_captures" "$tmp/docs/media"
+cp "$root/data/tool_captures/cli-orchestrator.sdn" "$tmp/data/tool_captures/"
+cp -R "$root/docs/media/tool-captures" "$tmp/docs/media/"
+sh "$renderer" >/dev/null
+page="$tmp/docs/tools/cli-orchestrator/index.html"
+grep -Fq 'Related local standalone observation, not the installed command' "$page"
+grep -Fq 'Installed qualification unverified' "$page"
+grep -Fq 'No release-qualified SPM installation command' "$page"
+grep -Fq 'Selectable transcript' "$page"
+cp "$page" "$tmp/observed-page"
+media="$tmp/docs/media/tool-captures/cli-orchestrator/1becf872baa1f738e77175b531c8bef239f25b7c/terminal.png"
+printf 'tampered' >> "$media"
+set +e
+sh "$renderer" >/dev/null 2>&1; status=$?
+set -e
+test "$status" -eq 2
+cmp "$tmp/observed-page" "$page"
 echo 'PASS: source tool identities, package hints, escaping, external adapter, duplicate rejection, route creation and retirement'
