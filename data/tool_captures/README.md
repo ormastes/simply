@@ -77,3 +77,5 @@ bytes, including framing. The server returned two correlated JSON-RPC
 responses and one list-changed notification. It advertised 20 tools with
 input schemas. The figure displays decoded fields and the first six tool names
 in response order. Server identity and version are self-reported.
+
+The `lsp-mcp-server` receipt records a standalone local LSP MCP initialization and exact tool-discovery frames; the checksum sidecar matched, no tool was invoked. The launcher requested private network/namespace isolation and a cleared environment. The retained source link is a protocol context, not evidence of the binary build lineage.
