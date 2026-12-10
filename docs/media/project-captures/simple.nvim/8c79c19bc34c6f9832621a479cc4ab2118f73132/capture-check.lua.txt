@@ -1,0 +1,9 @@
+vim.api.nvim_win_set_cursor(0, {1, 0})
+vim.cmd("SimpleBrief")
+vim.defer_fn(function()
+  if vim.fn.foldclosed(2) == -1 or vim.fn.foldclosed(6) == -1 then
+    vim.cmd("cquit 1")
+  else
+    vim.cmd("qa!")
+  end
+end, 1500)

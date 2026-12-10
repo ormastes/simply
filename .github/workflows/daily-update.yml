@@ -8,15 +8,21 @@ on:
       - data/tests.sdn
       - data/test_results.json
       - data/projects.sdn
+      - data/tools.sdn
       - data/project_observations.sdn
       - data/project_proofs/**
       - data/simple_release.sdn
       - scripts/update_site.sh
       - scripts/project_proof.sh
+      - scripts/tool_catalog.sh
+      - scripts/import_tool_catalog.sh
       - scripts/collect_project_proof.sh
       - scripts/check_worktree_clean.sh
       - scripts/update_project_observations.sh
       - test/project_provenance_showcase_test.sh
+      - test/tool_catalog_test.sh
+      - test/site_visual_compare_test.sh
+      - scripts/compare_site_visual.sh
       - test/collect_project_proof_test.sh
       - test/worktree_clean_guard_test.sh
       - test/03_system/project_proof/project_provenance_showcase_spec.spl
@@ -66,7 +72,7 @@ jobs:
         run: |
           git config user.name "simply-bot"
           git config user.email "ormastespq@gmail.com"
-          git add docs/index.html docs/projects.html docs/glass.css data/registry.sdn data/test_results.json data/project_observations.sdn
+          git add docs/index.html docs/projects.html docs/projects docs/tools.html docs/tools docs/glass.css data/registry.sdn data/test_results.json data/project_observations.sdn
           git diff --cached --quiet || git commit -m "chore(site): daily regenerate from test evidence"
           git push
       - name: Fail if the generator reported stale or refused
@@ -92,6 +98,8 @@ jobs:
         working-directory: simply
         run: |
           sh test/project_provenance_showcase_test.sh
+          sh test/tool_catalog_test.sh
+          sh test/site_visual_compare_test.sh
           sh test/collect_project_proof_test.sh
           sh test/worktree_clean_guard_test.sh
       - name: Attempt exact-beta executable SSpec

@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "6397a84bd0c37d164c461e0334825ca216563d8d"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-09T05:49:16Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "tools/compiler/index.html", "light", 1280, 900, "1dc3353c774c41b84c843ac3df6bd7f06e603281fc80064040fa63156f2bfcde", "5c83aa45b6039fa53c32b2569c0f453c5c205dbd0fdb540da78b9873c00ae323", "tools_compiler_index.html-1280-900-light.png"
+    "tools/compiler/index.html", "light", 320, 900, "1dc3353c774c41b84c843ac3df6bd7f06e603281fc80064040fa63156f2bfcde", "1715279f5b2c1c4c07116415a3f555c1b6221c67eb469975d3fdfcd97f3ae1ce", "tools_compiler_index.html-320-900-light.png"
+    "tools/compiler/index.html", "dark", 1280, 900, "1dc3353c774c41b84c843ac3df6bd7f06e603281fc80064040fa63156f2bfcde", "b4b24c6f0bdbf0a2360e75a2a01f68e11d6d3ffb741386dd3a9a5c554e97a54a", "tools_compiler_index.html-1280-900-dark.png"
+    "tools/compiler/index.html", "dark", 320, 900, "1dc3353c774c41b84c843ac3df6bd7f06e603281fc80064040fa63156f2bfcde", "a81c8ca7e97d50b2e2f25529716ce2e1863b924696d23e74d9d5e94fc81d5ce6", "tools_compiler_index.html-320-900-dark.png"

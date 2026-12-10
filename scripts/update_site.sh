@@ -85,6 +85,7 @@ function nval(  s) {
   return 0
 }
 function esc(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }
+function esc_attr(s) { s = esc(s); gsub(/"/, "\\&quot;", s); return s }
 function pct(a, b) { return (a + b) > 0 ? 100.0 * a / (a + b) : -1 }
 function link(p,  u) {
   if (p !~ /^test\//) return "<span class=nolink>" esc(p) "</span>"
@@ -225,7 +226,7 @@ END {
     printf "<div class=big>%d%%<span> composite over the %d row(s) with evidence</span></div>", int(compsum / proven + 0.5), proven
   else
     printf "<div class=big>—<span> no row has test evidence</span></div>"
-  printf "<p class=links><a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md\">implementation map</a> · <a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/completion_criteria.md\">completion criteria</a> · <a href=\"projects.html\">project proofs</a> · <a href=\"https://github.com/ormastes/simply/tree/main/examples\">examples</a></p></header>"
+  printf "<p class=links><a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md\">implementation map</a> · <a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/completion_criteria.md\">completion criteria</a> · <a href=\"projects.html\">project proofs</a> · <a href=\"tools.html\">tools</a> · <a href=\"https://github.com/ormastes/simply/tree/main/examples\">examples</a></p></header><main>"
 
   # --- staleness banner ---
   nw = 0
@@ -246,7 +247,7 @@ END {
   # --- test panel from groups[] ---
   if (ng > 0) {
     printf "<section class=card><h2>Test status <span class=pct>%d passed / %d failed / %d pending / %d skipped</span></h2>", TP, TF, TPD, TS_
-    printf "<div class=tblwrap><table><tr><th>test group</th><th>passed</th><th>failed</th><th>skipped</th><th>pending</th><th>done</th></tr>"
+    printf "<div class=tblwrap role=region tabindex=0 aria-label=\"Test group evidence table\"><table><tr><th>test group</th><th>passed</th><th>failed</th><th>skipped</th><th>pending</th><th>done</th></tr>"
     for (i = 1; i <= ng; i++)
       printf "<tr><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td class=done><b>%.1f%%</b><div class=bar><div style=\"width:%.1f%%\"></div></div></td></tr>",
         esc(gname[i]), gp[i], gf[i], gs[i], ge[i], gd[i], gd[i]
@@ -288,13 +289,14 @@ END {
     else { avg = 0; hdr = sprintf("no evidence <small>(0 of %d rows proven)</small>", gn[g]) }
     printf "<section class=card><h2>%s <span class=pct>%s</span></h2>", esc(g), hdr
     printf "<div class=bar><div style=\"width:%.0f%%\"></div></div>", avg
-    printf "<div class=tblwrap><table><tr><th>id</th><th>capability</th><th title=\"hand-authored audit estimate\">F</th><th title=\"hand-authored audit estimate\">U</th><th title=\"hand-authored audit estimate\">P</th><th title=\"passed/failed/pending from the mapped spec files\">evidence</th><th>done (derived)</th><th>status (derived)</th><th>tests</th></tr>%s</table></div></section>", rows[g]
+    printf "<div class=tblwrap role=region tabindex=0 aria-label=\"%s capability evidence\"><table><tr><th>id</th><th>capability</th><th title=\"hand-authored audit estimate\">F</th><th title=\"hand-authored audit estimate\">U</th><th title=\"hand-authored audit estimate\">P</th><th title=\"passed/failed/pending from the mapped spec files\">evidence</th><th>done (derived)</th><th>status (derived)</th><th>tests</th></tr>%s</table></div></section>", esc_attr(g), rows[g]
   }
   printf "<footer>Generated %s by scripts/update_site.sh. F/U/P are the hand-authored audit estimates from data/registry.sdn; <b>done and status are derived</b> from data/tests.sdn × data/test_results.json per doc/plan/completion_criteria.md and are rewritten back into the registry by this generator.</footer>", DATE
-  print "</body></html>"
+  print "</main></body></html>"
 }' WARNIN="$TMP/warn" "$RESULTS" data/tests.sdn data/registry.sdn > "$TMP/index.html" 2>"$TMP/awkerr" || {
   echo "FAIL — generator error:" >&2; cat "$TMP/awkerr" >&2; exit 2; }
 
+sh scripts/tool_catalog.sh || exit 2
 mv "$TMP/index.html" docs/index.html
 mv "$TMP/registry.sdn" data/registry.sdn
 proof_status=0

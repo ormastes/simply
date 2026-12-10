@@ -1,0 +1,7 @@
+fn square(value: i64) -> i64:
+    val result = value * value
+    result
+
+fn main():
+    val answer = square(6)
+    print "square result: {answer}"

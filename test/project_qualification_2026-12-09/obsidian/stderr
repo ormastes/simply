@@ -1,0 +1,136 @@
+[build] phase=load_sources state=running unit_kind=files done=unknown total=unknown remaining=unknown succeeded=unknown cached=0 failed=0 task_done=0 task_total=6 elapsed_ms=0 dt_ms=0 current=starting
+[build] phase=source_closure state=running unit_kind=files done=0 total=1 remaining=1 succeeded=0 cached=0 failed=0 task_done=0 task_total=6 elapsed_ms=2 dt_ms=2 current=pending
+[build] phase=source_closure state=running unit_kind=files done=0 total=1 remaining=1 succeeded=0 cached=0 failed=0 task_done=0 task_total=6 elapsed_ms=2 dt_ms=0 current=src/main.spl
+[build] phase=source_closure state=running unit_kind=files done=28 total=28 remaining=0 succeeded=28 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=78 dt_ms=76 current=complete
+[build] phase=load_sources state=running unit_kind=files done=55 total=55 remaining=0 succeeded=55 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=152 dt_ms=74 current=complete
+[build] phase=parse state=running unit_kind=files done=0 total=28 remaining=28 succeeded=0 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=155 dt_ms=3 current=pending
+[build] phase=parse state=running unit_kind=files done=0 total=28 remaining=28 succeeded=0 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=155 dt_ms=0 current=src/main.spl
+[build] phase=parse state=running unit_kind=files done=1 total=28 remaining=27 succeeded=1 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=157 dt_ms=2 current=src/main.spl
+[build] phase=parse state=running unit_kind=files done=1 total=28 remaining=27 succeeded=1 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=157 dt_ms=0 current=src/mcp/server.spl
+[build] phase=parse state=running unit_kind=files done=2 total=28 remaining=26 succeeded=2 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=174 dt_ms=17 current=src/mcp/server.spl
+[build] phase=parse state=running unit_kind=files done=2 total=28 remaining=26 succeeded=2 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=174 dt_ms=0 current=src/util/json_helpers.spl
+[build] phase=parse state=running unit_kind=files done=3 total=28 remaining=25 succeeded=3 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=215 dt_ms=41 current=src/util/json_helpers.spl
+[build] phase=parse state=running unit_kind=files done=3 total=28 remaining=25 succeeded=3 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=215 dt_ms=0 current=src/mcp/tools.spl
+[build] phase=parse state=running unit_kind=files done=4 total=28 remaining=24 succeeded=4 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=244 dt_ms=29 current=src/mcp/tools.spl
+[build] phase=parse state=running unit_kind=files done=4 total=28 remaining=24 succeeded=4 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=244 dt_ms=0 current=src/mcp/handlers.spl
+[build] phase=parse state=running unit_kind=files done=5 total=28 remaining=23 succeeded=5 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=357 dt_ms=113 current=src/mcp/handlers.spl
+[build] phase=parse state=running unit_kind=files done=5 total=28 remaining=23 succeeded=5 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=357 dt_ms=0 current=src/core/indexer.spl
+[build] phase=parse state=running unit_kind=files done=6 total=28 remaining=22 succeeded=6 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=442 dt_ms=85 current=src/core/indexer.spl
+[build] phase=parse state=running unit_kind=files done=6 total=28 remaining=22 succeeded=6 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=442 dt_ms=0 current=src/mcp/tools_write.spl
+[build] phase=parse state=running unit_kind=files done=7 total=28 remaining=21 succeeded=7 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=457 dt_ms=15 current=src/mcp/tools_write.spl
+[build] phase=parse state=running unit_kind=files done=7 total=28 remaining=21 succeeded=7 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=458 dt_ms=1 current=src/mcp/tools_metadata.spl
+[build] phase=parse state=running unit_kind=files done=8 total=28 remaining=20 succeeded=8 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=478 dt_ms=20 current=src/mcp/tools_metadata.spl
+[build] phase=parse state=running unit_kind=files done=8 total=28 remaining=20 succeeded=8 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=478 dt_ms=0 current=src/mcp/tools_search_ext.spl
+[build] phase=parse state=running unit_kind=files done=9 total=28 remaining=19 succeeded=9 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=498 dt_ms=20 current=src/mcp/tools_search_ext.spl
+[build] phase=parse state=running unit_kind=files done=9 total=28 remaining=19 succeeded=9 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=498 dt_ms=0 current=src/mcp/tools_analytics.spl
+[build] phase=parse state=running unit_kind=files done=10 total=28 remaining=18 succeeded=10 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=508 dt_ms=10 current=src/mcp/tools_analytics.spl
+[build] phase=parse state=running unit_kind=files done=10 total=28 remaining=18 succeeded=10 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=508 dt_ms=0 current=src/mcp/tools_periodic.spl
+[build] phase=parse state=running unit_kind=files done=11 total=28 remaining=17 succeeded=11 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=522 dt_ms=14 current=src/mcp/tools_periodic.spl
+[build] phase=parse state=running unit_kind=files done=11 total=28 remaining=17 succeeded=11 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=522 dt_ms=0 current=src/core/search_engine.spl
+[build] phase=parse state=running unit_kind=files done=12 total=28 remaining=16 succeeded=12 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=560 dt_ms=38 current=src/core/search_engine.spl
+[build] phase=parse state=running unit_kind=files done=12 total=28 remaining=16 succeeded=12 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=560 dt_ms=0 current=src/core/graph.spl
+[first-compile-error] parse error in src/core/graph.spl: 226:15:unexpected token in expression: : ':'
+[build] phase=parse state=running unit_kind=files done=13 total=28 remaining=15 succeeded=13 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=609 dt_ms=49 current=src/core/ranker.spl
+[build] phase=parse state=running unit_kind=files done=14 total=28 remaining=14 succeeded=14 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=632 dt_ms=23 current=src/core/ranker.spl
+[build] phase=parse state=running unit_kind=files done=14 total=28 remaining=14 succeeded=14 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=632 dt_ms=0 current=src/core/vault_scanner.spl
+[build] phase=parse state=running unit_kind=files done=15 total=28 remaining=13 succeeded=15 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=648 dt_ms=16 current=src/core/note_parser.spl
+[build] phase=parse state=running unit_kind=files done=16 total=28 remaining=12 succeeded=16 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=707 dt_ms=59 current=src/mcp/handlers_write.spl
+[build] phase=parse state=running unit_kind=files done=17 total=28 remaining=11 succeeded=17 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=728 dt_ms=21 current=src/mcp/handlers_write.spl
+[build] phase=parse state=running unit_kind=files done=17 total=28 remaining=11 succeeded=17 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=728 dt_ms=0 current=src/mcp/handlers_metadata.spl
+[build] phase=parse state=running unit_kind=files done=18 total=28 remaining=10 succeeded=18 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=773 dt_ms=45 current=src/mcp/handlers_search_ext.spl
+[build] phase=parse state=running unit_kind=files done=19 total=28 remaining=9 succeeded=19 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=796 dt_ms=23 current=src/mcp/handlers_search_ext.spl
+[build] phase=parse state=running unit_kind=files done=19 total=28 remaining=9 succeeded=19 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=797 dt_ms=1 current=src/mcp/handlers_analytics.spl
+[build] phase=parse state=running unit_kind=files done=20 total=28 remaining=8 succeeded=20 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=813 dt_ms=16 current=src/mcp/handlers_analytics.spl
+[build] phase=parse state=running unit_kind=files done=20 total=28 remaining=8 succeeded=20 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=814 dt_ms=1 current=src/mcp/handlers_periodic.spl
+[build] phase=parse state=running unit_kind=files done=21 total=28 remaining=7 succeeded=21 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=840 dt_ms=26 current=src/mcp/handlers_periodic.spl
+[build] phase=parse state=running unit_kind=files done=21 total=28 remaining=7 succeeded=21 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=840 dt_ms=0 current=src/util/query_parser.spl
+[build] phase=parse state=running unit_kind=files done=22 total=28 remaining=6 succeeded=22 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=872 dt_ms=32 current=src/core/note_writer.spl
+[build] phase=parse state=running unit_kind=files done=23 total=28 remaining=5 succeeded=23 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=898 dt_ms=26 current=src/core/note_writer.spl
+[build] phase=parse state=running unit_kind=files done=23 total=28 remaining=5 succeeded=23 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=898 dt_ms=0 current=src/core/frontmatter_manager.spl
+[build] phase=parse state=running unit_kind=files done=24 total=28 remaining=4 succeeded=24 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=952 dt_ms=54 current=src/core/tag_manager.spl
+[build] phase=parse state=running unit_kind=files done=25 total=28 remaining=3 succeeded=25 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=990 dt_ms=38 current=src/core/search_ext.spl
+[build] phase=parse state=running unit_kind=files done=26 total=28 remaining=2 succeeded=26 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1044 dt_ms=54 current=src/core/search_ext.spl
+[build] phase=parse state=running unit_kind=files done=26 total=28 remaining=2 succeeded=26 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1045 dt_ms=1 current=src/core/analytics.spl
+[build] phase=parse state=running unit_kind=files done=27 total=28 remaining=1 succeeded=27 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1099 dt_ms=54 current=src/core/periodic.spl
+[build] phase=surface_build state=running unit_kind=files done=0 total=28 remaining=28 succeeded=0 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1219 dt_ms=120 current=start
+[build] phase=surface_build state=running unit_kind=files done=1 total=28 remaining=27 succeeded=1 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1221 dt_ms=2 current=src/main.spl
+[build] phase=surface_build state=running unit_kind=files done=2 total=28 remaining=26 succeeded=2 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1228 dt_ms=7 current=src/mcp/server.spl
+[build] phase=surface_build state=running unit_kind=files done=3 total=28 remaining=25 succeeded=3 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1268 dt_ms=40 current=src/util/json_helpers.spl
+[build] phase=surface_build state=running unit_kind=files done=4 total=28 remaining=24 succeeded=4 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1274 dt_ms=6 current=src/mcp/tools.spl
+[build] phase=surface_build state=running unit_kind=files done=5 total=28 remaining=23 succeeded=5 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1304 dt_ms=30 current=src/mcp/handlers.spl
+[build] phase=surface_build state=running unit_kind=files done=6 total=28 remaining=22 succeeded=6 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1368 dt_ms=64 current=src/core/indexer.spl
+[build] phase=surface_build state=running unit_kind=files done=7 total=28 remaining=21 succeeded=7 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1372 dt_ms=4 current=src/mcp/tools_write.spl
+[build] phase=surface_build state=running unit_kind=files done=8 total=28 remaining=20 succeeded=8 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1379 dt_ms=7 current=src/mcp/tools_metadata.spl
+[build] phase=surface_build state=running unit_kind=files done=9 total=28 remaining=19 succeeded=9 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1385 dt_ms=6 current=src/mcp/tools_search_ext.spl
+[build] phase=surface_build state=running unit_kind=files done=10 total=28 remaining=18 succeeded=10 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1390 dt_ms=5 current=src/mcp/tools_analytics.spl
+[build] phase=surface_build state=running unit_kind=files done=11 total=28 remaining=17 succeeded=11 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1394 dt_ms=4 current=src/mcp/tools_periodic.spl
+[build] phase=surface_build state=running unit_kind=files done=12 total=28 remaining=16 succeeded=12 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1415 dt_ms=21 current=src/core/search_engine.spl
+[build] phase=surface_build state=running unit_kind=files done=13 total=28 remaining=15 succeeded=13 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1426 dt_ms=11 current=src/core/ranker.spl
+[build] phase=surface_build state=running unit_kind=files done=14 total=28 remaining=14 succeeded=14 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1432 dt_ms=6 current=src/mcp/handlers_write.spl
+[build] phase=surface_build state=running unit_kind=files done=15 total=28 remaining=13 succeeded=15 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1435 dt_ms=3 current=src/mcp/handlers_search_ext.spl
+[build] phase=surface_build state=running unit_kind=files done=16 total=28 remaining=12 succeeded=16 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1441 dt_ms=6 current=src/mcp/handlers_analytics.spl
+[build] phase=surface_build state=running unit_kind=files done=17 total=28 remaining=11 succeeded=17 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1446 dt_ms=5 current=src/mcp/handlers_periodic.spl
+[build] phase=surface_build state=running unit_kind=files done=18 total=28 remaining=10 succeeded=18 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1468 dt_ms=22 current=src/core/note_writer.spl
+[build] phase=surface_build state=running unit_kind=files done=19 total=28 remaining=9 succeeded=19 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1491 dt_ms=23 current=src/core/search_ext.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=0 total=55 remaining=55 succeeded=0 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1491 dt_ms=0 current=start
+[build] phase=surface_alias state=running unit_kind=aliases done=1 total=55 remaining=54 succeeded=1 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1491 dt_ms=0 current=src/main.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=2 total=55 remaining=53 succeeded=2 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=1 current=src/mcp/server.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=3 total=55 remaining=52 succeeded=3 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/mcp/server.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=4 total=55 remaining=51 succeeded=4 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/util/json_helpers.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=5 total=55 remaining=50 succeeded=5 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/util/json_helpers.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=6 total=55 remaining=49 succeeded=6 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/mcp/tools.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=7 total=55 remaining=48 succeeded=7 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/mcp/tools.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=8 total=55 remaining=47 succeeded=8 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/mcp/handlers.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=9 total=55 remaining=46 succeeded=9 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/mcp/handlers.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=10 total=55 remaining=45 succeeded=10 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1492 dt_ms=0 current=src/core/indexer.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=11 total=55 remaining=44 succeeded=11 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=1 current=src/core/indexer.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=12 total=55 remaining=43 succeeded=12 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_write.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=13 total=55 remaining=42 succeeded=13 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_write.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=14 total=55 remaining=41 succeeded=14 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_metadata.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=15 total=55 remaining=40 succeeded=15 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_metadata.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=16 total=55 remaining=39 succeeded=16 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_search_ext.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=17 total=55 remaining=38 succeeded=17 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_search_ext.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=18 total=55 remaining=37 succeeded=18 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_analytics.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=19 total=55 remaining=36 succeeded=19 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1493 dt_ms=0 current=src/mcp/tools_analytics.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=20 total=55 remaining=35 succeeded=20 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1494 dt_ms=1 current=src/mcp/tools_periodic.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=21 total=55 remaining=34 succeeded=21 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1494 dt_ms=0 current=src/mcp/tools_periodic.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=22 total=55 remaining=33 succeeded=22 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1494 dt_ms=0 current=src/core/search_engine.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=23 total=55 remaining=32 succeeded=23 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1494 dt_ms=0 current=src/core/search_engine.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=24 total=55 remaining=31 succeeded=24 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1494 dt_ms=0 current=src/core/ranker.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=25 total=55 remaining=30 succeeded=25 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1494 dt_ms=0 current=src/core/ranker.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=26 total=55 remaining=29 succeeded=26 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=1 current=src/mcp/handlers_write.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=27 total=55 remaining=28 succeeded=27 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=0 current=src/mcp/handlers_write.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=28 total=55 remaining=27 succeeded=28 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=0 current=src/mcp/handlers_search_ext.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=29 total=55 remaining=26 succeeded=29 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=0 current=src/mcp/handlers_search_ext.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=30 total=55 remaining=25 succeeded=30 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=0 current=src/mcp/handlers_analytics.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=31 total=55 remaining=24 succeeded=31 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=0 current=src/mcp/handlers_analytics.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=32 total=55 remaining=23 succeeded=32 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=0 current=src/mcp/handlers_periodic.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=33 total=55 remaining=22 succeeded=33 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1495 dt_ms=0 current=src/mcp/handlers_periodic.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=34 total=55 remaining=21 succeeded=34 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1496 dt_ms=1 current=src/core/note_writer.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=35 total=55 remaining=20 succeeded=35 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1496 dt_ms=0 current=src/core/note_writer.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=36 total=55 remaining=19 succeeded=36 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1496 dt_ms=0 current=src/core/search_ext.spl
+[build] phase=surface_alias state=running unit_kind=aliases done=37 total=55 remaining=18 succeeded=37 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1496 dt_ms=0 current=src/core/search_ext.spl
+[build] phase=surface_freeze state=running unit_kind=surfaces done=0 total=unknown remaining=unknown succeeded=0 cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1496 dt_ms=0 current=start
+[build] phase=surface_freeze state=running unit_kind=surfaces done=unknown total=unknown remaining=unknown succeeded=unknown cached=0 failed=0 task_done=1 task_total=6 elapsed_ms=1781 dt_ms=285 current=complete
+[ERROR] phase 2 FAILED (9 recorded error(s))
+[ERROR]   parse error in src/core/graph.spl: 226:15:unexpected token in expression: : ':'
+[ERROR]   parse error in src/core/vault_scanner.spl: 27:1:unexpected token in expression: / '/'
+[ERROR]   parse error in src/core/note_parser.spl: 33:1:unexpected token in expression: / '/'
+[ERROR]   parse error in src/mcp/handlers_metadata.spl: 25:1:unexpected token in expression: / '/'
+[ERROR]   parse error in src/util/query_parser.spl: 85:1:unexpected token in expression: / '/'
+[ERROR]   parse error in src/core/frontmatter_manager.spl: 11:1:unexpected token in expression: / '/'
+[ERROR]   parse error in src/core/tag_manager.spl: 16:1:unexpected token in expression: / '/'
+[ERROR]   parse error in src/core/analytics.spl: 30:1:unexpected token in expression: / '/'
+[ERROR]   parse error in src/core/periodic.spl: 46:1:unexpected token in expression: / '/'
+[build] phase=parse state=failed unit_kind=files done=unknown total=28 remaining=unknown succeeded=unknown cached=0 failed=1 task_done=1 task_total=6 elapsed_ms=1789 dt_ms=8 current=failed
+build-session: end disabled (opt-in)
+Parse error in src/main.spl:
+  parse error in src/core/graph.spl: 226:15:unexpected token in expression: : ':'
+  parse error in src/core/vault_scanner.spl: 27:1:unexpected token in expression: / '/'
+  parse error in src/core/note_parser.spl: 33:1:unexpected token in expression: / '/'
+  parse error in src/mcp/handlers_metadata.spl: 25:1:unexpected token in expression: / '/'
+  parse error in src/util/query_parser.spl: 85:1:unexpected token in expression: / '/'
+  parse error in src/core/frontmatter_manager.spl: 11:1:unexpected token in expression: / '/'
+  parse error in src/core/tag_manager.spl: 16:1:unexpected token in expression: / '/'
+  parse error in src/core/analytics.spl: 30:1:unexpected token in expression: / '/'
+  parse error in src/core/periodic.spl: 46:1:unexpected token in expression: / '/'

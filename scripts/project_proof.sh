@@ -29,11 +29,179 @@ now_epoch=$(iso_epoch "$proof_now") || { echo "FAIL: invalid PROOF_NOW: $proof_n
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 fatal=0
 rejected=0
+# Validate identity/path fields before creating any route. The same verified
+# receipt projection below serves index rows and detail pages.
+if ! awk -F'|' '
+  /^#/ || /^[[:space:]]*$/ { next }
+  NF != 4 || $1 !~ /^[[:alnum:]][[:alnum:]_.-]*$/ ||
+  $2 !~ /^https:\/\/github[.]com\/ormastes\/[[:alnum:]_.-]+$/ ||
+  $3 !~ /^[[:alnum:]][[:alnum:]_.\/-]*$/ ||
+  $4 !~ /^[A-Z][0-9][0-9](,[A-Z][0-9][0-9])*$/ || seen[$1]++ { bad=1 }
+  { count++ }
+  END { exit (bad || !count) }
+' "$catalog"; then
+  echo 'FAIL: invalid or duplicate project catalog identity' >&2
+  exit 1
+fi
+if ! awk -F'|' 'NR==FNR { if ($1 !~ /^#/) known[$1]=1; next }
+  /^#/ || /^[[:space:]]*$/ { next }
+  { n=split($4,caps,","); for(i=1;i<=n;i++) if (!(caps[i] in known)) bad=1 }
+  END { exit bad }
+' "$root/data/registry.sdn" "$catalog"; then
+  echo 'FAIL: unknown project capability identity' >&2
+  exit 1
+fi
+mkdir -p "$tmp/projects"
+: > "$tmp/project-ids"
+html_text() { sed 's/\&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g'; }
+# Source-example evidence is independent of release proof/installation.
+# Admit only fixed, versioned media paths and matched hashes; never promote state.
+render_capture() {
+  cap_receipt="$root/data/project_captures/$id.sdn"
+  if [ -L "$root/data/project_captures" ] || [ ! -d "$root/data/project_captures" ] || [ -L "$cap_receipt" ] || [ ! -f "$cap_receipt" ]; then
+    rejected=1
+    printf '%s\n' '<p>Source capture rejected: receipt is not a regular non-symlink file. No release-qualified themed capture is recorded.</p>'
+    return
+  fi
+  cap_valid=1
+  for cap_key in schema project repository commit fixture fixture_kind fixture_sha256 workflow capture_kind platform producer sdk package artifact_kind artifact_sha256 theme_revision theme_sha256 theme viewport result exit checked_at media_sha256 transcript_sha256 raw_transcript_sha256 browser capture_template_sha256 alt command_configure command_build command_run; do
+    if cap_value=$(one "$cap_receipt" "$cap_key") && [ -n "$cap_value" ]; then
+      # Store only this fixed key set, never evaluate receipt text.
+      case "$cap_key" in
+        schema) cap_schema=$cap_value;; project) cap_project=$cap_value;; repository) cap_repo=$cap_value;;
+        commit) cap_commit=$cap_value;; fixture) cap_fixture=$cap_value;;
+        fixture_kind) cap_fixture_kind=$cap_value;; fixture_sha256) cap_fixture_digest=$cap_value;; workflow) cap_workflow=$cap_value;;
+        capture_kind) cap_kind=$cap_value;; platform) cap_platform=$cap_value;; producer) cap_producer=$cap_value;;
+        sdk) cap_sdk=$cap_value;; package) cap_package=$cap_value;; artifact_kind) cap_artifact_kind=$cap_value;; artifact_sha256) cap_artifact=$cap_value;;
+        theme_revision) cap_theme_revision=$cap_value;; theme_sha256) cap_theme_digest=$cap_value;;
+        theme) cap_theme=$cap_value;; viewport) cap_viewport=$cap_value;; result) cap_result=$cap_value;;
+        exit) cap_exit=$cap_value;; checked_at) cap_checked=$cap_value;; media_sha256) cap_image_digest=$cap_value;;
+        transcript_sha256) cap_text_digest=$cap_value;; raw_transcript_sha256) cap_raw_digest=$cap_value;;
+        browser) cap_browser=$cap_value;; capture_template_sha256) cap_template_digest=$cap_value;;
+        alt) cap_alt=$cap_value;; command_configure) cap_configure=$cap_value;;
+        command_build) cap_build=$cap_value;; command_run) cap_run=$cap_value;;
+      esac
+    else cap_valid=0
+    fi
+  done
+  if [ "$cap_valid" -eq 1 ]; then
+    if [ "$visibility" != public ] || [ "$cap_schema" != project-source-capture-v1 ] ||
+       [ "$cap_project" != "$id" ] || [ "$cap_repo" != "$repo" ] ||
+       [ "$cap_sdk" != not-applicable ] ||
+       [ "$cap_package" != source-example ] || [ "$cap_result" != passed ] || [ "$cap_exit" != 0 ] ||
+       ! printf '%s' "$cap_commit" | grep -Eq '^[0-9a-f]{40}$' ||
+       ! printf '%s' "$cap_theme_revision" | grep -Eq '^[0-9a-f]{40}$' ||
+       ! printf '%s' "$cap_fixture" | grep -Eq '^[[:alnum:]_][[:alnum:]_.-]*(/[[:alnum:]_][[:alnum:]_.-]*)*$' ||
+       [ "$cap_viewport" != 1280x900 ] ||
+       ! iso_epoch "$cap_checked" >/dev/null; then cap_valid=0; fi
+    case "$cap_theme" in light|dark) ;; *) cap_valid=0;; esac
+    case "$cap_kind" in rendered-pty-transcript|rendered-pty-screen) ;; *) cap_valid=0;; esac
+    if [ "$cap_kind" = rendered-pty-screen ]; then
+      for cap_key in producer_binary_sha256 headless_raw_sha256; do
+        if ! cap_value=$(one "$cap_receipt" "$cap_key") ||
+           ! printf '%s' "$cap_value" | grep -Eq '^[0-9a-f]{64}$'; then cap_valid=0; fi
+      done
+    fi
+    case "$cap_artifact_kind" in built-executable|source-archive) ;; *) cap_valid=0;; esac
+    case "$cap_fixture_kind" in
+      repository) [ "$cap_fixture_digest" = not-applicable ] || cap_valid=0;;
+      synthetic) printf '%s' "$cap_fixture_digest" | grep -Eq '^[0-9a-f]{64}$' || cap_valid=0;;
+      *) cap_valid=0;;
+    esac
+    for cap_digest in "$cap_artifact" "$cap_theme_digest" "$cap_image_digest" "$cap_text_digest" "$cap_raw_digest" "$cap_template_digest"; do
+      printf '%s' "$cap_digest" | grep -Eq '^[0-9a-f]{64}$' || cap_valid=0
+    done
+    for cap_value in "$cap_fixture" "$cap_workflow" "$cap_platform" "$cap_producer" "$cap_browser" "$cap_alt" "$cap_configure" "$cap_build" "$cap_run"; do
+      safe_text "$cap_value" || cap_valid=0
+    done
+  fi
+  if [ "$cap_valid" -eq 1 ]; then
+    cap_media="media/project-captures/$id/$cap_commit"
+    cap_dir="$root/docs/$cap_media"
+    if [ -L "$root/docs/media" ] || [ -L "$root/docs/media/project-captures" ] ||
+       [ -L "$root/docs/media/project-captures/$id" ] || [ -L "$cap_dir" ] ||
+       [ -L "$cap_dir/terminal.png" ] || [ -L "$cap_dir/workflow.txt" ] || [ -L "$cap_dir/glass.css" ] || [ -L "$cap_dir/capture-template.html.txt" ] ||
+       [ ! -f "$cap_dir/terminal.png" ] || [ ! -f "$cap_dir/workflow.txt" ] || [ ! -f "$cap_dir/glass.css" ] || [ ! -f "$cap_dir/capture-template.html.txt" ] ||
+       [ "$(sha256sum "$cap_dir/capture-template.html.txt" | cut -d' ' -f1)" != "$cap_template_digest" ] ||
+       [ "$(sha256sum "$cap_dir/glass.css" | cut -d' ' -f1)" != "$cap_theme_digest" ] ||
+       [ "$(od -An -tx1 -N24 "$cap_dir/terminal.png" | tr -d ' \n')" != 89504e470d0a1a0a0000000d494844520000050000000384 ] ||
+       [ "$(sha256sum "$cap_dir/terminal.png" | cut -d' ' -f1)" != "$cap_image_digest" ] ||
+       [ "$(sha256sum "$cap_dir/workflow.txt" | cut -d' ' -f1)" != "$cap_text_digest" ]; then cap_valid=0; fi
+    if [ "$cap_fixture_kind" = synthetic ]; then
+      if [ -L "$cap_dir/fixture.spl.txt" ] || [ ! -f "$cap_dir/fixture.spl.txt" ] ||
+         [ "$(sha256sum "$cap_dir/fixture.spl.txt" | cut -d' ' -f1)" != "$cap_fixture_digest" ]; then cap_valid=0; fi
+    fi
+  fi
+  if [ "$cap_valid" -ne 1 ]; then
+    rejected=1
+    printf '%s\n' '<p>Source capture rejected: provenance or media digest mismatch. No release-qualified themed capture is recorded.</p>'
+    return
+  fi
+  printf '<p><strong>Executed source example</strong> · %s · %s · %s</p>\n' "$cap_platform" "$cap_producer" "$cap_checked"
+  cap_caption='Rendered excerpt of actual PTY output, not an application GUI.'
+  cap_transcript_label='Full captured transcript'
+  if [ "$cap_kind" = rendered-pty-screen ]; then
+    cap_caption='Decoded actual terminal screen, not a simulated interface.'
+    cap_transcript_label='Headless checks and final terminal screen'
+  fi
+  printf '<figure style="margin:0"><img src="../../%s/terminal.png" alt="%s" loading="eager" width="1280" height="900" style="max-width:100%%;height:auto"><figcaption>%s <a href="../../%s/workflow.txt">%s</a>.</figcaption></figure>\n' "$cap_media" "$cap_alt" "$cap_caption" "$cap_media" "$cap_transcript_label"
+  if [ "$cap_fixture_kind" = synthetic ]; then
+    printf '<p>Fixture: <a href="../../%s/fixture.spl.txt">%s (synthetic)</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$cap_media" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
+  else
+    printf '<p>Fixture: <a href="%s/tree/%s/%s">%s</a> · Source revision <a href="%s/commit/%s"><code>%s</code></a></p>\n' "$repo" "$cap_commit" "$cap_fixture" "$cap_fixture" "$repo" "$cap_commit" "$cap_commit"
+  fi
+  printf '<p><code>%s</code><br><code>%s</code><br><code>%s</code></p>\n' "$cap_configure" "$cap_build" "$cap_run"
+  printf '%s\n' '<p>Source-example execution is not Simple SDK or SPM installation qualification.</p>'
+}
+render_detail() {
+  mkdir -p "$tmp/projects/$id"
+  {
+    printf '%s\n' '<!doctype html><!-- generated by scripts/project_proof.sh --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    printf '<title>%s — simply project</title><link rel="stylesheet" href="../../glass.css"></head><body class="detail"><main>\n' "$id"
+    printf '%s\n' '<nav aria-label="Breadcrumb"><a href="../../index.html">Simply</a> / <a href="../../projects.html">Projects</a></nav>'
+    printf '<header class="hero"><p class="eyebrow">Project · %s</p><h1>%s</h1><p>Capability registry: %s</p><p><span class="st st-%s">%s</span></p></header>\n' "$visibility" "$id" "$caps" "$state" "$state"
+    capture_present=0
+    if [ -L "$root/data/project_captures" ] || { [ -e "$root/data/project_captures" ] && [ ! -d "$root/data/project_captures" ]; } ||
+       [ -L "$root/data/project_captures/$id.sdn" ] || [ -e "$root/data/project_captures/$id.sdn" ]; then
+      capture_present=1
+      printf '%s\n' '<section class="card"><h2>Workflow capture</h2>'
+      if [ "$visibility" = public ]; then
+        printf '<p><a class="source-action" href="%s">View source repository</a></p>' "$repo"
+      fi
+      render_capture
+      printf '%s\n' '</section>'
+    fi
+    printf '<section class="card"><h2>Purpose and capabilities</h2><ul>'
+    awk -F'|' -v caps="$caps" 'BEGIN { n=split(caps, ids, ","); for(i=1;i<=n;i++) want[ids[i]]=1 } $1 in want { print $1 " — " $3 }' "$root/data/registry.sdn" | while IFS= read -r item; do
+      printf '<li>%s</li>\n' "$(printf '%s' "$item" | html_text)"
+    done
+    printf '%s\n' '</ul>'
+    if [ "$id" = simple ]; then printf '%s\n' '<p><a href="../../tools.html">Explore source-declared SDK tools and CLI commands</a></p>'; fi
+    if [ "$capture_present" -eq 1 ]; then
+      printf '%s\n' '</section><section class="card"><h2>Availability</h2>'
+    else
+      printf '%s\n' '</section><div class="detail-grid"><section class="card"><h2>Availability</h2>'
+    fi
+    if [ "$visibility" = public ]; then
+      printf '<p><a class="source-action" href="%s">View source repository</a></p>' "$repo"
+    else
+      printf '%s' '<p>Source availability is private or unknown; no public install is claimed.</p>'
+    fi
+    if [ "$capture_present" -eq 1 ]; then
+      printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section>'
+    else
+      printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section><section class="card"><h2>Workflow capture</h2><p>No release-qualified themed capture is recorded. Proof receipts and screenshots are separate evidence.</p></section></div>'
+    fi
+    printf '<section class="card"><h2>Revision and verification</h2><dl class="proof-details"><dt>Catalog branch</dt><dd>%s</dd><dt>Project revision</dt><dd>%s</dd><dt>Compatibility baseline</dt><dd><a href="%s/commit/%s">%s (%s)</a></dd><dt>Proof status</dt><dd><span class="st st-%s">%s</span></dd><dt>SSpec / test evidence</dt><dd>%s</dd><dt>Last checked</dt><dd>%s</dd><dt>Follow-up</dt><dd>%s</dd></dl></section>\n' "$branch" "$commit" "$release_repo" "$release_commit" "$release_tag" "$release_commit" "$state" "$state" "$evidence" "$checked" "$follow_display"
+    printf '%s\n' '<footer><a href="../../projects.html">All projects</a> · Observed revisions are discovery, not proof.</footer></main></body></html>'
+  } > "$tmp/projects/$id/index.html"
+  printf '%s\n' "$id" >> "$tmp/project-ids"
+}
 {
   printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>simply — Project proofs</title><link rel="stylesheet" href="glass.css"></head><body>'
   printf '%s\n' '<header class="hero"><h1>Simple project propagation</h1><p>Immutable, offline proof receipts. Last-observed revisions aid discovery but never count as working evidence.</p>'
-  printf '<p>Compatibility baseline: <a href="%s/tree/%s">%s</a> (<a href="%s/commit/%s"><code>%s</code></a>, beta).</p></header>' "$release_repo" "$release_tag" "$release_tag" "$release_repo" "$release_commit" "$release_commit"
-  printf '%s\n' '<section class="card"><h2>Advertised projects</h2><div class="tblwrap"><table><tr><th>project</th><th>branch</th><th>project revision</th><th>proof</th><th>SSpec / test</th><th>last known</th><th>follow-up</th></tr>'
+  printf '<p>Compatibility baseline: <a href="%s/tree/%s">%s</a> (<a href="%s/commit/%s"><code>%s</code></a>, beta).</p></header><main>' "$release_repo" "$release_tag" "$release_tag" "$release_repo" "$release_commit" "$release_commit"
+  printf '%s\n' '<section class="card"><h2>Advertised projects</h2><div class="tblwrap" role="region" tabindex="0" aria-label="Advertised project proof records"><table><tr><th>project</th><th>branch</th><th>project revision</th><th>proof</th><th>SSpec / test</th><th>last known</th><th>follow-up</th></tr>'
   while IFS='|' read -r id repo branch caps; do
     case "$id" in ''|'#'*) continue;; esac
     proof="$receipts/$id.sdn"; state=unverified; commit='—'; evidence='—'; command='—'; checked='—'; follow='receipt required'; visibility=unknown; observation_ok=0
@@ -55,7 +223,7 @@ EOF
         fi
       fi
       if [ "$observation_ok" -eq 1 ]; then checked="$observed_at (observation)"
-      else state=failed; fatal=1; commit='invalid observation'; checked='—'; follow='repair observation snapshot'; fi
+      else state=failed; fatal=1; commit='invalid observation'; checked='—'; follow='repair observation snapshot'; visibility=unknown; fi
     fi
     if [ -L "$proof" ] && [ "${observation_ok:-0}" -eq 1 ]; then
       state=failed; rejected=1; commit='invalid receipt'; follow='receipt must be a regular file'
@@ -102,10 +270,39 @@ EOF
     fi
     follow_display=$follow
     case "$follow" in https://github.com/*) follow_display="<a href=\"$follow\">upstream blocker</a>";; esac
-    printf '<tr><td><a href="%s">%s</a><br><small>%s · %s</small></td><td>%s</td><td>%s</td><td><span class="st st-%s">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>\n' "$repo" "$id" "$caps" "$visibility" "$branch" "$commit" "$state" "$state" "$evidence" "$checked" "$follow_display"
+    render_detail
+    printf '<tr><td><a href="projects/%s/">%s</a><br><small>%s · %s</small></td><td>%s</td><td>%s</td><td><span class="st st-%s">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>\n' "$id" "$id" "$caps" "$visibility" "$branch" "$commit" "$state" "$state" "$evidence" "$checked" "$follow_display"
   done < "$catalog"
-  printf '%s\n' '</table></div><footer>A project becomes verified only through a clean checkout, a pinned commit, the pinned Simple beta tag/commit, and an explicit successful test receipt. Observations are maintenance-time discovery metadata only. This page never queries GitHub or runs projects.</footer></section><p><a href="index.html">Capability dashboard</a></p></body></html>'
-} > "$output"
+  printf '%s\n' '</table></div><footer>A project becomes verified only through a clean checkout, a pinned commit, the pinned Simple beta tag/commit, and an explicit successful test receipt. Observations are maintenance-time discovery metadata only. This page never queries GitHub or runs projects.</footer></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
+} > "$tmp/projects.html"
+# Publish only validated catalog IDs. Retire exclusively previously generated
+# pages; never delete an unrelated manually authored directory or file.
+detail_root="$root/docs/projects"
+[ ! -L "$detail_root" ] || { echo 'FAIL: project detail root is a symlink' >&2; exit 2; }
+mkdir -p "$detail_root"
+[ ! -L "$detail_root/.generated-project-ids" ] || { echo 'FAIL: project manifest is a symlink' >&2; exit 2; }
+while IFS= read -r route; do
+  page="$detail_root/$route/index.html"
+  [ ! -L "$detail_root/$route" ] && [ ! -L "$page" ] && [ ! -d "$page" ] ||
+    { echo 'FAIL: project detail route is not an ordinary directory/file' >&2; exit 2; }
+done < "$tmp/project-ids"
+while IFS= read -r route; do
+  mkdir -p "$detail_root/$route"
+  mv "$tmp/projects/$route/index.html" "$detail_root/$route/index.html"
+done < "$tmp/project-ids"
+if [ -f "$detail_root/.generated-project-ids" ]; then
+  while IFS= read -r route; do
+    case "$route" in ''|*[!A-Za-z0-9_.-]*|.|..) continue;; esac
+    if ! grep -Fxq "$route" "$tmp/project-ids" && [ ! -L "$detail_root/$route" ] &&
+       [ ! -L "$detail_root/$route/index.html" ] && [ -f "$detail_root/$route/index.html" ] &&
+       grep -Fq '<!-- generated by scripts/project_proof.sh -->' "$detail_root/$route/index.html"; then
+      rm "$detail_root/$route/index.html"
+      rmdir "$detail_root/$route" 2>/dev/null || true
+    fi
+  done < "$detail_root/.generated-project-ids"
+fi
+mv "$tmp/project-ids" "$detail_root/.generated-project-ids"
+mv "$tmp/projects.html" "$output"
 if [ "$fatal" -ne 0 ]; then echo 'FAIL: project catalog or observation data is structurally invalid' >&2; exit 1; fi
 if [ "$rejected" -ne 0 ]; then echo 'REJECTED: page rendered, but one or more receipts were not accepted as proof' >&2; exit 3; fi
 echo "PASS: rendered $output"

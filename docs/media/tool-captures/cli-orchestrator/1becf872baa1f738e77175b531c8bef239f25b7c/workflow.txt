@@ -1,0 +1,11 @@
+$ simple-orchestrator validate <fixture>/echo_deployment.sdn
+{authorized: false, kind: orchestrator-validation, referencesResolved: false, resourceCount: 1, resourceKeys: ["20:orchestration.simple10:Deployment2:ci10:echo-linux"], sourceDigest: 314569c4e1f23e6ff8db3b00fc0eb09774092b28f63c1f41941de9ce6346c978, status: schema-valid, version: 1}
+[exit 0; stderr empty]
+
+$ simple-orchestrator validate <fixture>/selector_mismatch.sdn
+{authorized: false, code: selector_template_mismatch, column: 13, kind: orchestrator-validation, line: 13, message: "template label 'app' does not match the selector value", path: spec.template.metadata.labels, referencesResolved: false, status: rejected, version: 1}
+[exit 1; stderr empty]
+
+$ simple-orchestrator validate <fixture>/duplicate_key.sdn
+{authorized: false, code: duplicate_key, column: 5, kind: orchestrator-validation, line: 6, message: "duplicate key 'name'", path: metadata.name, referencesResolved: false, status: rejected, version: 1}
+[exit 1; stderr empty]

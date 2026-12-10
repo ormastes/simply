@@ -1,0 +1,52 @@
+Actual headless command assertions:
+Script started on 2026-12-09 02:17:03+09:00 [COMMAND=""$NVIM_EXE" --headless -u init.lua fixture.spl -c "lua dofile(\"run-check.lua\")"" <not executed on terminal>]
+filetype: simple
+
+shiftwidth: 4
+
+commentstring: # %s
+
+SimpleBrief command: 2
+
+Simple Brief View: showing signatures only. Use :SimpleBriefExpand to expand.
+
+folded body line 2: 1
+
+folded body line 6: 5
+
+Simple Brief View: all code expanded.
+
+expanded body line 2: -1
+
+PASS: simple.nvim filetype + Brief + BriefExpand
+Script done on 2026-12-09 02:17:04+09:00 [COMMAND_EXIT_CODE="0"]
+
+Decoded actual 100x28 terminal screen before alternate-screen exit:
++  1 fn square(value: i64) -> i64 ... (4 lines)·····················································
++  5 fn main() ... (3 lines)········································································
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+fixture.spl                                                                       5,1            All
+Simple Brief View: showing signatures only. Use :SimpleBriefExpand to expand.

@@ -1,0 +1,42 @@
+schema: "simply.site-accessibility/v1"
+source_revision: "20d9b0b21f50fb15232b17b443d13b69c0d89eb0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+executed_probe_sha256: "325795f7fec1169d7384b80d6bc446729500e1967cd11f9b05796b636e6e0129"
+raw_results_sha256: "fdc666ff6789fa82ecb22e1526fd731f12c10cf0a7a00c1cf8f70cec66b50011"
+browser: "Firefox 162.0, geckodriver 0.37.1, Selenium 4.31.1"
+scope: "Changed DevHub tool route; light/dark desktop and true 320 CSS px. Sampled contrast and first six keyboard focus observations, not WCAG certification."
+layout |theme, viewport, path, width, client, scroll, body, h1, main, unlabelledRegions, emptyLinks, motions, pass|
+    "light", 1440, "tools/devhub/index.html", 1440, 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "light", 320, "tools/devhub/index.html", 320, 320, 320, 320, 1, 1, 0, 0, 0, true
+    "dark", 1440, "tools/devhub/index.html", 1440, 1440, 1440, 1440, 1, 1, 0, 0, 0, true
+    "dark", 320, "tools/devhub/index.html", 320, 320, 320, 320, 1, 1, 0, 0, 0, true
+focus |theme, viewport, path, tab, tag, visible, focus_visible, outline, role, label, pass|
+    "light", 1440, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 1440, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "light", 320, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 1440, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 1, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 2, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 3, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 4, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 5, "A", true, true, "solid", null, null, true
+    "dark", 320, "tools/devhub/index.html", 6, "A", true, true, "solid", null, null, true
+contrast |theme, viewport, path, samples, min_ratio, pass|
+    "light", 1440, "tools/devhub/index.html", 47, 3.675, true
+    "light", 320, "tools/devhub/index.html", 20, 3.748, true
+    "dark", 1440, "tools/devhub/index.html", 47, 6.26, true
+    "dark", 320, "tools/devhub/index.html", 20, 6.581, true

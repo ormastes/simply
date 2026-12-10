@@ -1,0 +1,25 @@
+Available target architectures:
+
+  x86_64          64-bit x86 Linux (ELF)
+  aarch64         64-bit ARM Linux (ELF)
+  riscv64         64-bit RISC-V Linux (ELF)
+  aarch64-macos   64-bit ARM macOS (Mach-O, Apple Silicon)
+  x86_64-macos    64-bit x86 macOS (Mach-O, Intel Mac)
+  i686            32-bit x86
+  armv7           32-bit ARM
+  riscv32         32-bit RISC-V
+
+WebAssembly:
+  wasm32-wasi     32-bit WebAssembly (WASI Preview 1)
+  wasm32          32-bit WebAssembly (standalone, no WASI)
+  wasm64          64-bit WebAssembly (Memory64 proposal)
+
+SimpleOS (bare-metal):
+  x86_64-simpleos         64-bit x86 SimpleOS kernel (ELF, no OS)
+  x86_64-unknown-simpleos Full triple form (same as above)
+  simpleos                Default SimpleOS target (x86_64)
+
+Usage:
+  simple compile app.spl --target aarch64
+  simple compile app.spl --target aarch64-macos
+  simple compile app.spl --target wasm32-wasi -o app.wasm

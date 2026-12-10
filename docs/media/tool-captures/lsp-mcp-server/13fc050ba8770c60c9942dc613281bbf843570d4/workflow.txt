@@ -1,0 +1,61 @@
+Local LSP MCP protocol discovery
+Actual standalone executable; binary lineage, installed SDK and package unverified.
+Request methods: initialize, notifications/initialized, tools/list
+Protocol: 2025-06-18
+Reported server: simple-lsp-mcp 0.9.8
+Tools returned: 17
+First six tool names in response order:
+lsp_definition
+lsp_references
+lsp_hover
+lsp_symbols
+lsp_workspace_symbols
+lsp_visibility
+Response frames: 2; no additional notification observed.
+Process exit 0; stderr empty. No tool invoked.
+Launcher requested network and other namespace isolation and cleared environment; no independent namespace inspection.
+Timeout: 20 seconds.
+
+Bubblewrap argv
+/usr/bin/bwrap
+--unshare-all
+--die-with-parent
+--clearenv
+--ro-bind
+/usr
+/usr
+--symlink
+usr/lib
+/lib
+--symlink
+usr/lib64
+/lib64
+--symlink
+usr/bin
+/bin
+--proc
+/proc
+--dev
+/dev
+--tmpfs
+/tmp
+--dir
+/work
+--dir
+/work/home
+--setenv
+HOME
+/work/home
+--setenv
+PATH
+/usr/bin:/bin
+--setenv
+LANG
+C
+--ro-bind
+<simple-checkout>/bin/release/x86_64-unknown-linux-gnu/simple_lsp_mcp_server
+/simple_lsp_mcp_server
+--chdir
+/work
+--
+/simple_lsp_mcp_server

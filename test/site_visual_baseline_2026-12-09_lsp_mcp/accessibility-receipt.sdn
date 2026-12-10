@@ -1,0 +1,10 @@
+schema: "simply.site-route-accessibility-observation/v1"
+source_revision: "5598b1685e0cedaa55b4102c23e136082be3068f"
+route: "tools/lsp-mcp-server/index.html"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+probe_sha256: "325795f7fec1169d7384b80d6bc446729500e1967cd11f9b05796b636e6e0129"
+raw_results_sha256: "261c401a1f4d119cfb924b4e7608611a734269c13c8d2951f1af2cc8708d95f8"
+observations |type, passed, total|
+    "layout", 4, 4
+    "focus", 24, 24
+    "contrast", 4, 4

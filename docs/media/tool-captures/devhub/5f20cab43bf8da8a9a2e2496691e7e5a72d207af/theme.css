@@ -1,0 +1,600 @@
+:root {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --border-width-hairline: 1px;
+  --blur-subtle: 14px;
+  --blur-surface: 24px;
+  --blur-elevated: 36px;
+  --elevation-low: 0 10px 28px rgba(0,68,160,0.08);
+  --elevation-mid: 0 18px 46px rgba(0,68,160,0.12);
+  --elevation-high: 0 28px 76px rgba(0,68,160,0.16);
+}
+
+.widget-panel, .widget-card, .widget-dialog, .wm-window {
+  border: var(--border-width-hairline) solid var(--app-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(var(--blur-surface)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--blur-surface)) saturate(170%);
+}
+
+.widget-text, .widget-heading, .widget-label, .wm-title {
+  color: var(--ui-fg);
+  font-family: var(--font-main);
+}
+
+.widget-heading, .wm-title {
+  border-bottom: var(--border-width-hairline) solid var(--app-border);
+  font-weight: var(--font-weight-bold);
+}
+
+.widget-list li, .widget-table td, .widget-table th {
+  border-color: var(--app-border);
+}
+
+.widget-progress .progress-track {
+  border: var(--border-width-hairline) solid var(--app-border);
+  border-radius: var(--radius-pill);
+}
+
+.widget-menubar, .widget-statusbar, .widget-tab-bar, .wm-titlebar {
+  border: var(--border-width-hairline) solid var(--app-border);
+  border-radius: var(--radius-lg);
+}
+
+.widget-input, .widget-textfield, .widget-textarea, .widget-dropdown, .widget-search-bar {
+  border: var(--border-width-hairline) solid var(--app-border);
+  border-radius: var(--radius-md);
+  background: var(--app-surface);
+  color: var(--ui-fg);
+}
+
+.widget-button, .widget-switch, .widget-segmented-control {
+  border-radius: var(--radius-md);
+  transition: background var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+.widget-checkbox, .widget-tabs, .widget-tooltip, .widget-tree, .widget-scroll,
+.widget-command-palette, .widget-toast, .widget-context-menu, .widget-empty-state {
+  border-radius: var(--radius-md);
+}
+
+.widget-divider {
+  border-color: var(--app-border);
+}
+
+:root {
+  --ui-bg: #f4f3f8;
+  --ui-fg: #1a1b1f;
+  --ui-dim: rgba(65,71,85,0.78);
+  --ui-accent: #0058bc;
+  --ui-accent-rgb: 0,88,188;
+  --ui-accent-dim: rgba(0,88,188,0.15);
+  --ui-error: #ba1a1a;
+  --ui-warning: #b85d00;
+  --ui-success: #006687;
+  --ui-info: #0070eb;
+  --app-bg: #faf9fe;
+  --app-surface: rgba(255,255,255,0.72);
+  --app-surface-hover: rgba(255,255,255,0.88);
+  --app-surface-elevated: rgba(255,255,255,0.94);
+  --app-border: rgba(113,119,134,0.18);
+  --app-border-strong: rgba(255,255,255,0.72);
+  --app-shadow: 0 24px 70px rgba(0,68,160,0.14);
+  --app-background-image: radial-gradient(circle at 15% 15%, rgba(96,205,255,0.72), transparent 34%), radial-gradient(circle at 82% 12%, rgba(216,226,255,0.92), transparent 38%), radial-gradient(circle at 54% 90%, rgba(232,179,255,0.56), transparent 36%), linear-gradient(145deg, #fefcff 0%, #eaf6ff 48%, #f6edff 100%);
+  --glass-surface: rgba(255,255,255,0.72);
+  --glass-accent: rgba(0,88,188,0.24);
+  --font-main: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", "Fira Code", monospace;
+  --font-size-base: 14px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 650;
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-ease: cubic-bezier(0.4,0,0.2,1);
+  /* Canonical Web WM adapter contract. html_css.spl owns only the selector
+     structure; all paint, material and geometry recipes below belong to this
+     resolved package. */
+  --ui-body-background: var(--app-background-image);
+  --ui-body-overlay-before: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.10), transparent 30%), radial-gradient(circle at 80% 0%, rgba(255,255,255,0.05), transparent 24%), radial-gradient(circle at 75% 85%, rgba(var(--ui-accent-rgb),0.12), transparent 28%);
+  --ui-body-overlay-before-opacity: 0.9;
+  --ui-body-overlay-after: linear-gradient(135deg, rgba(255,255,255,0.04), transparent 30%, rgba(255,255,255,0.02));
+  --ui-body-overlay-after-blend-mode: screen;
+  --ui-backdrop-z-index: 0;
+  --ui-app-z-index: 1;
+  --ui-content-z-index: 1;
+  --ui-app-padding: 16px 18px 22px;
+  --ui-layout-panel-gap: 14px;
+  --ui-layout-grid-min: 200px;
+  --ui-layout-grid-gap: 8px;
+  --ui-line-height: 1.55;
+  --ui-focus-outline: 2px solid var(--ui-accent);
+  --ui-focus-outline-offset: 3px;
+  --ui-focus-border: var(--app-border-strong);
+  --ui-focus-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 24px 70px rgba(0,68,160,0.14), 0 0 40px var(--glass-accent);
+  --ui-surface-text: var(--ui-fg);
+  --ui-surface-background: var(--app-surface);
+  --ui-surface-border-width: 1px;
+  --ui-surface-border: var(--app-border);
+  --ui-surface-radius: 24px;
+  --ui-surface-shadow: var(--app-shadow), inset 0 1px 0 rgba(255,255,255,0.72);
+  --ui-surface-backdrop-filter: blur(24px) saturate(165%);
+  --ui-surface-opacity: 1;
+  --ui-surface-hover-transform: translateY(-1px);
+  --ui-panel-title-padding: 12px 16px;
+  --ui-panel-title-text: var(--ui-accent);
+  --ui-panel-title-background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+  --ui-panel-title-border-width: 1px;
+  --ui-panel-title-border: var(--app-border);
+  --ui-panel-title-font: 650 11px/1.2 var(--font-main);
+  --ui-panel-content-padding: 16px;
+  --ui-panel-content-gap: 12px;
+  --ui-control-min-height: 32px;
+  --ui-control-padding: 6px 12px;
+  --ui-control-text: var(--ui-fg);
+  --ui-control-background: rgba(255,255,255,0.56);
+  --ui-control-border-width: 1px;
+  --ui-control-border: var(--app-border);
+  --ui-control-radius: 10px;
+  --ui-control-shadow: none;
+  --ui-control-hover-text: var(--ui-fg);
+  --ui-control-hover-background: var(--app-surface-hover);
+  --ui-control-hover-border: var(--app-border-strong);
+  --ui-control-hover-shadow: 0 0 22px var(--ui-accent-dim);
+  --ui-interaction-transition: transform var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+  --ui-selection-text: var(--ui-fg);
+  --ui-selection-background: var(--ui-accent-dim);
+  --ui-selection-border: var(--ui-accent);
+  --ui-selection-shadow: 0 0 22px var(--ui-accent-dim);
+  --ui-input-min-height: 34px;
+  --ui-input-padding: 7px 10px;
+  --ui-input-text: var(--ui-fg);
+  --ui-input-background: rgba(244,243,248,0.72);
+  --ui-input-border-width: 1px;
+  --ui-input-border: var(--app-border);
+  --ui-input-radius: 12px;
+  --ui-input-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  --ui-input-backdrop-filter: blur(24px) saturate(150%);
+  --ui-disabled-text: var(--ui-dim);
+  --ui-disabled-background: rgba(255,255,255,0.03);
+  --ui-disabled-border: var(--app-border);
+  --ui-disabled-shadow: none;
+  --ui-disabled-opacity: 0.48;
+  --ui-readonly-text: var(--ui-dim);
+  --ui-readonly-background: var(--app-bg);
+  --ui-readonly-border: var(--app-border);
+  --ui-error-text: var(--ui-fg);
+  --ui-error-background: rgba(255,180,171,0.08);
+  --ui-error-border: var(--ui-error);
+  --ui-error-shadow: 0 0 18px rgba(255,180,171,0.20);
+  --ui-toolbar-gap: 6px;
+  --ui-toolbar-padding: 10px 12px;
+  --ui-table-cell-padding: 10px 12px;
+  --ui-table-border-width: 1px;
+  --ui-table-border: var(--app-border);
+  --ui-progress-radius: 999px;
+  --ui-progress-track-background: rgba(255,255,255,0.08);
+  --ui-progress-track-border-width: 1px;
+  --ui-progress-track-border: var(--app-border);
+  --ui-progress-bar-background: linear-gradient(90deg, var(--ui-accent), var(--ui-success));
+  --ui-progress-bar-shadow: 0 0 18px var(--ui-accent-dim);
+  --ui-badge-text: #ffffff;
+  --ui-badge-background: var(--ui-error);
+  --ui-badge-radius: 999px;
+  --ui-badge-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  --ui-dialog-overlay-z-index: 100;
+  --ui-dialog-overlay-background: rgba(54,68,96,0.22);
+  --ui-dialog-overlay-backdrop-filter: blur(14px);
+  --ui-dialog-z-index: 200;
+  --ui-dialog-min-width: 360px;
+  --ui-dialog-max-width: 80vw;
+  --ui-tooltip-z-index: 1000;
+  --ui-tooltip-min-width: 120px;
+  --ui-tooltip-margin-bottom: 6px;
+  --ui-tree-padding: 4px 0;
+  --ui-tree-node-padding: 2px 0;
+  --ui-tree-indent: 16px;
+  --ui-tree-toggle-width: 16px;
+  --ui-tree-toggle-color: var(--ui-dim);
+  --ui-tree-toggle-hover-color: var(--ui-accent);
+  --ui-tree-label-padding: 4px 6px;
+  --ui-tree-label-radius: 8px;
+  --ui-tree-label-hover-background: var(--app-surface-hover);
+  --ui-tree-leaf-label-indent: 20px;
+  --ui-desktop-background: var(--app-background-image);
+  --ui-desktop-backdrop-z-index: 0;
+  --ui-desktop-backdrop-before: radial-gradient(ellipse at center, rgba(var(--ui-accent-rgb),0.12), transparent 68%);
+  --ui-desktop-backdrop-after: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 40%);
+  --ui-desktop-backdrop-opacity: 0.64;
+  --ui-top-menu-left: 12px;
+  --ui-top-menu-right: 12px;
+  --ui-top-menu-top: 8px;
+  --ui-top-menu-z-index: 12200;
+  --ui-top-menu-min-height: 38px;
+  --ui-top-menu-gap: 12px;
+  --ui-top-menu-padding: 5px 8px;
+  --ui-top-menu-item-gap: 4px;
+  --ui-window-z-index: 20;
+  --ui-window-min-width: 200px;
+  --ui-window-min-height: 120px;
+  --ui-window-minimize-target-x: 0px;
+  --ui-window-minimize-target-y: 42px;
+  --ui-taskbar-reserved-height: 58px;
+  --ui-window-transform-origin: 50% 8%;
+  --ui-window-transition: box-shadow var(--motion-normal) var(--motion-ease), border-color var(--motion-normal) var(--motion-ease), opacity var(--motion-normal) var(--motion-ease), transform var(--motion-normal) var(--motion-ease);
+  --ui-window-state-animation: none;
+  --ui-titlebar-height: 38px;
+  --ui-titlebar-padding: 5px 8px;
+  --ui-titlebar-text: var(--ui-fg);
+  --ui-titlebar-background: rgba(255,255,255,0.66);
+  --ui-titlebar-border-width: 1px;
+  --ui-titlebar-border: var(--app-border);
+  --ui-titlebar-shadow: inset 0 -1px 0 rgba(255,255,255,0.05);
+  --ui-titlebar-backdrop-filter: blur(24px) saturate(170%);
+  --ui-titlebar-focus-text: var(--ui-fg);
+  --ui-titlebar-focus-background: rgba(255,255,255,0.82);
+  --ui-titlebar-focus-border: var(--app-border-strong);
+  --ui-titlebar-focus-shadow: inset 0 -1px 0 rgba(255,255,255,0.10), 0 0 22px var(--glass-accent);
+  --ui-title-context-min-width: 96px;
+  --ui-title-context-track: 0.7fr;
+  --ui-title-text-min-width: 140px;
+  --ui-titlebar-gap: 8px;
+  --ui-title-icon-size: 18px;
+  --ui-title-action-gap: 6px;
+  --ui-traffic-order: 0;
+  --ui-traffic-gap: 40px;
+  --ui-traffic-hit-size: 46px;
+  --ui-traffic-hit-margin: -17px;
+  --ui-traffic-hit-radius: 999px;
+  --ui-traffic-border-width: 0;
+  --ui-traffic-border: transparent;
+  --ui-traffic-hit-color: transparent;
+  --ui-traffic-button-background: transparent;
+  --ui-traffic-button-shadow: none;
+  --ui-traffic-dot-inset: 17px;
+  --ui-traffic-radius: 999px;
+  --ui-traffic-dot-shadow: inset 0 0 0 1px rgba(0,0,0,0.16), 0 1px 4px rgba(0,0,0,0.22);
+  --ui-traffic-glyph-inset: 19px;
+  --ui-traffic-glyph-color: rgba(20,20,24,0.72);
+  --ui-traffic-glyph-font: 900 8px/1 var(--font-main);
+  --ui-traffic-glyph-opacity: 0;
+  --ui-traffic-glyph-transform: scale(0.82);
+  --ui-traffic-glyph-transition: opacity var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease);
+  --ui-traffic-glyph-hover-opacity: 1;
+  --ui-traffic-glyph-hover-transform: scale(1);
+  --ui-traffic-hover-transform: scale(1.08);
+  --ui-traffic-hover-filter: brightness(1.06);
+  --ui-traffic-transition: transform var(--motion-fast) var(--motion-ease), filter var(--motion-fast) var(--motion-ease);
+  --ui-traffic-command-animation: none;
+  --ui-traffic-command-filter: brightness(1.12) saturate(1.12);
+  --ui-traffic-command-ring-animation: none;
+  --ui-traffic-command-ring-shadow: 0 0 0 0 var(--ui-accent-dim);
+  --ui-traffic-close: #ff5f57;
+  --ui-traffic-minimize: #ffbd2e;
+  --ui-traffic-maximize: #28ca41;
+  --ui-traffic-close-hover: #ff3b30;
+  --ui-traffic-minimize-hover: #ff9500;
+  --ui-traffic-maximize-hover: #30d158;
+  --ui-traffic-close-glyph: 'x';
+  --ui-traffic-minimize-glyph: '-';
+  --ui-traffic-maximize-glyph: '+';
+  --ui-taskbar-left: 50%;
+  --ui-taskbar-bottom: 18px;
+  --ui-taskbar-z-index: 12100;
+  --ui-taskbar-gap: 8px;
+  --ui-taskbar-padding: 8px 12px;
+  --ui-taskbar-transform: translateX(-50%);
+  --ui-taskbar-item-size: 44px;
+  --ui-taskbar-section-gap: 6px;
+  --ui-taskbar-item-gap: 7px;
+  --ui-taskbar-icon-size: 26px;
+  --ui-taskbar-label-max-width: 160px;
+  --ui-taskbar-badge-top: -5px;
+  --ui-taskbar-badge-right: -4px;
+  --ui-taskbar-popup-z-index: 12220;
+  --ui-taskbar-preview-width: min(320px, calc(100vw - 24px));
+  --ui-taskbar-preview-min-height: 104px;
+  --ui-taskbar-preview-columns: 42px minmax(0, 1fr);
+  --ui-taskbar-preview-gap: 12px;
+  --ui-taskbar-preview-padding: 14px;
+  --ui-taskbar-preview-icon-size: 42px;
+  --ui-taskbar-preview-body-gap: 3px;
+  --ui-taskbar-preview-title-font: 700 14px var(--font-main);
+  --ui-taskbar-preview-meta-color: var(--ui-dim);
+  --ui-taskbar-preview-meta-font-size: 12px;
+  --ui-taskbar-preview-status-color: var(--ui-accent);
+  --ui-taskbar-preview-status-font-size: 11px;
+  --ui-taskbar-preview-status-font-weight: 700;
+  --ui-taskbar-preview-action-gap: 8px;
+  --ui-taskbar-preview-action-size: 30px;
+  --ui-taskbar-preview-action-color: var(--ui-fg);
+  --ui-taskbar-preview-action-background: rgba(255,255,255,0.08);
+  --ui-taskbar-preview-action-border-width: 1px;
+  --ui-taskbar-preview-action-border: rgba(255,255,255,0.16);
+  --ui-taskbar-preview-action-radius: 999px;
+  --ui-taskbar-preview-action-transition: transform var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+  --ui-taskbar-preview-action-hover-color: var(--ui-fg);
+  --ui-taskbar-preview-action-hover-background: var(--ui-accent-dim);
+  --ui-taskbar-preview-action-hover-border: var(--app-border-strong);
+  --ui-taskbar-preview-action-hover-transform: translateY(-2px) scale(1.05);
+  --ui-desktop-item-z-index: 12;
+  --ui-desktop-item-gap: 10px;
+  --ui-desktop-widget-top: 18px;
+  --ui-desktop-widget-right: 18px;
+  --ui-desktop-widget-width: min(260px, calc(100vw - 36px));
+  --ui-overlay-background: var(--app-surface);
+  --ui-overlay-border-width: 1px;
+  --ui-overlay-border: var(--app-border);
+  --ui-overlay-shadow: var(--app-shadow);
+  --ui-overlay-backdrop-filter: blur(26px) saturate(170%);
+  --ui-overlay-opacity: 1;
+  --ui-overlay-active-background: var(--ui-accent-dim);
+  --ui-overlay-active-border: var(--ui-accent);
+  --ui-overlay-active-shadow: 0 0 28px var(--glass-accent);
+  --ui-overlay-active-opacity: 1;
+  --ui-command-z-index: 12200;
+  --ui-command-selection-text: var(--ui-fg);
+  --ui-command-selection-background: var(--ui-accent-dim);
+  --ui-command-selection-border: var(--ui-accent);
+  --ui-command-selection-shadow: 0 0 22px var(--ui-accent-dim);
+  --ui-window-context-width: min(280px, calc(100vw - 24px));
+  --ui-window-context-gap: 4px;
+  --ui-window-context-padding: 8px;
+  --ui-window-context-header-columns: 34px minmax(0, 1fr);
+  --ui-window-context-header-gap: 10px;
+  --ui-window-context-header-padding: 8px 10px;
+  --ui-window-context-icon-size: 34px;
+  --ui-window-context-heading-gap: 2px;
+  --ui-window-context-group-gap: 3px;
+  --ui-window-context-group-padding: 4px 0;
+  --ui-window-context-group-border-width: 1px;
+  --ui-window-context-group-border: rgba(255,255,255,0.08);
+  --ui-window-context-item-min-height: 38px;
+  --ui-window-context-item-columns: 24px minmax(0, 1fr) auto;
+  --ui-window-context-item-gap: 10px;
+  --ui-window-context-item-padding: 7px 10px;
+  --ui-window-context-workspace-indent: 18px;
+  --ui-window-context-glyph-size: 24px;
+  --ui-resize-handle-z-index: 2;
+  --ui-resize-handle-color: transparent;
+  --ui-resize-handle-background: transparent;
+  --ui-resize-hit-inset: -10px;
+  --ui-resize-handle-opacity: 0;
+  --ui-resize-indicator-background: rgba(var(--ui-accent-rgb),0.58);
+  --ui-resize-indicator-shadow: 0 0 18px rgba(var(--ui-accent-rgb),0.24);
+  --ui-resize-indicator-transition: opacity var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+  --ui-resize-edge-size: 4px;
+  --ui-resize-edge-title-offset: 32px;
+  --ui-resize-corner-size: 16px;
+  --ui-resize-edge-indicator-inset: 12px;
+  --ui-resize-indicator-thickness: 2px;
+  --ui-resize-corner-indicator-inset: 3px;
+  --ui-resize-indicator-active-opacity: 1;
+  --ui-resize-active-transform: scale(1.22);
+  --ui-hot-corners-z-index: 11620;
+  --ui-hot-corner-size: 44px;
+  --ui-hot-corner-offset: 8px;
+  --ui-reduced-motion-animation: none;
+  --ui-reduced-motion-transition: none;
+}
+
+
+.widget-panel, .wm-window {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)), var(--app-surface);
+  border-color: var(--app-border);
+  box-shadow: var(--elevation-mid), inset 0 1px 1px rgba(255,255,255,0.10);
+}
+
+.widget-panel.focused, .wm-window.focused {
+  border-color: var(--app-border-strong);
+  box-shadow: var(--elevation-high), 0 0 40px var(--glass-accent);
+}
+
+.widget-menubar, .wm-titlebar {
+  background: rgba(255,255,255,0.72);
+  border-color: var(--app-border);
+  backdrop-filter: blur(var(--blur-surface)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--blur-surface)) saturate(170%);
+}
+
+.widget-statusbar, #wm-taskbar {
+  background: rgba(255,255,255,0.76);
+  border-color: var(--app-border);
+  box-shadow: var(--elevation-low);
+}
+
+.widget-tab-bar {
+  background: rgba(255,255,255,0.76);
+  border-color: var(--app-border);
+  box-shadow: var(--elevation-low);
+}
+
+.widget-button {
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.07)), var(--ui-accent);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+}
+
+.widget-button:hover {
+  box-shadow: var(--elevation-low), 0 0 22px var(--ui-accent-dim);
+}
+
+:root {
+  --theme-icon-terminal: "terminal";
+  --theme-icon-terminal-label: "Terminal";
+  --theme-icon-terminal-color: var(--ui-success);
+  --theme-icon-terminal-size: "app";
+  --theme-icon-browser: "browser";
+  --theme-icon-browser-label: "Browser";
+  --theme-icon-browser-color: var(--ui-accent);
+  --theme-icon-browser-size: "app";
+  --theme-icon-file-manager: "folder";
+  --theme-icon-file-manager-label: "File Manager";
+  --theme-icon-file-manager-color: var(--ui-warning);
+  --theme-icon-file-manager-size: "app";
+  --theme-icon-finder: "folder";
+  --theme-icon-finder-label: "Finder";
+  --theme-icon-finder-color: var(--ui-warning);
+  --theme-icon-finder-size: "app";
+  --theme-icon-editor: "edit";
+  --theme-icon-editor-label: "Editor";
+  --theme-icon-editor-color: var(--ui-accent);
+  --theme-icon-editor-size: "app";
+  --theme-icon-calculator: "calculator";
+  --theme-icon-calculator-label: "Calculator";
+  --theme-icon-calculator-color: var(--ui-fg);
+  --theme-icon-calculator-size: "app";
+  --theme-icon-settings: "settings";
+  --theme-icon-settings-label: "Settings";
+  --theme-icon-settings-color: var(--ui-fg);
+  --theme-icon-settings-size: "app";
+  --theme-icon-generic-app: "app_default";
+  --theme-icon-generic-app-label: "Application";
+  --theme-icon-generic-app-color: var(--ui-fg);
+  --theme-icon-generic-app-size: "app";
+  --theme-icon-close: "window_close";
+  --theme-icon-close-label: "Close";
+  --theme-icon-close-color: var(--ui-error);
+  --theme-icon-close-size: "chrome";
+  --theme-icon-minimize: "window_minimize";
+  --theme-icon-minimize-label: "Minimize";
+  --theme-icon-minimize-color: var(--ui-warning);
+  --theme-icon-minimize-size: "chrome";
+  --theme-icon-maximize: "window_maximize";
+  --theme-icon-maximize-label: "Maximize";
+  --theme-icon-maximize-color: var(--ui-success);
+  --theme-icon-maximize-size: "chrome";
+  --theme-icon-restore: "window_restore";
+  --theme-icon-restore-label: "Restore";
+  --theme-icon-restore-color: var(--ui-accent);
+  --theme-icon-restore-size: "chrome";
+  --theme-icon-fullscreen: "window_fullscreen";
+  --theme-icon-fullscreen-label: "Full Screen";
+  --theme-icon-fullscreen-color: var(--ui-accent);
+  --theme-icon-fullscreen-size: "chrome";
+  --theme-icon-launcher: "launcher";
+  --theme-icon-launcher-label: "Launcher";
+  --theme-icon-launcher-color: var(--ui-accent);
+  --theme-icon-launcher-size: "chrome";
+  --theme-icon-search: "search";
+  --theme-icon-search-label: "Search";
+  --theme-icon-search-color: var(--ui-fg);
+  --theme-icon-search-size: "chrome";
+  --theme-icon-running-indicator: "running_indicator";
+  --theme-icon-running-indicator-label: "Running";
+  --theme-icon-running-indicator-color: var(--ui-accent);
+  --theme-icon-running-indicator-size: "indicator";
+  --theme-icon-fallback-app: "app_default";
+  --theme-icon-fallback-app-label: "Application";
+  --theme-icon-fallback-app-color: var(--ui-fg);
+  --theme-icon-fallback-app-size: "app";
+  --theme-icon-fallback-file: "file_default";
+  --theme-icon-fallback-file-label: "File";
+  --theme-icon-fallback-file-color: var(--ui-dim);
+  --theme-icon-fallback-file-size: "content";
+  --theme-icon-back: "arrow_back";
+  --theme-icon-back-label: "Back";
+  --theme-icon-back-color: var(--ui-fg);
+  --theme-icon-back-size: "action";
+  --theme-icon-forward: "arrow_forward";
+  --theme-icon-forward-label: "Forward";
+  --theme-icon-forward-color: var(--ui-fg);
+  --theme-icon-forward-size: "action";
+  --theme-icon-refresh: "refresh";
+  --theme-icon-refresh-label: "Refresh";
+  --theme-icon-refresh-color: var(--ui-accent);
+  --theme-icon-refresh-size: "action";
+  --theme-icon-home: "home";
+  --theme-icon-home-label: "Home";
+  --theme-icon-home-color: var(--ui-accent);
+  --theme-icon-home-size: "action";
+  --theme-icon-new-window: "new_window";
+  --theme-icon-new-window-label: "New Window";
+  --theme-icon-new-window-color: var(--ui-accent);
+  --theme-icon-new-window-size: "action";
+  --theme-icon-command-palette: "command_palette";
+  --theme-icon-command-palette-label: "Command Palette";
+  --theme-icon-command-palette-color: var(--ui-accent);
+  --theme-icon-command-palette-size: "action";
+  --theme-icon-folder: "folder";
+  --theme-icon-folder-label: "Folder";
+  --theme-icon-folder-color: var(--ui-warning);
+  --theme-icon-folder-size: "content";
+  --theme-icon-file: "file";
+  --theme-icon-file-label: "File";
+  --theme-icon-file-color: var(--ui-dim);
+  --theme-icon-file-size: "content";
+  --theme-icon-document: "document";
+  --theme-icon-document-label: "Document";
+  --theme-icon-document-color: var(--ui-fg);
+  --theme-icon-document-size: "content";
+  --theme-icon-image: "image";
+  --theme-icon-image-label: "Image";
+  --theme-icon-image-color: var(--ui-info);
+  --theme-icon-image-size: "content";
+  --theme-icon-media: "media";
+  --theme-icon-media-label: "Media";
+  --theme-icon-media-color: var(--ui-accent);
+  --theme-icon-media-size: "content";
+  --theme-icon-archive: "archive";
+  --theme-icon-archive-label: "Archive";
+  --theme-icon-archive-color: var(--ui-warning);
+  --theme-icon-archive-size: "content";
+  --theme-icon-executable: "executable";
+  --theme-icon-executable-label: "Executable";
+  --theme-icon-executable-color: var(--ui-success);
+  --theme-icon-executable-size: "content";
+  --theme-icon-unknown: "unknown";
+  --theme-icon-unknown-label: "Unknown";
+  --theme-icon-unknown-color: var(--ui-dim);
+  --theme-icon-unknown-size: "content";
+  --theme-icon-info: "info";
+  --theme-icon-info-label: "Info";
+  --theme-icon-info-color: var(--ui-info);
+  --theme-icon-info-size: "status";
+  --theme-icon-success: "success";
+  --theme-icon-success-label: "Success";
+  --theme-icon-success-color: var(--ui-success);
+  --theme-icon-success-size: "status";
+  --theme-icon-warning: "warning";
+  --theme-icon-warning-label: "Warning";
+  --theme-icon-warning-color: var(--ui-warning);
+  --theme-icon-warning-size: "status";
+  --theme-icon-error: "error";
+  --theme-icon-error-label: "Error";
+  --theme-icon-error-color: var(--ui-error);
+  --theme-icon-error-size: "status";
+}
+
+
+:root { color-scheme: light; font-family: var(--font-main); }
+body { margin: 0; min-height: 100vh; color: var(--ui-fg); background: var(--app-background-image), var(--app-bg); background-attachment: fixed; }
+body::before { content: ""; position: fixed; inset: -20%; pointer-events: none; background: radial-gradient(circle at 18% 20%, rgba(125,211,252,.30), transparent 28%), radial-gradient(circle at 82% 18%, rgba(196,181,253,.30), transparent 30%), radial-gradient(circle at 52% 86%, rgba(244,114,182,.18), transparent 28%); filter: blur(24px); }
+main { position: relative; width: min(1100px, calc(100vw - 40px)); margin: 28px auto; }
+header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; padding: 22px 24px; border: 1px solid var(--app-border-strong); border-radius: var(--radius-xl); background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.07)), var(--glass-surface); box-shadow: var(--elevation-mid), inset 0 1px 1px rgba(255,255,255,.22); backdrop-filter: blur(var(--blur-surface)) saturate(180%); -webkit-backdrop-filter: blur(var(--blur-surface)) saturate(180%); }
+h1 { margin: 0; font-size: 2rem; }
+.subtitle { color: var(--ui-dim); margin-top: 6px; }
+.status { color: var(--ui-fg); border: 1px solid var(--app-border-strong); background: var(--ui-accent-dim); border-radius: 999px; padding: 7px 12px; backdrop-filter: blur(var(--blur-subtle)); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card { appearance: none; width: 100%; color: inherit; font: inherit; text-align: left; cursor: pointer; background: linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.055)), var(--glass-surface); border: 1px solid var(--app-border-strong); border-radius: var(--radius-xl); padding: 20px; box-shadow: var(--elevation-low), inset 0 1px 1px rgba(255,255,255,.18); backdrop-filter: blur(var(--blur-surface)) saturate(180%); -webkit-backdrop-filter: blur(var(--blur-surface)) saturate(180%); transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+.card:hover { transform: translateY(-3px); border-color: rgba(147,197,253,.58); }
+.card:focus-visible, .card[aria-pressed="true"] { outline: 3px solid var(--ui-accent-dim); border-color: var(--ui-accent); box-shadow: var(--elevation-mid), 0 0 0 4px rgba(0,88,188,.12); }
+.card h2 { margin: 0 0 8px; font-size: 1.12rem; }
+.card p { color: var(--ui-dim); min-height: 42px; }
+code { display: block; background: rgba(255,255,255,.58); color: var(--ui-accent); border: 1px solid var(--app-border); border-radius: var(--radius-md); padding: 11px; overflow-wrap: anywhere; backdrop-filter: blur(var(--blur-subtle)); }
+.pill { display: inline-block; color: var(--ui-fg); background: var(--ui-accent-dim); border: 1px solid var(--app-border-strong); border-radius: 999px; padding: 3px 9px; font-size: .78rem; }
+.open-label { float: right; color: var(--ui-accent); font-size: .82rem; font-weight: 700; }
+.action-panel { margin-top: 20px; padding: 20px 22px; border: 1px solid var(--app-border-strong); border-radius: var(--radius-xl); background: var(--glass-surface); box-shadow: var(--elevation-mid); backdrop-filter: blur(var(--blur-surface)) saturate(180%); }
+.action-panel[hidden] { display: none; }
+.action-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.action-row code { flex: 1; }
+.copy-button { appearance: none; cursor: pointer; min-height: 42px; padding: 0 18px; color: white; font: 700 .9rem var(--font-main); border: 1px solid rgba(255,255,255,.72); border-radius: 999px; background: linear-gradient(135deg, #60cdff, var(--ui-accent)); box-shadow: var(--elevation-low), inset 0 1px 0 rgba(255,255,255,.65); }
+.copy-button:hover { filter: brightness(1.05); transform: translateY(-1px); }
+footer { color: var(--ui-dim); margin-top: 22px; font-size: .88rem; padding: 12px 16px; border-radius: var(--radius-lg); background: var(--glass-surface); backdrop-filter: blur(var(--blur-subtle)); }

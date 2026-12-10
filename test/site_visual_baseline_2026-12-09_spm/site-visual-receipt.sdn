@@ -1,0 +1,12 @@
+schema: "simply.site-visual-capture/v1"
+source_revision: "fab97a4ee4ef536869c84dbb0515fe45891fd7a7"
+browser: "Mozilla Firefox 162.0"
+stylesheet_sha256: "7a76e9b8bb30660d00b9c5fd1917f46b2ca5db4e2e119af06d0f11c426c04ac1"
+system_ui_font_sha256: "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+captured_at: "2026-12-09T06:12:57Z"
+scope: "site screenshot only; no product execution or install proof"
+captures |route, theme, width, height, html_sha256, image_sha256, file|
+    "tools/cli-spm/index.html", "light", 1280, 900, "e15f08e5934757d369a87b4b0b92ced86443ab6b559105c20909bf4e0c325e44", "ffa29cda10b23718202032ac18c3f84116a5b51bd9ad3a3545f0ac5116b5e959", "tools_cli-spm_index.html-1280-900-light.png"
+    "tools/cli-spm/index.html", "light", 320, 900, "e15f08e5934757d369a87b4b0b92ced86443ab6b559105c20909bf4e0c325e44", "492898c4f4b86eef9411e799627873e430c0a69191a02f8f3f3cd9711a4cb2ba", "tools_cli-spm_index.html-320-900-light.png"
+    "tools/cli-spm/index.html", "dark", 1280, 900, "e15f08e5934757d369a87b4b0b92ced86443ab6b559105c20909bf4e0c325e44", "96e374a8802409f2b5275903184bb4c72a60c4f9a7e1329380eb184888eaa86e", "tools_cli-spm_index.html-1280-900-dark.png"
+    "tools/cli-spm/index.html", "dark", 320, 900, "e15f08e5934757d369a87b4b0b92ced86443ab6b559105c20909bf4e0c325e44", "48752ab40a44c523fe2f11a9b2d5cd1db7814f3cb2219fde36b0a1f895764065", "tools_cli-spm_index.html-320-900-dark.png"

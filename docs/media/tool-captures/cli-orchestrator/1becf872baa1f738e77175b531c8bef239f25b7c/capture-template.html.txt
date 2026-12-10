@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Observed orchestrator validation</title><link rel="stylesheet" href="glass.css"><style>main{max-width:1140px;margin:2rem auto}.capture{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.35 monospace;background:var(--proof-bg);padding:1.2rem;border-radius:12px}body{padding:0 1rem}.hero h1{font-size:2.6rem;line-height:1.15;margin:.5rem 0 1rem}.hero{padding:1rem 0}</style></head><body class="detail"><main><header class="hero"><p class="eyebrow">Actual retained stdout · rendered capture</p><h1>Orchestrator — local schema validation</h1><p>Standalone local binary, SHA-256 ca0399d2d55d · Linux x86_64 · source lineage unverified</p></header><section class="card"><pre class="capture">$ simple-orchestrator validate &lt;fixture&gt;/echo_deployment.sdn
+{authorized: false, kind: orchestrator-validation, referencesResolved: false, resourceCount: 1, resourceKeys: [&quot;20:orchestration.simple10:Deployment2:ci10:echo-linux&quot;], sourceDigest: 314569c4e1f23e6ff8db3b00fc0eb09774092b28f63c1f41941de9ce6346c978, status: schema-valid, version: 1}
+[exit 0; stderr empty]
+
+$ simple-orchestrator validate &lt;fixture&gt;/selector_mismatch.sdn
+{authorized: false, code: selector_template_mismatch, column: 13, kind: orchestrator-validation, line: 13, message: &quot;template label &#x27;app&#x27; does not match the selector value&quot;, path: spec.template.metadata.labels, referencesResolved: false, status: rejected, version: 1}
+[exit 1; stderr empty]
+
+$ simple-orchestrator validate &lt;fixture&gt;/duplicate_key.sdn
+{authorized: false, code: duplicate_key, column: 5, kind: orchestrator-validation, line: 6, message: &quot;duplicate key &#x27;name&#x27;&quot;, path: metadata.name, referencesResolved: false, status: rejected, version: 1}
+[exit 1; stderr empty]
+</pre><p>Command paths normalized to &lt;fixture&gt;. This is not a live PTY or installed CLI result; all responses explicitly deny authorization.</p></section></main></body></html>

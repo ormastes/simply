@@ -1,0 +1,38 @@
+schema: "completion_a11_scv_checkpoint_preparation_tmpfs_v1"
+source_revision: "380db283092a9c9f31d91ba3728b7a9c21f2c6b4"
+compiler_sha256: "11634635f66634cc8f8f56a6a5667d63ddc17f98282b99c747e570e225c53464"
+runtime_bundle: "core-c-bootstrap"
+scratch_filesystem: "tmpfs"
+workers: 2
+attempt4_build_exit: 1
+attempt4_elapsed_seconds: 700
+attempt4_log_sha256: "24bd85153cd61dcf940862246528611d02407ef87cacf1a12d77ce3a1d45b80c"
+attempt4_failure: "Runtime compilation: missing tracked counterpart ABI header in sparse checkout"
+materialized_header_git_blob: "7c65a95fa19c854efedd48ac0bab902fb0656ce4"
+attempt5_build_exit: 0
+attempt5_elapsed_seconds: 550
+attempt5_run_exit: 0
+probe_sha256: "52608e8f6597b93816d0cec82d2453b6371897283627b94992eef6902038c60b"
+min_memory_available_bytes: 32059412480
+min_tmpfs_free_bytes: 30438559744
+min_root_free_bytes: 9133350912
+fixture: "test/fixtures/devhub/checkpoint_scv_prepare/main.spl"
+run_output: "PASS exact signed SCV checkpoint bytes prepared; private owner generation stayed intact"
+retained_archive_role: "final rejected wrong-path control; payload/scv/other.checkpoint; positive accepted archive overwritten by later negative cases"
+retained_archive_payload_bytes: 2028
+retained_archive_payload_sha256: "91b79d9553b506d9f7b410492a7327a3b6e41f68831a0b2e237066cabf068fe8"
+positive_envelope_observation: "in-process exact bytes and revisions checked; positive outer archive not independently retained"
+qualification: "local read-only SCV envelope preparation only; no SCV restore effect or installed operator qualification"
+
+artifacts |relative_path, sha256|
+    "attempt5-tmpfs/argv.json", "163cd114915612e8a229be6bdf59c14b42a9f7d26f7e51b62956694d1477ad8a"
+    "attempt5-tmpfs/admission.log", "9a0c44d0cb8c6c2bdee8676fbafb5e06d63ad50846caa1bce6a31b45f3059b92"
+    "attempt5-tmpfs/resources.tsv", "b8c1519db0ad7621adebd12a29f0c85f9c65b62c33eff5ab1e524bc278b43cd4"
+    "attempt5-tmpfs/build.log", "bc335c83165111c7ddc4467c5096191f70b59b61b91ddadec613022190106377"
+    "attempt5-tmpfs/build.exit", "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    "attempt5-tmpfs/run.log", "147f065094615c4253983591ee35de6a5ed43ad0ecadaa977543eb5ae360b93c"
+    "attempt5-tmpfs/run.exit", "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    "attempt5-tmpfs/probe", "52608e8f6597b93816d0cec82d2453b6371897283627b94992eef6902038c60b"
+    "attempt5-tmpfs/recovery.txt", "6058cf6d89f67070d4f3b3efbe547e485d38735005dabb46eb1c7dc717a304dc"
+    "attempt5-tmpfs/fixture-run/a11-scv--ad18518ed4d7/bundle.tar", "478715de2f5a54c6c831c7d955513e6af143af95a1640b1b59e2486b59ba44e8"
+    "attempt5-tmpfs/fixture-run/a11-scv--ad18518ed4d7/owner--b063e17e1cbe/ACTIVE", "b8ac1da48438c4a6f3dcbdbc6613c13c2bab9d877ec41c6b7bb7ee1ecc1169e4"

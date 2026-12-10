@@ -1,0 +1,62 @@
+schema: completion_c1_signed_local_lock_activation_v1
+host: x86_64-unknown-linux-gnu
+baseline_source: "f98766763c8724fe7b985eef514460c24a914c5e"
+tested_source: "672ea76abb3a4c2531b21dc091e57a93a2753301"
+compiler_stage: admitted_stage2
+compiler_sha256: "11634635f66634cc8f8f56a6a5667d63ddc17f98282b99c747e570e225c53464"
+runtime_bundle: core-c-bootstrap
+initial_entry: "src/app/pkg/main.spl"
+initial_workers: 2
+initial_selected: 288
+initial_build_exit: 1
+initial_worker_claims: 252
+initial_blocked: 36
+initial_first_hir_error: "src/lib/string_core.spl: unresolved type: SdnValue"
+initial_linked: false
+initial_raw_root: "/home/yoon/dev/simple-completion-c1-local-lock-activation-20261209"
+entry: "test/fixtures/pkg/offline_locked_activation/main.spl"
+workers: 4
+entry_closure_modules: 247
+linked_objects: 220
+admission_memory_kib: 52428324
+admission_disk_kib: 15216312
+owner_build_exit: 0
+owner_sha256: "1c1eecd8364cd7def007dfe5f786b66dff8f40d53b39622f597d33a5621b662f"
+signed_frozen_harness_exit: 0
+retained_checker_exit: 0
+managed_verify_exit: 0
+older_generation_exit: 1
+registry: simple.fixture
+root_package: "@ormastes/greeting"
+locked_packages: 4
+locked_edges: 4
+verified_files: 12
+verified_bytes: 2966
+active_snapshot_generation: 2
+active_policy_revision: 1
+active_snapshot_sha256: "5477b2c2da178a619e7b2ddb79617f58aae548ccf5f2c4ba7895b19b7035482e"
+active_graph_receipt_sha256: "64a4119b292a45917861ed8d3ba45ae63271fce43f0faf9984f24e86d2477c9a"
+final_accepted_snapshot_generation: 3
+final_accepted_policy_revision: 2
+command_path: native_fixture_to_production_registry_install_and_verify_handlers
+network_fetch: false
+installed_cli_qualified: false
+activated_older_payload_generation: false
+raw_root: "/home/yoon/dev/simple-completion-c1-locked-owner-native-20261209"
+snapshot_store_fixture: "fixtures/pkg-graph-z999gg4o"
+artifacts |role, sha256|
+    "full_dispatcher_build", "7c3583b3f9aa143de48c0f2affeb057e13b7d03cf05b1edec1dd04685f7f664d"
+    "native_owner_build", "58c4413a997b53ca4cc81f4d1e2ab696f484bdca3570e5406ff6a181c8a234dc"
+    "signed_frozen_harness", "09c4dd036dcc5accb5ecf1a3eba2ea97be9e97306a772867450d5f75cf0831f2"
+    "retained_member_comparison", "1867d74be6c93606d93a3853678619a3a3236ff81c3be3f822cf4b79166ac572"
+    "managed_verification", "8dd4e7ed3d04465490ec2a6ce6aa1db3cf8aa7c79f39174bf9cc6b0ebebdc423"
+    "signed_generation_refusal", "b9d5d515e9fa598e0abbf47a0a19227228cb84f11e9fc4d801e9ee3b0e28aea7"
+    "retained_checker", "aa9e2a66b7c2796c45328d959bc01e4d1aa529541b6542fec180b4daaffa81f1"
+    "active_graph_pointer", "a3c367fb00e93eabddc0721ed9b95a5f556b2f22f9cc1e9cfcf2347c696b11ff"
+    "accepted_registry_floor", "2da69a719ba60ccc7f3720cf0daa276adf8c8e50a300cbcde7835b2dd1ecf16b"
+    "graph_lock", "a437bb06e9665408278f9249eb44829590bd9e2bfeb8eed5be9abb4497ba4b6c"
+nodes |name, version, archive_bytes, archive_sha256, sidecar_sha256, generation_receipt_sha256|
+    "@ormastes/branch-a", "1.0.0", 526, "335e73b699049c46f2d7c9e2ef9c3c83e20cd1983eb27288ac7526df32d36fbf", "59dc6c3ede53886507d0643915c3ef3605cc0296519fb5f5b12187dd2083d7ee", "f2b5555734af158e939ec2198fd944e4b39b3e3631c6f23bd245916e3f32f297"
+    "@ormastes/branch-b", "1.0.0", 528, "2c338bda8b9c6b2cd5bbb810c0994f8e2d4e70987957d4336bc246f6b50c70c4", "a863abfac90074637f852c3da95b5dea114ba1c2ea3065608075907fcf285aa2", "90affb55e2b05b59f9e04c131d48d0334899c2581707f15c3ab12f919bca09f9"
+    "@ormastes/core", "1.0.0", 491, "fe0726ea007892a12bb3d0aafe90ea88721fc8c2feac6642065ca3031bfaa1d0", "995876fa4e617f3381e06df64b59b2995017c0acce4f330d3daca3d733f9e34e", "cc694b11c9f690ab7d5e8110c755cb5bf83c53b36decc4eaa8ae29f3e1beccff"
+    "@ormastes/greeting", "1.0.0", 567, "0b12a114dc7c5f87fd97562f237317f0742113d62a17c07aeac2e97896235a74", "ff5a0a159b337638f43948e0aeec8d85df959a36f952ecf0ab7a0a96921765da", "a5b7a38bbf3886f30d97aa05b18f62a29d1ad6c75fc48f7f03d4e01fb2f89e27"
