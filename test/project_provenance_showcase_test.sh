@@ -102,6 +102,7 @@ mv "$work/observations.valid" "$work/data/project_observations.sdn"
 # Catalog additions and retirements drive routes without hand-coded pages.
 cp "$valid" "$proof"
 printf '%s\n' 'fixture-project|https://github.com/ormastes/fixture-project|main|I01' >> "$work/data/projects.sdn"
+printf '%s\n' 'fixture-project|libraries-examples|-' >> "$work/data/project_groups.sdn"
 printf '%s\n' 'fixture-project|main|private|none|none|private|2026-09-07T12:00:00Z' >> "$work/data/project_observations.sdn"
 sh "$work/scripts/project_proof.sh" >/dev/null
 test -f "$work/docs/projects/fixture-project/index.html"
@@ -120,6 +121,7 @@ test "$status" -eq 1
 cmp "$work/index.before" "$work/docs/projects.html"
 sed -i '/^fixture-project|/d' "$work/data/projects.sdn"
 sed -i '/^fixture-project|/d' "$work/data/project_observations.sdn"
+sed -i '/^fixture-project|/d' "$work/data/project_groups.sdn"
 sh "$work/scripts/project_proof.sh" >/dev/null
 test ! -e "$work/docs/projects/fixture-project/index.html"
 test -f "$work/docs/projects/manual-note/index.html"
