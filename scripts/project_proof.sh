@@ -198,10 +198,9 @@ render_detail() {
       printf '<p>In-tree source: <a href="%s/%s"><code>%s</code></a> in the Simple repository (path recorded in the ecosystem plan; not a build or install claim).</p>\n' "$simple_src" "$src_dir" "$src_dir"
     fi
     if [ "$id" = simple-browser ]; then
-      printf '%s\n' '<section class="card" id="ego"><h2>Ego — service and headless mode of Simple Browser</h2>'
-      printf '%s\n' '<p>Ego is the backend/service (headless) mode of Simple Browser, not a separate product: it has no repository, catalog entry or page of its own, and is presented only here.</p>'
+      printf '%s\n' '<section class="card" id="service"><h2>Service layer of Simple Browser</h2>'
       printf '<p>Source evidence: the browser application <a href="%s/src/app/browser"><code>src/app/browser</code></a> and its live service layer <a href="%s/src/app/browser/service"><code>src/app/browser/service</code></a> (broker, IPC authentication, CLI access, transport, session adapter). The root CLI command <code>simple browser &lt;sub&gt;</code> is a source declaration on the <a href="../../tools/cli-browser/">tool page</a>.</p>\n' "$simple_src" "$simple_src"
-      printf '%s\n' '<p>Not evidenced: the identifier Ego does not appear in that source (the name is a positioning decision), and no headless or service-mode run, installation or capture receipt is recorded for it. Source declarations are not execution.</p></section>'
+      printf '%s\n' '<p>Not evidenced: no headless or service-mode run, installation or capture receipt is recorded for it. Source declarations are not execution.</p></section>'
     fi
     printf '<section class="card"><h2>Purpose and capabilities</h2><ul>'
     awk -F'|' -v caps="$caps" 'BEGIN { n=split(caps, ids, ","); for(i=1;i<=n;i++) want[ids[i]]=1 } $1 in want { print $1 " — " $3 }' "$root/data/registry.sdn" | while IFS= read -r item; do
@@ -319,7 +318,7 @@ EOF
     done
     printf '%s\n' '</table></div>'
   done
-  printf '%s\n' '<p>Simple Browser also owns the Ego service/headless mode: <a href="projects/simple-browser/#ego">Ego on the Browser page</a>. Tools: <a href="tools.html">source-declared SDK tools and CLI commands</a>.</p></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
+  printf '%s\n' '<p>Simple Browser service layer: <a href="projects/simple-browser/#service">on the Browser page</a>. Tools: <a href="tools.html">source-declared SDK tools and CLI commands</a>.</p></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
 } > "$tmp/projects.html"
 # Publish only validated catalog IDs. Retire exclusively previously generated
 # pages; never delete an unrelated manually authored directory or file.
