@@ -1,0 +1,23 @@
+# id|group|in_tree_source_dir  (group is one of: language-sdk, developer-tools, systems-hardware, applications, libraries-examples)
+# in_tree_source_dir is a path in https://github.com/ormastes/simple/tree/main where the plan records one; '-' = none recorded.
+simple|language-sdk|-
+simple-ide|developer-tools|-
+simple.nvim|developer-tools|-
+simple_obsidian_tools|developer-tools|-
+simple-llm-cli-tools|developer-tools|-
+simple-os|systems-hardware|-
+simple-baremetal|systems-hardware|-
+simple-qemu|systems-hardware|-
+simple-riscv|systems-hardware|-
+simple-mllvm-qemu-rtl|systems-hardware|-
+simple_cuda_example|systems-hardware|-
+simple-browser|applications|src/app/browser
+simple-erp|applications|examples/12_business/simple_erp
+simple-restaurant|applications|examples/06_io/restaurant_webapp
+simple_game|applications|-
+simple-ubs|applications|-
+simple-payment|libraries-examples|src/lib/nogc_async_mut/payment
+simple-spostgre|libraries-examples|-
+svllm|libraries-examples|-
+simple_deeplearning_study|libraries-examples|-
+simple_cmake_tutorial|libraries-examples|-

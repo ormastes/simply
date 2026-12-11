@@ -17,6 +17,7 @@ the world's major software classes in the
   with SimpleOS).
 - `docs/projects.html` — immutable project-propagation proofs, pinned to the
   current Simple beta rather than moving branches.
+- `data/project_groups.sdn` — assigns every catalog project to one group (Language & SDK, Developer Tools, Systems & Hardware, Applications, Libraries & Examples) with its in-tree source dir where recorded; `scripts/project_proof.sh` fails closed unless each catalog project is covered exactly once and renders the groups on `docs/projects.html` (status and evidence link per project). Ego, the Simple Browser service/headless mode, is documented on `docs/projects/simple-browser/` and is not a separate product.
 - `docs/projects/<project-id>/` — generated project details using the same
   receipt projection, with catalog capabilities, source availability, and
   explicit missing install/capture evidence. New catalog IDs get routes
