@@ -20,3 +20,5 @@ simple_cmake_tutorial
 simple-mllvm-qemu-rtl
 svllm
 simple-caret-suite
+simple-package-greeting
+simple_registry
