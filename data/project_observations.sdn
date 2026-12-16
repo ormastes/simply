@@ -9,8 +9,8 @@ simple-baremetal|main|4c6ba6caa132a74274c95751f254df477ead4e82|none|none|public|
 simple-qemu|main|73c5b6fc1e8a234eb99925e089454d111bd221c7|none|none|public|2026-11-30T03:40:13Z
 simple-riscv|main|3a1414ff77d166e48d77d6848a586ac2179492bf|none|none|public|2026-11-30T03:40:13Z
 simple_cuda_example|main|7126ab5d530fb30d712998b0086193483783a5af|none|none|public|2026-11-30T03:40:13Z
-simple-restaurant|main|58d124eec8afaca1cdb7f05b4fd65b22b808ccb5|none|none|public|2026-11-30T03:40:13Z
-simple-payment|main|72345b1e426d07c4e90aa4d4fb7ed930d864d12a|none|none|public|2026-11-30T03:40:13Z
+simple-restaurant|main|da1942b09f5044949f03b03fb06253f28d5972ab|none|none|public|2026-12-16T02:27:13Z
+simple-payment|main|7f940336ff89058b9eb324b6380150c294c9f294|none|none|public|2026-12-16T02:27:13Z
 simple-spostgre|main|private|none|none|private|2026-11-30T03:40:13Z
 simple-llm-cli-tools|main|private|none|none|private|2026-11-30T03:40:13Z
 simple_deeplearning_study|main|1d274135da84953a7227dd2a25be2706326fd3c9|none|none|public|2026-11-30T03:40:13Z
