@@ -2,7 +2,7 @@
 # in_tree_source_dir is a path in https://github.com/ormastes/simple/tree/main where the plan records one; '-' = none recorded.
 simple|language-sdk|-
 simple-ide|developer-tools|-
-simple.nvim|developer-tools|-
+simple.nvim|developer-tools|src/app/nvim_plugin
 simple_obsidian_tools|developer-tools|-
 simple-llm-cli-tools|developer-tools|-
 simple-os|systems-hardware|-
