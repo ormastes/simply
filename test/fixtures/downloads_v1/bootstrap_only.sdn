@@ -1,0 +1,138 @@
+schema: simple-downloads-v1
+release_tag: rc-1.0.0-rc.76
+version: 1.0.0-rc.76
+channel: rc
+source_revision: 7f9f9bc1d5a4fffc69c61d0f775f72b6f231f214
+release_status: bootstrap_only
+generated_at: 2026-12-16T00:00:00Z
+provenance: github-release:ormastes/simple@rc-1.0.0-rc.76
+rows:
+  - id: simple-bootstrap-linux-x86_64-gnu-release
+    product_id: simple-bootstrap
+    profile: bootstrap
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: 1
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-bootstrap-1.0.0-rc.76-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-linux-x86_64.spk
+    byte_length: 287517150
+    sha256: ee0cd57832eac2aadac077adc5a6bbb1ac530c5d77502de544dfd6b2abde7c61
+    runtime_abi: bootstrap-phase1
+    stdlib_id: core-1.0.0-rc.76
+    producer_digest: ee0cd57832eac2aadac077adc5a6bbb1ac530c5d77502de544dfd6b2abde7c61
+    host_prerequisites: cc,ld
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.76
+    cap_compiler: bin/simple
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+  - id: simple-sdk-linux-x86_64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: none
+    state: missing
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: none
+    asset_url: none
+    byte_length: 0
+    sha256: none
+    runtime_abi: none
+    stdlib_id: none
+    producer_digest: none
+    host_prerequisites: cc,ld
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: none
+    cap_compiler: none
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: none
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+  - id: simple-bootstrap-windows-x86_64-gnu-release
+    product_id: simple-bootstrap
+    profile: bootstrap
+    platform: windows-x86_64
+    triple: x86_64-pc-windows-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: 1
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-bootstrap-1.0.0-rc.76-windows-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-windows-x86_64.spk
+    byte_length: 296022115
+    sha256: c50fc82fe618ce52ec4fb73509d07c651c8154f9cb1ec04194408db4b468c4ad
+    runtime_abi: bootstrap-phase1
+    stdlib_id: core-1.0.0-rc.76
+    producer_digest: c50fc82fe618ce52ec4fb73509d07c651c8154f9cb1ec04194408db4b468c4ad
+    host_prerequisites: mingw-w64
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.76
+    cap_compiler: bin/simple.exe
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+  - id: simple-bootstrap-windows-x86_64-msvc-release
+    product_id: simple-bootstrap
+    profile: bootstrap
+    platform: windows-x86_64-msvc
+    triple: x86_64-pc-windows-msvc
+    abi: msvc
+    tier: stable
+    variant: release
+    phase: none
+    state: missing
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: none
+    asset_url: none
+    byte_length: 0
+    sha256: none
+    runtime_abi: none
+    stdlib_id: none
+    producer_digest: none
+    host_prerequisites: msvc-build-tools
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: none
+    cap_compiler: none
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: none
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+receipts:

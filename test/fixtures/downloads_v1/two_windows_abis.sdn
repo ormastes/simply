@@ -1,0 +1,206 @@
+schema: simple-downloads-v1
+release_tag: sdk-1.0.0-rc.78
+version: 1.0.0-rc.78
+channel: rc
+source_revision: 72cc63d84b7a1111222233334444555566668888
+release_status: partial_rc
+generated_at: 2026-12-16T13:00:00Z
+provenance: github-release:ormastes/simple@72cc63d84b7a1111222233334444555566668888
+rows:
+  - id: simple-sdk-windows-x86_64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
+    platform: windows-x86_64
+    triple: x86_64-pc-windows-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: 3
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-sdk-1.0.0-rc.78-windows-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.78/simple-sdk-1.0.0-rc.78-windows-x86_64.spk
+    byte_length: 325000111
+    sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    runtime_abi: simple-rt-win-gnu-v1
+    stdlib_id: core-1.0.0-rc.78
+    producer_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    host_prerequisites: mingw-w64
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-gnu
+    cap_compiler: bin/simple.exe
+    cap_interpreter: embedded:simple-interp
+    cap_loader: embedded:loader
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: bin/simple_build_runner.exe
+    cap_test_runner: bin/simple_test_runner.exe
+    cap_spm: embedded:simple-spm
+    cap_scv_local: embedded:buildrunner-scv
+    cap_check_fmt_lint_doc: embedded:cli
+    cap_doctor: embedded:doctor
+  - id: simple-sdk-windows-x86_64-msvc-release
+    product_id: simple-sdk
+    profile: sdk
+    platform: windows-x86_64-msvc
+    triple: x86_64-pc-windows-msvc
+    abi: msvc
+    tier: stable
+    variant: release
+    phase: 3
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-sdk-1.0.0-rc.78-windows-x86_64-msvc.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.78/simple-sdk-1.0.0-rc.78-windows-x86_64-msvc.spk
+    byte_length: 329000222
+    sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    runtime_abi: simple-rt-win-msvc-v1
+    stdlib_id: core-1.0.0-rc.78
+    producer_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    host_prerequisites: msvc-build-tools,winsdk
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-msvc
+    cap_compiler: bin/simple.exe
+    cap_interpreter: embedded:simple-interp
+    cap_loader: embedded:loader
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: bin/simple_build_runner.exe
+    cap_test_runner: bin/simple_test_runner.exe
+    cap_spm: embedded:simple-spm
+    cap_scv_local: embedded:buildrunner-scv
+    cap_check_fmt_lint_doc: embedded:cli
+    cap_doctor: embedded:doctor
+receipts:
+  - archive_sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    platform: windows-x86_64
+    abi: gnu
+    criterion: identity_cli
+    environment: windows-x86_64-gnu-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    route: self-hosted-cli
+    executed_count: 6
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-gnu-identity_cli
+  - archive_sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    platform: windows-x86_64
+    abi: gnu
+    criterion: spm_install
+    environment: windows-x86_64-gnu-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    route: self-hosted-spm
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-gnu-spm_install
+  - archive_sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    platform: windows-x86_64
+    abi: gnu
+    criterion: scv_build_runner
+    environment: windows-x86_64-gnu-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    route: self-hosted-buildrunner-scv-local
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-gnu-scv_build_runner
+  - archive_sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    platform: windows-x86_64
+    abi: gnu
+    criterion: native_interp_loader
+    environment: windows-x86_64-gnu-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    route: self-hosted-native-and-interp
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-gnu-native_interp_loader
+  - archive_sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    platform: windows-x86_64
+    abi: gnu
+    criterion: test_runner_sspec
+    environment: windows-x86_64-gnu-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    route: self-hosted-test-runner
+    executed_count: 2
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-gnu-test_runner_sspec
+  - archive_sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    platform: windows-x86_64
+    abi: gnu
+    criterion: artifact_compat
+    environment: windows-x86_64-gnu-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    route: self-hosted-artifact-check
+    executed_count: 3
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-gnu-artifact_compat
+  - archive_sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    platform: windows-x86_64-msvc
+    abi: msvc
+    criterion: identity_cli
+    environment: windows-x86_64-msvc-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    route: self-hosted-cli
+    executed_count: 6
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-msvc-identity_cli
+  - archive_sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    platform: windows-x86_64-msvc
+    abi: msvc
+    criterion: spm_install
+    environment: windows-x86_64-msvc-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    route: self-hosted-spm
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-msvc-spm_install
+  - archive_sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    platform: windows-x86_64-msvc
+    abi: msvc
+    criterion: scv_build_runner
+    environment: windows-x86_64-msvc-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    route: self-hosted-buildrunner-scv-local
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-msvc-scv_build_runner
+  - archive_sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    platform: windows-x86_64-msvc
+    abi: msvc
+    criterion: native_interp_loader
+    environment: windows-x86_64-msvc-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    route: self-hosted-native-and-interp
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-msvc-native_interp_loader
+  - archive_sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    platform: windows-x86_64-msvc
+    abi: msvc
+    criterion: test_runner_sspec
+    environment: windows-x86_64-msvc-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    route: self-hosted-test-runner
+    executed_count: 2
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-msvc-test_runner_sspec
+  - archive_sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    platform: windows-x86_64-msvc
+    abi: msvc
+    criterion: artifact_compat
+    environment: windows-x86_64-msvc-clean
+    source_revision: 72cc63d84b7a1111222233334444555566668888
+    producer_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    route: self-hosted-artifact-check
+    executed_count: 3
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78#win-msvc-artifact_compat

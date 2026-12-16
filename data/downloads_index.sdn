@@ -1,0 +1,114 @@
+schema: simple-downloads-index-v1
+channel: rc
+release_tag: rc-1.0.0-rc.76
+version: 1.0.0-rc.76
+source_revision: 7f9f9bc1d5a4fffc69c61d0f775f72b6f231f214
+generated_at: 2026-12-06T22:45:56Z
+manifest_asset: phase-ladder-release.sdn
+manifest_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/phase-ladder-release.sdn
+manifest_sha256: 7980f41cc9b34b861204f6e5b5f58117e7c4ac3236246209fb84a3c0c51d6268
+entries:
+  - platform: linux-x86_64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: qualified
+    archive_sha256: ee0cd57832eac2aadac077adc5a6bbb1ac530c5d77502de544dfd6b2abde7c61
+    asset_name: simple-bootstrap-1.0.0-rc.76-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-linux-x86_64.spk
+  - platform: linux-aarch64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: darwin-arm64
+    abi: macho
+    profile: bootstrap
+    variant: release
+    state: qualified
+    archive_sha256: 8854e8e42796e9186a66cc2f0a694ed0cc2fbaecf39e4155b713e1cc46326633
+    asset_name: simple-bootstrap-1.0.0-rc.76-darwin-arm64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-darwin-arm64.spk
+  - platform: windows-x86_64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: qualified
+    archive_sha256: c50fc82fe618ce52ec4fb73509d07c651c8154f9cb1ec04194408db4b468c4ad
+    asset_name: simple-bootstrap-1.0.0-rc.76-windows-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-windows-x86_64.spk
+  - platform: windows-x86_64-msvc
+    abi: msvc
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: darwin-x86_64
+    abi: macho
+    profile: bootstrap
+    variant: release
+    state: qualified
+    archive_sha256: 19a6ac430e98ebc916260a1545bd77020afabaae0d0fa4ec18d2cb1c07f8f26a
+    asset_name: simple-bootstrap-1.0.0-rc.76-darwin-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-darwin-x86_64.spk
+  - platform: linux-riscv64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: qualified
+    archive_sha256: fd7643e2dab9169c63525d79ac25993b8ea5bdc8e510e10d70e9e2775fe5e7b6
+    asset_name: simple-bootstrap-1.0.0-rc.76-linux-riscv64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-linux-riscv64.spk
+  - platform: freebsd-x86_64
+    abi: elf
+    profile: bootstrap
+    variant: release
+    state: qualified
+    archive_sha256: 297ac9180c63f4bad53960d5624d62fb61361df2883950347116ff28dabb71d5
+    asset_name: simple-bootstrap-1.0.0-rc.76-freebsd-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.76/simple-bootstrap-1.0.0-rc.76-freebsd-x86_64.spk
+  - platform: linux-x86_64
+    abi: gnu
+    profile: sdk
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: linux-aarch64
+    abi: gnu
+    profile: sdk
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: darwin-arm64
+    abi: macho
+    profile: sdk
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: windows-x86_64
+    abi: gnu
+    profile: sdk
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: windows-x86_64-msvc
+    abi: msvc
+    profile: sdk
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none

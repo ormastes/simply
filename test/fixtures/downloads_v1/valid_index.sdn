@@ -1,0 +1,18 @@
+schema: simple-downloads-index-v1
+channel: rc
+release_tag: sdk-1.0.0-rc.77
+version: 1.0.0-rc.77
+source_revision: 72cc63d84b7a1111222233334444555566667777
+generated_at: 2026-12-16T12:00:00Z
+manifest_asset: simple-downloads-v1.sdn
+manifest_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.77/simple-downloads-v1.sdn
+manifest_sha256: d34ad4bcf53149691f635fbf197de4c1061b9bda402847c62235a93e3179a2f0
+entries:
+  - platform: linux-x86_64
+    abi: gnu
+    profile: sdk
+    variant: release
+    state: qualified
+    archive_sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    asset_name: simple-sdk-1.0.0-rc.77-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.77/simple-sdk-1.0.0-rc.77-linux-x86_64.spk

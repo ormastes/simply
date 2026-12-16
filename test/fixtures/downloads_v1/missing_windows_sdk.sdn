@@ -1,0 +1,172 @@
+schema: simple-downloads-v1
+release_tag: sdk-1.0.0-rc.77
+version: 1.0.0-rc.77
+channel: rc
+source_revision: 72cc63d84b7a1111222233334444555566667777
+release_status: partial_rc
+generated_at: 2026-12-16T12:00:00Z
+provenance: github-release:ormastes/simple@72cc63d84b7a1111222233334444555566667777
+rows:
+  - id: simple-sdk-linux-x86_64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: 3
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-sdk-1.0.0-rc.77-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.77/simple-sdk-1.0.0-rc.77-linux-x86_64.spk
+    byte_length: 318456789
+    sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    runtime_abi: simple-rt-v1
+    stdlib_id: core-1.0.0-rc.77
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    host_prerequisites: cc,ld
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77
+    cap_compiler: bin/simple
+    cap_interpreter: embedded:simple-interp
+    cap_loader: embedded:loader
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: bin/simple_build_runner
+    cap_test_runner: bin/simple_test_runner
+    cap_spm: embedded:simple-spm
+    cap_scv_local: embedded:buildrunner-scv
+    cap_check_fmt_lint_doc: embedded:cli
+    cap_doctor: embedded:doctor
+  - id: simple-sdk-windows-x86_64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
+    platform: windows-x86_64
+    triple: x86_64-pc-windows-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: none
+    state: missing
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: none
+    asset_url: none
+    byte_length: 0
+    sha256: none
+    runtime_abi: none
+    stdlib_id: none
+    producer_digest: none
+    host_prerequisites: mingw-w64
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: none
+    cap_compiler: none
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: none
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+  - id: simple-sdk-windows-x86_64-msvc-release
+    product_id: simple-sdk
+    profile: sdk
+    platform: windows-x86_64-msvc
+    triple: x86_64-pc-windows-msvc
+    abi: msvc
+    tier: stable
+    variant: release
+    phase: 3
+    state: unqualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: none
+    asset_url: none
+    byte_length: 0
+    sha256: none
+    runtime_abi: simple-rt-v1
+    stdlib_id: core-1.0.0-rc.77
+    producer_digest: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    host_prerequisites: msvc-build-tools
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77#win-msvc-pending
+    cap_compiler: bin/simple.exe
+    cap_interpreter: embedded:simple-interp
+    cap_loader: embedded:loader
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: bin/simple_build_runner.exe
+    cap_test_runner: bin/simple_test_runner.exe
+    cap_spm: embedded:simple-spm
+    cap_scv_local: missing
+    cap_check_fmt_lint_doc: embedded:cli
+    cap_doctor: embedded:doctor
+receipts:
+  - archive_sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    platform: linux-x86_64
+    abi: gnu
+    criterion: identity_cli
+    environment: linux-x86_64-clean-prefix
+    source_revision: 72cc63d84b7a1111222233334444555566667777
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    route: self-hosted-cli
+    executed_count: 6
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77#identity_cli
+  - archive_sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    platform: linux-x86_64
+    abi: gnu
+    criterion: spm_install
+    environment: linux-x86_64-clean-prefix
+    source_revision: 72cc63d84b7a1111222233334444555566667777
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    route: self-hosted-spm
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77#spm_install
+  - archive_sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    platform: linux-x86_64
+    abi: gnu
+    criterion: scv_build_runner
+    environment: linux-x86_64-clean-prefix
+    source_revision: 72cc63d84b7a1111222233334444555566667777
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    route: self-hosted-buildrunner-scv-local
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77#scv_build_runner
+  - archive_sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    platform: linux-x86_64
+    abi: gnu
+    criterion: native_interp_loader
+    environment: linux-x86_64-clean-prefix
+    source_revision: 72cc63d84b7a1111222233334444555566667777
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    route: self-hosted-native-and-interp
+    executed_count: 4
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77#native_interp_loader
+  - archive_sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    platform: linux-x86_64
+    abi: gnu
+    criterion: test_runner_sspec
+    environment: linux-x86_64-clean-prefix
+    source_revision: 72cc63d84b7a1111222233334444555566667777
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    route: self-hosted-test-runner
+    executed_count: 2
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77#test_runner_sspec
+  - archive_sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    platform: linux-x86_64
+    abi: gnu
+    criterion: artifact_compat
+    environment: linux-x86_64-clean-prefix
+    source_revision: 72cc63d84b7a1111222233334444555566667777
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    route: self-hosted-artifact-check
+    executed_count: 3
+    result: pass
+    evidence_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77#artifact_compat
