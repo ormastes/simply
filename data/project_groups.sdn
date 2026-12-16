@@ -5,6 +5,7 @@ simple-ide|developer-tools|-
 simple.nvim|developer-tools|src/app/nvim_plugin
 simple_obsidian_tools|developer-tools|-
 simple-llm-cli-tools|developer-tools|-
+simple-caret-suite|developer-tools|src/app/llm_caret
 simple-os|systems-hardware|-
 simple-baremetal|systems-hardware|-
 simple-qemu|systems-hardware|-
