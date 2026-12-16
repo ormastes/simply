@@ -1,0 +1,42 @@
+schema: simple-downloads-v1
+release_tag: sdk-1.0.0-rc.77
+version: 1.0.0-rc.77
+channel: rc
+source_revision: 72cc63d84b7a1111222233334444555566667777
+release_status: withdrawn
+generated_at: 2026-12-16T12:30:00Z
+provenance: github-release:ormastes/simple@72cc63d84b7a1111222233334444555566667777
+rows:
+  - id: simple-sdk-linux-x86_64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: 3
+    state: withdrawn
+    withdrawn_reason: scv-snapshot-regression-in-rc77
+    superseded_by: sdk-1.0.0-rc.76
+    asset_name: simple-sdk-1.0.0-rc.77-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.77/simple-sdk-1.0.0-rc.77-linux-x86_64.spk
+    byte_length: 318456789
+    sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    runtime_abi: simple-rt-v1
+    stdlib_id: core-1.0.0-rc.77
+    producer_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    host_prerequisites: cc,ld
+    optional_tools_pin: tools-1.0.0-rc.76.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.77
+    cap_compiler: bin/simple
+    cap_interpreter: embedded:simple-interp
+    cap_loader: embedded:loader
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: bin/simple_build_runner
+    cap_test_runner: bin/simple_test_runner
+    cap_spm: embedded:simple-spm
+    cap_scv_local: embedded:buildrunner-scv
+    cap_check_fmt_lint_doc: embedded:cli
+    cap_doctor: embedded:doctor
+receipts:

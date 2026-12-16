@@ -318,7 +318,7 @@ EOF
     done
     printf '%s\n' '</table></div>'
   done
-  printf '%s\n' '<p>Simple Browser service layer: <a href="projects/simple-browser/#service">on the Browser page</a>. Tools: <a href="tools.html">source-declared SDK tools and CLI commands</a>.</p></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
+  printf '%s\n' '<p>Simple Browser service layer: <a href="projects/simple-browser/#service">on the Browser page</a>. Tools: <a href="tools.html">source-declared SDK tools and CLI commands</a>. Downloads: <a href="downloads/">verified releases</a>.</p></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
 } > "$tmp/projects.html"
 # Publish only validated catalog IDs. Retire exclusively previously generated
 # pages; never delete an unrelated manually authored directory or file.
