@@ -5,6 +5,7 @@ root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 catalog="$root/data/projects.sdn"
 receipts="$root/data/project_proofs"
 observations="$root/data/project_observations.sdn"
+split_packages="$root/data/split_packages.sdn"
 release="$root/data/simple_release.sdn"
 output="$root/docs/projects.html"
 case "${1:-render}" in render) ;; *) echo "usage: $0 [render]" >&2; exit 2;; esac
@@ -62,6 +63,23 @@ if ! awk -F'|' 'NR==FNR { if ($1 !~ /^#/ && $1 !~ /^[[:space:]]*$/) cat[$1]=1; n
   END { for (i in cat) if (!(i in seen)) bad=1; exit (bad || !n) }
 ' "$catalog" "$groups"; then
   echo 'FAIL: project groups must cover each catalog project exactly once' >&2
+  exit 1
+fi
+if [ -L "$split_packages" ] || [ ! -f "$split_packages" ]; then
+  echo 'FAIL: missing or invalid split package catalog' >&2
+  exit 1
+fi
+if ! awk -F'|' 'NR==FNR { if ($1 !~ /^#/ && $1 !~ /^[[:space:]]*$/) cat[$1]=$2; next }
+  /^#/ || /^[[:space:]]*$/ { next }
+  NF != 8 || !($1 in cat) || seen[$1]++ || $2 != cat[$1] ||
+  $3 != ("spm install " $1) || $4 != "available" ||
+  ($5 != "pending_tag" && $5 != "pending_release_assets") ||
+  ($6 != "none" && $6 !~ /^[[:alnum:]][[:alnum:]._-]*$/) ||
+  $7 != ("@ormastes/" $1) || $8 != "pending_admission" { bad=1 }
+  { n++ }
+  END { exit (bad || !n) }
+' "$catalog" "$split_packages"; then
+  echo 'FAIL: invalid split package catalog' >&2
   exit 1
 fi
 group_field() { awk -F'|' -v id="$1" -v n="$2" '$1 == id { print $n }' "$groups"; }
@@ -218,6 +236,20 @@ render_detail() {
     else
       printf '%s' '<p>Source availability is private or unknown; no public install is claimed.</p>'
     fi
+    split_row=$(awk -F'|' -v id="$id" '$1 == id { print }' "$split_packages")
+    if [ -n "$split_row" ]; then
+      IFS='|' read -r _sp_id _sp_repo _sp_cmd _sp_git _sp_bin _sp_tag _sp_reg _sp_reg_st <<EOF
+$split_row
+EOF
+      if [ "$_sp_bin" = pending_release_assets ]; then
+        _sp_bin_label="pending release assets (source tag <code>$_sp_tag</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+      else
+        _sp_bin_label='pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)'
+      fi
+      printf '<p><strong>Git source install (available today):</strong> <code>%s</code> (from canonical <a href="%s"><code>ormastes/%s</code></a>)</p>\n' "$_sp_cmd" "$_sp_repo" "$_sp_id"
+      printf '<p><strong>Binary release (<code>.spk</code> / <code>.tar.gz</code>):</strong> %s</p>\n' "$_sp_bin_label"
+      printf '<p><strong>Public registry (<code>%s</code>):</strong> pending admission in <a href="https://github.com/ormastes/simple_registry"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>)</p>\n' "$_sp_reg"
+    fi
     if [ "$capture_present" -eq 1 ]; then
       printf '%s\n' '<p>No release-qualified SPM installation command is recorded for this page.</p></section>'
     else
@@ -318,7 +350,18 @@ EOF
     done
     printf '%s\n' '</table></div>'
   done
-  printf '%s\n' '<p>Simple Browser service layer: <a href="projects/simple-browser/#service">on the Browser page</a>. Tools: <a href="tools.html">source-declared SDK tools and CLI commands</a>. Downloads: <a href="downloads/">verified releases</a>.</p></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
+  printf '%s\n' '<p>Simple Browser service layer: <a href="projects/simple-browser/#service">on the Browser page</a>. Tools: <a href="tools.html">source-declared SDK tools and CLI commands</a>. Downloads: <a href="downloads/">verified releases</a>.</p></section>'
+  printf '%s\n' '<section class="card" id="split-ecosystem-packages"><h2>Split ecosystem package availability</h2><p>Git source installs via <code>spm install &lt;name&gt;</code> work today from each canonical <code>ormastes/&lt;repo&gt;</code> repository. Binary <code>.spk</code>/<code>.tar.gz</code> releases remain pending release tags, and <code>@ormastes/*</code> public registry installs remain pending admission in <a href="https://github.com/ormastes/simple_registry"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p><div class="tblwrap" role="region" tabindex="0" aria-label="Split ecosystem package availability"><table><tr><th>project</th><th>canonical repository</th><th>Git source install (today)</th><th>binary release (.spk/.tar.gz)</th><th>@ormastes/* public registry</th></tr>'
+  while IFS='|' read -r _sp_id _sp_repo _sp_cmd _sp_git _sp_bin _sp_tag _sp_reg _sp_reg_st; do
+    case "$_sp_id" in ''|'#'*) continue;; esac
+    if [ "$_sp_bin" = pending_release_assets ]; then
+      _sp_bin_cell="pending release assets (tag <code>$_sp_tag</code>)"
+    else
+      _sp_bin_cell='pending tag'
+    fi
+    printf '<tr><td><a href="projects/%s/">%s</a></td><td><a href="%s">%s</a></td><td><code>%s</code> (available)</td><td>%s</td><td><code>%s</code> (pending admission)</td></tr>\n' "$_sp_id" "$_sp_id" "$_sp_repo" "$_sp_repo" "$_sp_cmd" "$_sp_bin_cell" "$_sp_reg"
+  done < "$split_packages"
+  printf '%s\n' '</table></div></section><p><a href="index.html">Capability dashboard</a></p></main></body></html>'
 } > "$tmp/projects.html"
 # Publish only validated catalog IDs. Retire exclusively previously generated
 # pages; never delete an unrelated manually authored directory or file.

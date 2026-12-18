@@ -11,12 +11,13 @@ ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd -P)
 
 MANIFEST_FILE="$ROOT_DIR/data/downloads_manifest.sdn"
 INDEX_FILE="$ROOT_DIR/data/downloads_index.sdn"
+SPLIT_PACKAGES_FILE="$ROOT_DIR/data/split_packages.sdn"
 OUT_FILE="$ROOT_DIR/docs/downloads/index.html"
 LAST_GOOD_FILE=""
 
 usage() {
   cat >&2 <<'EOF'
-usage: downloads_page.sh [--manifest <file>] [--index <file>] [--out <file>] [--last-good <file>]
+usage: downloads_page.sh [--manifest <file>] [--index <file>] [--split-packages <file>] [--out <file>] [--last-good <file>]
 EOF
   exit 2
 }
@@ -31,6 +32,11 @@ while [ "$#" -gt 0 ]; do
     --index)
       [ "$#" -ge 2 ] || usage
       INDEX_FILE=$2
+      shift 2
+      ;;
+    --split-packages)
+      [ "$#" -ge 2 ] || usage
+      SPLIT_PACKAGES_FILE=$2
       shift 2
       ;;
     --out)
@@ -131,10 +137,13 @@ fi
 if [ -L "$INDEX_FILE" ] || [ ! -f "$INDEX_FILE" ]; then
   fail_with_retention "missing or invalid index file: $INDEX_FILE"
 fi
+if [ -L "$SPLIT_PACKAGES_FILE" ] || [ ! -f "$SPLIT_PACKAGES_FILE" ]; then
+  fail_with_retention "missing or invalid split packages catalog: $SPLIT_PACKAGES_FILE"
+fi
 
 ACTUAL_MANIFEST_SHA=$(sha256_file "$MANIFEST_FILE") || fail_with_retention "could not compute manifest sha256"
 
-if ! awk -v INDEX_FILE="$INDEX_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
+if ! awk -v INDEX_FILE="$INDEX_FILE" -v SPLIT_FILE="$SPLIT_PACKAGES_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
 function trim(s) {
   sub(/^[ \t\r]+/, "", s)
   sub(/[ \t\r]+$/, "", s)
@@ -441,7 +450,7 @@ END {
   print ".dl-targets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }" > OUT_HTML
   print ".dl-target-chip { font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 0.45rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); text-decoration: none; }" > OUT_HTML
   print ".dl-rows { display: grid; gap: 1rem; margin-top: 0.8rem; }" > OUT_HTML
-  print ".dl-row { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--card-border); background: var(--proof-bg); }" > OUT_HTML
+  print ".dl-row, .dl-split-row { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--card-border); background: var(--proof-bg); }" > OUT_HTML
   print ".dl-row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }" > OUT_HTML
   print ".dl-row-head h3 { margin: 0; font-size: 1.05rem; }" > OUT_HTML
   print ".dl-meta { margin: 0.4rem 0; display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 0.35rem 0.9rem; font-size: 0.88rem; }" > OUT_HTML
@@ -631,6 +640,52 @@ END {
   print "<code class=\"dl-cmd\"># Linux&#10;sha256sum &lt;asset_name&gt;&#10;&#10;# macOS&#10;shasum -a 256 &lt;asset_name&gt;&#10;&#10;# Windows (PowerShell)&#10;Get-FileHash &lt;asset_name&gt; -Algorithm SHA256</code>" > OUT_HTML
   print "<p>On a qualified Developer SDK installation, run <code>simple doctor</code> to verify the compiler, runtime/stdlib, host linker prerequisites, build/test runners, and local SCV inventory offline (no gateway server required).</p>" > OUT_HTML
   print "</section>" > OUT_HTML
+
+  # ---- Split ecosystem package channels ----
+  nsplit = 0
+  while ((getline sline < SPLIT_FILE) > 0) {
+    sub(/\r$/, "", sline)
+    if (sline ~ /^[ \t]*$/ || sline ~ /^[ \t]*#/) continue
+    nf_s = split(sline, sa, "|")
+    if (nf_s != 8 || sa[1] == "" || sa[2] !~ /^https:\/\/github\.com\/ormastes\// || sa[3] != ("spm install " sa[1]) || sa[4] != "available" || (sa[5] != "pending_tag" && sa[5] != "pending_release_assets") || sa[7] != ("@ormastes/" sa[1]) || sa[8] != "pending_admission" || seen_sp[sa[1]]++) {
+      print "invalid split package catalog entry: " sline > "/dev/stderr"
+      exit 1
+    }
+    nsplit++
+    for (si = 1; si <= 8; si++) sp[nsplit, si] = sa[si]
+  }
+  close(SPLIT_FILE)
+  if (nsplit < 1) {
+    print "split package catalog contains zero rows" > "/dev/stderr"
+    exit 1
+  }
+  print "<section class=\"card\" id=\"split-ecosystem-packages\">" > OUT_HTML
+  printf "<h2>Split Ecosystem Packages <span class=\"pct\">%d Git-source packages available today</span></h2>\n", nsplit > OUT_HTML
+  print "<p>Split ecosystem projects live in canonical <code>ormastes/&lt;repo&gt;</code> repositories. Git source installation via <code>spm install &lt;name&gt;</code> is available today, whereas binary <code>.spk</code>/<code>.tar.gz</code> release archives await release tags and <code>@ormastes/*</code> public registry installation awaits admission in <a href=\"https://github.com/ormastes/simple_registry\"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p>" > OUT_HTML
+  print "<div class=\"dl-rows\">" > OUT_HTML
+  for (si = 1; si <= nsplit; si++) {
+    sp_id = sp[si, 1]
+    sp_repo = sp[si, 2]
+    sp_cmd = sp[si, 3]
+    sp_bin = sp[si, 5]
+    sp_tag = sp[si, 6]
+    sp_reg = sp[si, 7]
+    if (sp_bin == "pending_release_assets") {
+      bin_desc = "pending release assets (source tag <code>" esc(sp_tag) "</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+    } else {
+      bin_desc = "pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+    }
+    printf "<article class=\"dl-split-row\" id=\"split-%s\" data-profile=\"split-source\" data-state=\"available\">\n", esc(sp_id) > OUT_HTML
+    printf "<div class=\"dl-row-head\"><h3><a href=\"../projects/%s/\"><code>%s</code></a></h3><span class=\"st st-bootstrap-ready\">Git source available today</span></div>\n", esc(sp_id), esc(sp_id) > OUT_HTML
+    printf "<p>Working Git source install command:</p><code class=\"dl-cmd\">%s</code>\n", esc(sp_cmd) > OUT_HTML
+    print "<dl class=\"dl-meta\">" > OUT_HTML
+    printf "<dt>Canonical repository</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(sp_repo), esc(sp_repo) > OUT_HTML
+    print "<dt>Git source (<code>main</code>)</dt><dd>available today via <code>spm install</code></dd>" > OUT_HTML
+    printf "<dt>Binary release (<code>.spk</code>/<code>.tar.gz</code>)</dt><dd>%s</dd>\n", bin_desc > OUT_HTML
+    printf "<dt>Public registry (<code>%s</code>)</dt><dd>pending admission (<code>simple_registry</code> <code>public_install_enabled: false</code>)</dd>\n", esc(sp_reg) > OUT_HTML
+    print "</dl></article>" > OUT_HTML
+  }
+  print "</div></section>" > OUT_HTML
 
   printf "<footer>Generated by <code>scripts/downloads_page.sh</code> from <code>%s</code> (generated_at: <code>%s</code>, manifest_sha256: <code>%s</code>). · <a href=\"../index.html\">Capability dashboard</a> · <a href=\"../tools.html\">Source tool inventory</a></footer>\n", esc(hdr["schema"]), esc(hdr["generated_at"]), esc(ACTUAL_SHA) > OUT_HTML
   print "<script>(function(){" > OUT_HTML
