@@ -26,6 +26,8 @@ the world's major software classes in the
   the DevHub wrapper at the pinned Simple revision. Source usage is clearly
   unexecuted; no installation or product capture is asserted. The installed
   entrypoint and package inventory remains a separate qualification gate.
+- `docs/downloads/` — generated Simple release downloads page (`scripts/downloads_page.sh` from `data/downloads_manifest.sdn`) plus split-ecosystem package channel status (`data/split_packages.sdn`: Git source `spm install <name>` available today vs binary `.spk`/`.tar.gz` release pending tag vs `@ormastes/*` public registry pending admission).
+- `doc/plan/split_ecosystem_downloads.md` — catalog and download-channel matrix for the 8 split ecosystem repositories (`simple-restaurant`, `simple-payment`, `simple.nvim`, `simple-erp`, `simple-browser`, `simple-caret-suite`, `simple-ide`, `simple-os`).
 - `examples/` — the Simple example corpus, migrated from ormastes/simple.
 - `scripts/update_site.sh` — regenerates the site from the registry; run daily
   by CI.
