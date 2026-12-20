@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/ormastes/simple/release/1.0.0/assets/brand/simple-iceman.svg" width="72" alt="Simple"></p>
+
 # simply
 
 Showcase, capability registry and example corpus for implementing the world's major software classes in the [Simple](https://github.com/ormastes/simple) language.
