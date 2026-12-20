@@ -1,46 +1,45 @@
-# simply — whole-earth software in Simple
+<p align="center"><img src="https://raw.githubusercontent.com/ormastes/simple/release/1.0.0/assets/brand/simple-iceman.svg" width="72" alt="Simple"></p>
 
-Showcase, capability registry, and example corpus for the goal of implementing
-the world's major software classes in the
-[Simple](https://github.com/ormastes/simple) language.
+# simply
+
+Showcase, capability registry and example corpus for implementing the world's major software classes in the [Simple](https://github.com/ormastes/simple) language.
 
 **Site:** https://ormastes.github.io/simply/
 
-- `doc/plan/implementation_map.md` — the whole-world software implementation
-  map: two catalogs (38 infrastructure rows, 31 application-domain rows),
-  scoring model, dependency map, and the Wave 0–11 implementation program.
-- `doc/plan/design.md` — design of this repo (registry format, dashboard,
-  theme, recursion prevention, examples migration).
-- `data/registry.sdn` — the capability registry: every row scored
-  Feature/Usability/Performance with a done % and an SSpec test link.
-- `docs/` — the generated dashboard site (GitHub Pages, glass theme shared
-  with SimpleOS).
-- `docs/projects.html` — immutable project-propagation proofs, pinned to the
-  current Simple beta rather than moving branches.
-- `data/project_groups.sdn` — assigns every catalog project to one group (Language & SDK, Developer Tools, Systems & Hardware, Applications, Libraries & Examples) with its in-tree source dir where recorded; `scripts/project_proof.sh` fails closed unless each catalog project is covered exactly once and renders the groups on `docs/projects.html` (status and evidence link per project). The Simple Browser service layer (`src/app/browser/service`) is described on `docs/projects/simple-browser/`.
-- `docs/projects/<project-id>/` — generated project details using the same
-  receipt projection, with catalog capabilities, source availability, and
-  explicit missing install/capture evidence. New catalog IDs get routes
-  automatically.
-- `docs/tools/<tool-id>/` — source-declared products, root CLI commands and
-  the DevHub wrapper at the pinned Simple revision. Source usage is clearly
-  unexecuted; no installation or product capture is asserted. The installed
-  entrypoint and package inventory remains a separate qualification gate.
-- `docs/downloads/` — generated Simple release downloads page (`scripts/downloads_page.sh` from `data/downloads_manifest.sdn`) plus split-ecosystem package channel status (`data/split_packages.sdn`: Git source `spm install <name>` available today vs binary `.spk`/`.tar.gz` release pending tag vs `@ormastes/*` public registry pending admission).
-- `doc/plan/split_ecosystem_downloads.md` — catalog and download-channel matrix for the 8 split ecosystem repositories (`simple-restaurant`, `simple-payment`, `simple.nvim`, `simple-erp`, `simple-browser`, `simple-caret-suite`, `simple-ide`, `simple-os`).
-- `examples/` — the Simple example corpus, migrated from ormastes/simple.
-- `scripts/update_site.sh` — regenerates the site from the registry; run daily
-  by CI.
+`simply` is the umbrella repository of the Simple ecosystem. The language and toolchain live in [ormastes/simple](https://github.com/ormastes/simple); sibling repositories are referenced by URL only and are never vendored here (`scripts/update_site.sh` fails on any nested checkout).
 
-Never vendor `ormastes/simple` (or this repo) inside this tree — sibling repos
-are referenced by URL only; `scripts/update_site.sh` fails on any nested
-checkout. See design.md "Recursion prevention".
+## Contents
 
-Run `sh scripts/project_proof.sh` to regenerate the project page and
-`sh scripts/check_worktree_clean.sh` before recording evidence. Install the
-pre-commit guard with `sh scripts/install_hooks.sh`.
+| Path | What it is |
+|------|------------|
+| `data/registry.sdn` | Capability registry: each row is scored for feature, usability and performance, with a done % and an SSpec test link |
+| `data/project_groups.sdn` | Assigns every catalog project to one group (Language & SDK, Developer Tools, Systems & Hardware, Applications, Libraries & Examples) |
+| `data/project_observations.sdn` | Last-observed default-branch commit and selected tag per public project (observed, not proof) |
+| `data/downloads_manifest.sdn`, `data/split_packages.sdn` | Download channels for Simple releases and the split ecosystem packages |
+| `doc/plan/implementation_map.md` | Implementation map: infrastructure and application-domain catalogs, scoring model, dependency map and wave plan |
+| `doc/plan/design.md` | Design of this repository (registry format, dashboard, theme, recursion prevention) |
+| `doc/plan/split_ecosystem_downloads.md` | Download-channel matrix for the split repositories |
+| `docs/` | Generated dashboard site served by GitHub Pages (`projects.html`, `projects/<id>/`, `tools/<id>/`, `downloads/`) |
+| `examples/` | Simple example corpus |
+| `scripts/` | Site generation, project proof and maintenance scripts |
+| `test/` | Checks and visual baselines for the site |
 
-To create a receipt from a clean sibling checkout, run:
+## Ecosystem packages
+
+The split ecosystem repositories (`simple-restaurant`, `simple-payment`, `simple.nvim`, `simple-erp`, `simple-browser`, `simple-caret-suite`, `simple-ide`, `simple-os`) are installable from Git source with `spm install <name>`. Binary release and public-registry channels are tracked on the site's downloads page.
+
+## Maintenance
+
+```sh
+sh scripts/update_site.sh            # regenerate the site from the registry (also run daily by CI)
+sh scripts/project_proof.sh          # regenerate the projects page; fails unless each catalog project is covered exactly once
+sh scripts/check_worktree_clean.sh   # run before recording evidence
+sh scripts/install_hooks.sh          # install the pre-commit guard
+```
+
+## Project proof receipts
+
+A receipt records that a project's test ran against a pinned Simple beta checkout. Create one from a clean sibling checkout:
 
 ```sh
 valid_until=$(date -u -d '+7 days' '+%Y-%m-%dT%H:%M:%SZ')
@@ -50,25 +49,10 @@ sh scripts/collect_project_proof.sh PROJECT PROJECT_CHECKOUT test/path/proof_spe
   simple test test/path/proof_spec.spl
 ```
 
-`SIMPLE_BETA_CHECKOUT` must be a clean canonical checkout at the pinned tag and
-commit, with its tracked production `bin/simple_native`; the collector invokes
-that exact binary and rejects PATH substitutes, seed/debug binaries, mutated
-checkouts, and output paths inside either checkout.
+`SIMPLE_BETA_CHECKOUT` must be a clean checkout at the pinned tag and commit with its tracked production `bin/simple_native`. The collector uses that exact binary and rejects PATH substitutes, seed or debug binaries, mutated checkouts and output paths inside either checkout. The `project-proof` GitHub Actions workflow runs the same operation manually and uploads the receipt and raw test log.
 
-The `project-proof` workflow exposes the same maintenance operation as a
-manual GitHub Actions run. It resolves repository identity from the catalog,
-uses the exact pinned beta checkout, uploads the receipt and raw test log, and
-fails when the project test or anti-placeholder SSpec review fails.
-The receipt records an explicit follow-up: successful basic-static evidence
-requires manual semantic review, project failures request test repair, and a
-beta preflight failure links the upstream runtime blocker.
+Known issue: the pinned beta Linux artifact currently crashes before it can execute SSpec ([simple#497](https://github.com/ormastes/simple/issues/497)). CI runs the portable behavior gates and attempts the beta SSpec, but labels that step blocked rather than presenting it as proof.
 
-The exact beta Linux artifact currently crashes before it can execute SSpec;
-[Simple issue #497](https://github.com/ormastes/simple/issues/497) tracks that
-release blocker. CI runs the portable behavior gates and attempts the beta
-SSpec, but labels the latter blocked rather than presenting it as proof.
+## License
 
-`data/project_observations.sdn` records each public project’s last-observed
-default-branch commit and deliberately selected tag. These links are labeled
-“observed, not proof.” The daily workflow refreshes them with
-`scripts/update_project_observations.sh`; private commit metadata is withheld.
+No license file is included in this repository. Check with the maintainers before reuse.
