@@ -220,6 +220,34 @@ END {
   fail_with_retention "$_serr"
 fi
 
+# ---- Shared stylesheet for both normal and no_release pages ----
+STYLE_BASE_FILE="$TMP_DIR/style_base.css"
+cat > "$STYLE_BASE_FILE" <<'EOF'
+.dl-summary { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+.dl-pill { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.82rem; background: var(--proof-bg); border: 1px solid var(--card-border); }
+.dl-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: end; margin: 0.8rem 0; }
+.dl-control { display: flex; flex-direction: column; gap: 0.25rem; min-width: 12rem; flex: 1 1 12rem; }
+.dl-control label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.dl-control select { padding: 0.45rem 0.6rem; border-radius: 0.5rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); font: inherit; }
+.dl-targets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+.dl-target-chip { font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 0.45rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); text-decoration: none; }
+.dl-rows { display: grid; gap: 1rem; margin-top: 0.8rem; }
+.dl-row, .dl-split-row { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--card-border); background: var(--proof-bg); }
+.dl-row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.dl-row-head h3 { margin: 0; font-size: 1.05rem; }
+.dl-meta { margin: 0.4rem 0; display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 0.35rem 0.9rem; font-size: 0.88rem; }
+.dl-meta dt { color: var(--muted); font-weight: 600; }
+.dl-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.dl-btn { display: inline-block; padding: 0.55rem 0.9rem; border-radius: 0.6rem; font-weight: 600; text-decoration: none; margin: 0.4rem 0.5rem 0.4rem 0; }
+.st-sdk-qualified { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.dl-btn-bootstrap { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.st-bootstrap-ready { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.st-withdrawn { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.dl-cmd { display: block; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--card); border: 1px solid var(--card-border); font-family: ui-monospace, monospace; font-size: 0.84rem; margin: 0.4rem 0; }
+.dl-hidden { display: none; }
+@media (max-width: 40rem) { .dl-meta { grid-template-columns: minmax(0, 1fr); } }
+EOF
+
 # ---- Explicit "no published release" state ----
 # sync_downloads.sh writes release_status: no_release / release_tag: none with
 # zero rows when ormastes/simple has no usable release. Render a notice with
@@ -244,7 +272,11 @@ if grep -q '^release_status:[[:space:]]*no_release[[:space:]]*$' "$MANIFEST_FILE
 <meta name="downloads-snapshot-date" content="$_nr_date">
 <title>simply — Simple Downloads</title>
 <link rel="stylesheet" href="../glass.css">
-</head><body class="detail"><main>
+<style>
+EOF
+  cat "$STYLE_BASE_FILE" >> "$TMP_DIR/index.html"
+  cat >> "$TMP_DIR/index.html" <<EOF
+</style></head><body class="detail"><main>
 <nav aria-label="Breadcrumb"><a href="../index.html">Simply</a> / <a href="../projects.html">Projects</a> / <a href="../tools.html">Tools</a> / <span aria-current="page">Downloads</span></nav>
 <header class="hero">
 <p class="eyebrow">Simple Downloads Contract (<code>simple-downloads-v1</code>) · status: <code>no_release</code></p>
@@ -283,7 +315,7 @@ EOF
   exit 0
 fi
 
-if ! awk -v INDEX_FILE="$INDEX_FILE" -v SPLIT_HTML_FILE="$SPLIT_HTML_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
+if ! awk -v INDEX_FILE="$INDEX_FILE" -v SPLIT_HTML_FILE="$SPLIT_HTML_FILE" -v STYLE_BASE_FILE="$STYLE_BASE_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
 function trim(s) {
   sub(/^[ \t\r]+/, "", s)
   sub(/[ \t\r]+$/, "", s)
@@ -597,32 +629,13 @@ END {
   print "<title>simply — Simple Downloads</title>" > OUT_HTML
   print "<link rel=\"stylesheet\" href=\"../glass.css\">" > OUT_HTML
   print "<style>" > OUT_HTML
-  print ".dl-summary { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }" > OUT_HTML
-  print ".dl-pill { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.82rem; background: var(--proof-bg); border: 1px solid var(--card-border); }" > OUT_HTML
-  print ".dl-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: end; margin: 0.8rem 0; }" > OUT_HTML
-  print ".dl-control { display: flex; flex-direction: column; gap: 0.25rem; min-width: 12rem; flex: 1 1 12rem; }" > OUT_HTML
-  print ".dl-control label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }" > OUT_HTML
-  print ".dl-control select { padding: 0.45rem 0.6rem; border-radius: 0.5rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); font: inherit; }" > OUT_HTML
-  print ".dl-targets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }" > OUT_HTML
-  print ".dl-target-chip { font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 0.45rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); text-decoration: none; }" > OUT_HTML
-  print ".dl-rows { display: grid; gap: 1rem; margin-top: 0.8rem; }" > OUT_HTML
-  print ".dl-row, .dl-split-row { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--card-border); background: var(--proof-bg); }" > OUT_HTML
-  print ".dl-row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }" > OUT_HTML
-  print ".dl-row-head h3 { margin: 0; font-size: 1.05rem; }" > OUT_HTML
-  print ".dl-meta { margin: 0.4rem 0; display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 0.35rem 0.9rem; font-size: 0.88rem; }" > OUT_HTML
-  print ".dl-meta dt { color: var(--muted); font-weight: 600; }" > OUT_HTML
-  print ".dl-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }" > OUT_HTML
-  print ".dl-btn { display: inline-block; padding: 0.55rem 0.9rem; border-radius: 0.6rem; font-weight: 600; text-decoration: none; margin: 0.4rem 0.5rem 0.4rem 0; }" > OUT_HTML
+  while ((getline cssline < STYLE_BASE_FILE) > 0) {
+    print cssline > OUT_HTML
+  }
+  close(STYLE_BASE_FILE)
   if ((nsdk_qual + 0) > 0) {
     print ".dl-btn-sdk-qualified { background: var(--ok); color: #ffffff; border: 1px solid var(--ok); }" > OUT_HTML
-    print ".st-sdk-qualified { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }" > OUT_HTML
   }
-  print ".dl-btn-bootstrap { background: transparent; color: var(--accent); border: 1px solid var(--accent); }" > OUT_HTML
-  print ".st-bootstrap-ready { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }" > OUT_HTML
-  print ".st-withdrawn { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }" > OUT_HTML
-  print ".dl-cmd { display: block; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--card); border: 1px solid var(--card-border); font-family: ui-monospace, monospace; font-size: 0.84rem; margin: 0.4rem 0; }" > OUT_HTML
-  print ".dl-hidden { display: none; }" > OUT_HTML
-  print "@media (max-width: 40rem) { .dl-meta { grid-template-columns: minmax(0, 1fr); } }" > OUT_HTML
   print "</style></head><body class=\"detail\"><main>" > OUT_HTML
 
   print "<nav aria-label=\"Breadcrumb\"><a href=\"../index.html\">Simply</a> / <a href=\"../projects.html\">Projects</a> / <a href=\"../tools.html\">Tools</a> / <span aria-current=\"page\">Downloads</span></nav>" > OUT_HTML

@@ -65,7 +65,7 @@ make_matching_index() {
   ' "$_mmi_manifest" > "$_mmi_out"
 }
 
-# 1. Baseline structural checks (bootstrap_only fixture; production data may be the no-release state, see case 11)
+# 1. Baseline structural checks (bootstrap_only fixture; production data may be the no-release state, see case 13)
 make_matching_index "$FIX/bootstrap_only.sdn" "$TMP/baseline.index.sdn"
 baseline_html="$TMP/baseline.html"
 sh "$GEN" --manifest "$FIX/bootstrap_only.sdn" --index "$TMP/baseline.index.sdn" --out "$baseline_html" >/dev/null
@@ -368,27 +368,6 @@ set -e
 test "$rc" -ne 0
 test ! -e "$TMP/win_msvc_msi_badsha.html"
 
-# 11. no-release state (production data after sync): notice, install commands, no asset links
-nr_html="$TMP/no_release.html"
-sh "$GEN" --manifest "$ROOT/data/downloads_manifest.sdn" --index "$ROOT/data/downloads_index.sdn" --out "$nr_html" >/dev/null
-grep -Fq 'No Simple release is published yet' "$nr_html"
-grep -Fq 'https://github.com/ormastes/simple/actions' "$nr_html"
-grep -Fq 'spm simple install --profile=sdk' "$nr_html"
-grep -Fq -- '--channel=rc' "$nr_html"
-grep -Fq 'set SIMPLE_WINDOWS_ABI=msvc' "$nr_html"
-grep -Fq 'id="split-ecosystem-packages"' "$nr_html"
-! grep -Fq 'releases/download' "$nr_html"
-# Windows x64 is listed before every other target
-test "$(grep -n -o 'windows-x86_64</code>\|linux-x86_64</code>' "$nr_html" | head -1 | cut -d: -f2)" = 'windows-x86_64</code>'
-# Negative: no_release manifest that still declares rows is rejected
-sed 's/^rows:$/rows:\n  - id: x/' "$ROOT/data/downloads_manifest.sdn" > "$TMP/nr_rows.sdn"
-make_matching_index "$TMP/nr_rows.sdn" "$TMP/nr_rows.index.sdn"
-set +e
-sh "$GEN" --manifest "$TMP/nr_rows.sdn" --index "$TMP/nr_rows.index.sdn" --out "$TMP/nr_rows.html" >/dev/null 2>&1
-rc=$?
-set -e
-test "$rc" -ne 0
-
 # 12. Phase 3 + Phase 4 (release + debug) bootstrap SPKs coexist without collision
 cat > "$TMP/p3_p4.sdn" <<'EOF'
 schema: simple-downloads-v1
@@ -552,4 +531,79 @@ assert fn("simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64-debug.spk", "linux-x8
 assert not fn("simple-bootstrap-1.0.0-rc.1-linux-x86_64.spk", "linux-x86_64", "bootstrap", "release", "phase3")
 PYEOF
 
-echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + no-release state + P3/P4 release+debug coexistence)"
+# 13. no-release state (production data after sync): notice, styles, install commands, no asset links
+nr_html="$TMP/no_release.html"
+sh "$GEN" --manifest "$ROOT/data/downloads_manifest.sdn" --index "$ROOT/data/downloads_index.sdn" --out "$nr_html" >/dev/null
+grep -Fq 'No Simple release is published yet' "$nr_html"
+grep -Fq 'https://github.com/ormastes/simple/actions' "$nr_html"
+grep -Fq 'spm simple install --profile=sdk' "$nr_html"
+grep -Fq -- '--channel=rc' "$nr_html"
+grep -Fq 'set SIMPLE_WINDOWS_ABI=msvc' "$nr_html"
+grep -Fq 'id="split-ecosystem-packages"' "$nr_html"
+grep -Fq '.dl-cmd {' "$nr_html"
+grep -Fq '.st-sdk-qualified {' "$nr_html"
+! grep -Fq 'dl-btn-sdk-qualified' "$nr_html"
+! grep -Fq 'releases/download' "$nr_html"
+# Windows x64 is listed before every other target
+test "$(grep -n -o 'windows-x86_64</code>\|linux-x86_64</code>' "$nr_html" | head -1 | cut -d: -f2)" = 'windows-x86_64</code>'
+# Negative: no_release manifest that still declares rows is rejected (portable awk)
+awk '{ print } /^rows:$/ { print "  - id: x" }' "$ROOT/data/downloads_manifest.sdn" > "$TMP/nr_rows.sdn"
+make_matching_index "$TMP/nr_rows.sdn" "$TMP/nr_rows.index.sdn"
+set +e
+sh "$GEN" --manifest "$TMP/nr_rows.sdn" --index "$TMP/nr_rows.index.sdn" --out "$TMP/nr_rows.html" >/dev/null 2>&1
+rc=$?
+set -e
+test "$rc" -ne 0
+test ! -e "$TMP/nr_rows.html"
+
+# Negative: sync_downloads.sh preserves existing files if SDK manifest download fails (no false no_release)
+mkdir -p "$TMP/stubbin"
+cat > "$TMP/stubbin/gh" <<'STUB'
+#!/bin/sh
+if [ "$1" = "api" ]; then
+  case "$2" in
+    repos/ormastes/simple/releases*)
+      printf '[{"tag_name":"sdk-1.0.0","draft":false,"assets":[{"name":"simple-downloads-v1.sdn"}]}]\n'
+      exit 0
+      ;;
+    *)
+      printf '[]\n'
+      exit 0
+      ;;
+  esac
+fi
+if [ "$1" = "release" ] && [ "$2" = "download" ]; then
+  echo "simulated download error" >&2
+  exit 1
+fi
+exit 1
+STUB
+chmod +x "$TMP/stubbin/gh"
+cp "$ROOT/data/downloads_manifest.sdn" "$TMP/sync_m.sdn"
+cp "$ROOT/data/downloads_index.sdn" "$TMP/sync_i.sdn"
+cp "$ROOT/data/split_packages.sdn" "$TMP/sync_s.sdn"
+printf 'keep-me: true\n' > "$TMP/sync_m.sdn"
+set +e
+PATH="$TMP/stubbin:$PATH" sh "$ROOT/scripts/sync_downloads.sh" --manifest "$TMP/sync_m.sdn" --index "$TMP/sync_i.sdn" --split-packages "$TMP/sync_s.sdn" >/dev/null 2>&1
+sync_rc=$?
+set -e
+test "$sync_rc" -ne 0
+grep -Fq 'keep-me: true' "$TMP/sync_m.sdn"
+
+# Positive: sync_downloads.sh repairs missing/stale index when already in no_release state (LF endings)
+cp "$ROOT/data/downloads_manifest.sdn" "$TMP/repair_m.sdn"
+printf 'manifest_sha256: 0000000000000000000000000000000000000000000000000000000000000000\n' > "$TMP/repair_i.sdn"
+cat > "$TMP/stubbin/gh" <<'STUB'
+#!/bin/sh
+if [ "$1" = "api" ]; then
+  printf '[]\n'
+  exit 0
+fi
+exit 1
+STUB
+PATH="$TMP/stubbin:$PATH" sh "$ROOT/scripts/sync_downloads.sh" --manifest "$TMP/repair_m.sdn" --index "$TMP/repair_i.sdn" --split-packages "$TMP/sync_s.sdn" >/dev/null
+repair_sha=$(sha256_file "$TMP/repair_m.sdn")
+grep -Fq "manifest_sha256: $repair_sha" "$TMP/repair_i.sdn"
+! grep -q "$(printf '\r')" "$TMP/repair_i.sdn"
+
+echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + P3/P4 release+debug coexistence + no-release state)"

@@ -258,9 +258,15 @@ def sync_split_packages():
 
 def write_no_release(reason):
     """Reset manifest/index to the explicit no-published-release state."""
-    if manifest_out.is_file() and "release_status: no_release" in manifest_out.read_text(encoding="utf-8"):
-        print(f"sync_downloads: {reason}; already in no_release state")
-        sys.exit(0)
+    if manifest_out.is_file() and index_out.is_file():
+        mraw = manifest_out.read_bytes()
+        mtext = mraw.decode("utf-8")
+        itext = index_out.read_text(encoding="utf-8")
+        m_sha = hashlib.sha256(mraw).hexdigest()
+        im = re.search(r"^manifest_sha256:[ \t]*([0-9a-f]{64})[ \t]*$", itext, re.M)
+        if re.search(r"^release_status:[ \t]*no_release[ \t]*$", mtext, re.M) and im and im.group(1) == m_sha:
+            print(f"sync_downloads: {reason}; already in no_release state")
+            sys.exit(0)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     m_lines = [
         "schema: simple-downloads-v1",
@@ -290,7 +296,7 @@ def write_no_release(reason):
     manifest_out.parent.mkdir(parents=True, exist_ok=True)
     manifest_out.write_bytes(mbytes)
     index_out.parent.mkdir(parents=True, exist_ok=True)
-    index_out.write_text("\n".join(i_lines) + "\n", encoding="utf-8")
+    index_out.write_bytes(("\n".join(i_lines) + "\n").encode("utf-8"))
     print(f"sync_downloads: {reason}; reset downloads data to no_release state")
     sys.exit(0)
 
@@ -324,6 +330,7 @@ tools_rels = sorted(
 # Prefer newest qualified SDK release if it ships a simple-downloads-v1 manifest with qualified SDK rows.
 primary_rel = None
 use_direct_sdk_manifest = False
+sdk_manifest_errors = []
 for srel in sdk_rels:
     assets_map = {a["name"]: a for a in (srel.get("assets") or [])}
     if "simple-downloads-v1.sdn" in assets_map:
@@ -333,8 +340,8 @@ for srel in sdk_rels:
                 primary_rel = srel
                 use_direct_sdk_manifest = True
                 break
-        except Exception:
-            pass
+        except Exception as exc:
+            sdk_manifest_errors.append(f"{srel.get('tag_name')}: {exc}")
 
 if primary_rel is None:
     for rrel in rc_rels:
@@ -344,6 +351,12 @@ if primary_rel is None:
             break
 
 if primary_rel is None:
+    if sdk_manifest_errors:
+        print(
+            f"sync_downloads: failed to fetch SDK manifest(s) for {repo} ({'; '.join(sdk_manifest_errors)}); keeping existing downloads manifest",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     write_no_release(f"no qualified sdk-* or Linux rc-*/compiler-v* release found in {repo}")
 
 tag = primary_rel["tag_name"]
