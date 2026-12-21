@@ -13,6 +13,7 @@ simple-riscv|systems-hardware|-
 simple-mllvm-qemu-rtl|systems-hardware|-
 simple_cuda_example|systems-hardware|-
 simple-browser|applications|src/app/browser
+simple-office|applications|src/app/office
 simple-erp|applications|examples/12_business/simple_erp
 simple-restaurant|applications|examples/06_io/restaurant_webapp
 simple_game|applications|-

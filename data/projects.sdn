@@ -4,6 +4,7 @@ simple-os|https://github.com/ormastes/simple-os|main|I11,I12,I13,A23
 simple-erp|https://github.com/ormastes/simple-erp|main|A02
 simple-ubs|https://github.com/ormastes/simple-ubs|main|I29
 simple-ide|https://github.com/ormastes/simple-ide|main|I08,A01
+simple-office|https://github.com/ormastes/simple-ide|main|I28
 simple-browser|https://github.com/ormastes/simple-browser|main|I24
 simple-baremetal|https://github.com/ormastes/simple-baremetal|main|I12,I13
 simple-qemu|https://github.com/ormastes/simple-qemu|main|I11,I12
