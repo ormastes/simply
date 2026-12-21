@@ -143,7 +143,179 @@ fi
 
 ACTUAL_MANIFEST_SHA=$(sha256_file "$MANIFEST_FILE") || fail_with_retention "could not compute manifest sha256"
 
-if ! awk -v INDEX_FILE="$INDEX_FILE" -v SPLIT_FILE="$SPLIT_PACKAGES_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
+# ---- Validate & render split ecosystem package channels (shared by all states) ----
+SPLIT_HTML_FILE="$TMP_DIR/split.html"
+if ! awk -v OUT_HTML="$SPLIT_HTML_FILE" '
+function esc(s) {
+  gsub(/&/, "\\&amp;", s)
+  gsub(/</, "\\&lt;", s)
+  gsub(/>/, "\\&gt;", s)
+  gsub(/"/, "\\&quot;", s)
+  return s
+}
+function safe_href(u) {
+  if (u ~ /^https:\/\//) return esc(u)
+  return "#"
+}
+BEGIN { nsplit = 0; nsplit_rel = 0 }
+{
+  sub(/\r$/, "")
+  if ($0 ~ /^[ \t]*$/ || $0 ~ /^[ \t]*#/) next
+  nf_s = split($0, sa, "|")
+  if (nf_s != 8 || sa[1] == "" || sa[2] !~ /^https:\/\/github\.com\/ormastes\// || sa[3] != ("spm install " sa[1]) || sa[4] != "available" || (sa[5] != "available" && sa[5] != "pending_tag" && sa[5] != "pending_release_assets") || (sa[5] == "available" && (sa[6] == "" || sa[6] == "none")) || sa[7] != ("@ormastes/" sa[1]) || sa[8] != "pending_admission" || seen_sp[sa[1]]++) {
+    print "invalid split package catalog entry: " $0 > "/dev/stderr"
+    exit 1
+  }
+  nsplit++
+  if (sa[5] == "available") nsplit_rel++
+  for (si = 1; si <= 8; si++) sp[nsplit, si] = sa[si]
+}
+END {
+  if (nsplit < 1) {
+    print "split package catalog contains zero rows" > "/dev/stderr"
+    exit 1
+  }
+  print "<section class=\"card\" id=\"split-ecosystem-packages\">" > OUT_HTML
+  printf "<h2>Split Ecosystem Packages <span class=\"pct\">%d Git-source available · %d / %d releases published</span></h2>\n", nsplit, nsplit_rel, nsplit > OUT_HTML
+  print "<p>Split ecosystem projects live in canonical <code>ormastes/&lt;repo&gt;</code> repositories. Git source installation via <code>spm install &lt;name&gt;</code> is available today, published GitHub Releases (<code>.spk</code>/<code>.tar.gz</code>) link directly below, and <code>@ormastes/*</code> public registry installation awaits admission in <a href=\"https://github.com/ormastes/simple_registry\"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p>" > OUT_HTML
+  print "<div class=\"dl-rows\">" > OUT_HTML
+  for (si = 1; si <= nsplit; si++) {
+    sp_id = sp[si, 1]
+    sp_repo = sp[si, 2]
+    sp_cmd = sp[si, 3]
+    sp_bin = sp[si, 5]
+    sp_tag = sp[si, 6]
+    sp_reg = sp[si, 7]
+    if (sp_bin == "available") {
+      rel_url = sp_repo "/releases/tag/" sp_tag
+      bin_desc = "<a href=\"" safe_href(rel_url) "\"><code>" esc(sp_tag) "</code></a> (available via GitHub Releases &amp; <code>spm install</code>)"
+      badge_html = "<span class=\"st st-sdk-qualified\">Release available</span>"
+      dl_btn_html = "<p><a class=\"dl-btn dl-btn-bootstrap\" href=\"" safe_href(rel_url) "\">Download Release (" esc(sp_tag) ")</a></p>\n"
+    } else if (sp_bin == "pending_release_assets") {
+      bin_desc = "pending release assets (source tag <code>" esc(sp_tag) "</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
+      dl_btn_html = ""
+    } else {
+      bin_desc = "pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
+      dl_btn_html = ""
+    }
+    printf "<article class=\"dl-split-row\" id=\"split-%s\" data-profile=\"split-source\" data-state=\"%s\">\n", esc(sp_id), esc(sp_bin == "available" ? "release_available" : "available") > OUT_HTML
+    printf "<div class=\"dl-row-head\"><h3><a href=\"../projects/%s/\"><code>%s</code></a></h3>%s</div>\n", esc(sp_id), esc(sp_id), badge_html > OUT_HTML
+    if (dl_btn_html != "") printf "%s", dl_btn_html > OUT_HTML
+    printf "<p>Working install command:</p><code class=\"dl-cmd\">%s</code>\n", esc(sp_cmd) > OUT_HTML
+    print "<dl class=\"dl-meta\">" > OUT_HTML
+    printf "<dt>Canonical repository</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(sp_repo), esc(sp_repo) > OUT_HTML
+    print "<dt>Git source (<code>main</code>)</dt><dd>available today via <code>spm install</code></dd>" > OUT_HTML
+    printf "<dt>Binary release (<code>.spk</code>/<code>.tar.gz</code>)</dt><dd>%s</dd>\n", bin_desc > OUT_HTML
+    printf "<dt>Public registry (<code>%s</code>)</dt><dd>pending admission (<code>simple_registry</code> <code>public_install_enabled: false</code>)</dd>\n", esc(sp_reg) > OUT_HTML
+    print "</dl></article>" > OUT_HTML
+  }
+  print "</div></section>" > OUT_HTML
+  close(OUT_HTML)
+}
+' "$SPLIT_PACKAGES_FILE" 2>"$TMP_DIR/split_err.log"; then
+  _serr=$(cat "$TMP_DIR/split_err.log" 2>/dev/null || true)
+  [ -n "$_serr" ] || _serr="split package catalog validation failed"
+  fail_with_retention "$_serr"
+fi
+
+# ---- Shared stylesheet for both normal and no_release pages ----
+STYLE_BASE_FILE="$TMP_DIR/style_base.css"
+cat > "$STYLE_BASE_FILE" <<'EOF'
+.dl-summary { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+.dl-pill { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.82rem; background: var(--proof-bg); border: 1px solid var(--card-border); }
+.dl-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: end; margin: 0.8rem 0; }
+.dl-control { display: flex; flex-direction: column; gap: 0.25rem; min-width: 12rem; flex: 1 1 12rem; }
+.dl-control label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.dl-control select { padding: 0.45rem 0.6rem; border-radius: 0.5rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); font: inherit; }
+.dl-targets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+.dl-target-chip { font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 0.45rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); text-decoration: none; }
+.dl-rows { display: grid; gap: 1rem; margin-top: 0.8rem; }
+.dl-row, .dl-split-row { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--card-border); background: var(--proof-bg); }
+.dl-row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.dl-row-head h3 { margin: 0; font-size: 1.05rem; }
+.dl-meta { margin: 0.4rem 0; display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 0.35rem 0.9rem; font-size: 0.88rem; }
+.dl-meta dt { color: var(--muted); font-weight: 600; }
+.dl-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.dl-btn { display: inline-block; padding: 0.55rem 0.9rem; border-radius: 0.6rem; font-weight: 600; text-decoration: none; margin: 0.4rem 0.5rem 0.4rem 0; }
+.st-sdk-qualified { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.dl-btn-bootstrap { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.st-bootstrap-ready { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.st-withdrawn { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.dl-cmd { display: block; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--card); border: 1px solid var(--card-border); font-family: ui-monospace, monospace; font-size: 0.84rem; margin: 0.4rem 0; }
+.dl-hidden { display: none; }
+@media (max-width: 40rem) { .dl-meta { grid-template-columns: minmax(0, 1fr); } }
+EOF
+
+# ---- Explicit "no published release" state ----
+# sync_downloads.sh writes release_status: no_release / release_tag: none with
+# zero rows when ormastes/simple has no usable release. Render a notice with
+# install instructions instead of download links (none exist).
+if grep -q '^release_status:[[:space:]]*no_release[[:space:]]*$' "$MANIFEST_FILE"; then
+  _nr_get() { sed -n "s/^$2:[[:space:]]*\\(.*[^[:space:]]\\)[[:space:]]*\$/\\1/p" "$1" | head -1 | tr -d '\r'; }
+  _nr_esc() { printf '%s' "$1" | awk '{ gsub(/&/, "\\&amp;"); gsub(/</, "\\&lt;"); gsub(/>/, "\\&gt;"); gsub(/"/, "\\&quot;"); printf "%s", $0 }'; }
+  [ "$(_nr_get "$MANIFEST_FILE" schema)" = "simple-downloads-v1" ] || fail_with_retention "invalid manifest schema in no_release manifest"
+  [ "$(_nr_get "$MANIFEST_FILE" release_tag)" = "none" ] || fail_with_retention "no_release manifest must have release_tag: none"
+  if grep -q '^  - ' "$MANIFEST_FILE"; then fail_with_retention "no_release manifest must not declare rows"; fi
+  [ "$(_nr_get "$INDEX_FILE" schema)" = "simple-downloads-index-v1" ] || fail_with_retention "invalid index schema"
+  [ "$(_nr_get "$INDEX_FILE" manifest_sha256)" = "$ACTUAL_MANIFEST_SHA" ] || fail_with_retention "stale or tampered index manifest_sha256"
+  [ "$(_nr_get "$INDEX_FILE" release_tag)" = "none" ] || fail_with_retention "index release_tag mismatch against manifest"
+  if grep -q '^  - ' "$INDEX_FILE"; then fail_with_retention "no_release index must not declare entries"; fi
+  _nr_date=$(_nr_esc "$(_nr_get "$MANIFEST_FILE" generated_at)")
+  mkdir -p "$(dirname -- "$OUT_FILE")"
+  cat > "$TMP_DIR/index.html" <<EOF
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="downloads-snapshot-version" content="none">
+<meta name="downloads-snapshot-tag" content="none">
+<meta name="downloads-snapshot-date" content="$_nr_date">
+<title>simply — Simple Downloads</title>
+<link rel="stylesheet" href="../glass.css">
+<style>
+EOF
+  cat "$STYLE_BASE_FILE" >> "$TMP_DIR/index.html"
+  cat >> "$TMP_DIR/index.html" <<EOF
+</style></head><body class="detail"><main>
+<nav aria-label="Breadcrumb"><a href="../index.html">Simply</a> / <a href="../projects.html">Projects</a> / <a href="../tools.html">Tools</a> / <span aria-current="page">Downloads</span></nav>
+<header class="hero">
+<p class="eyebrow">Simple Downloads Contract (<code>simple-downloads-v1</code>) · status: <code>no_release</code></p>
+<h1>Simple Downloads</h1>
+<p id="no-release-notice" class="noev" role="status"><strong>No Simple release is published yet</strong> — builds are in progress; see <a href="https://github.com/ormastes/simple/actions">https://github.com/ormastes/simple/actions</a>.</p>
+<p>Manifest SHA-256: <code>$ACTUAL_MANIFEST_SHA</code> (generated_at: <code>$_nr_date</code>)</p>
+</header>
+<section class="card" id="planned-targets">
+<h2>Planned targets</h2>
+<p>No download links are shown because no release assets exist. Targets, Windows x64 first:</p>
+<ul>
+<li><code>windows-x86_64</code> · abi=gnu (Windows x64)</li>
+<li><code>windows-x86_64-msvc</code> · abi=msvc (Windows x64, MSVC)</li>
+<li><code>linux-x86_64</code> · abi=gnu</li>
+<li><code>linux-aarch64</code> · abi=gnu</li>
+<li><code>darwin-arm64</code> · abi=macho</li>
+</ul>
+</section>
+<section class="card" id="install-when-published">
+<h2>Install once published</h2>
+<p>Developer SDK:</p>
+<code class="dl-cmd">spm simple install --profile=sdk</code>
+<p>For release candidates add <code>--channel=rc</code>:</p>
+<code class="dl-cmd">spm simple install --profile=sdk --channel=rc</code>
+<p>Windows MSVC: set the ABI first.</p>
+<code class="dl-cmd">set SIMPLE_WINDOWS_ABI=msvc&#10;spm simple install --profile=sdk --channel=rc</code>
+</section>
+EOF
+  cat "$SPLIT_HTML_FILE" >> "$TMP_DIR/index.html"
+  cat >> "$TMP_DIR/index.html" <<'EOF'
+<footer>Generated by <code>scripts/downloads_page.sh</code> from the no-release manifest. · <a href="../index.html">Capability dashboard</a></footer>
+</main></body></html>
+EOF
+  mv "$TMP_DIR/index.html" "$OUT_FILE"
+  echo "PASS: rendered $OUT_FILE (no_release state, manifest_sha256=$ACTUAL_MANIFEST_SHA)"
+  exit 0
+fi
+
+if ! awk -v INDEX_FILE="$INDEX_FILE" -v SPLIT_HTML_FILE="$SPLIT_HTML_FILE" -v STYLE_BASE_FILE="$STYLE_BASE_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
 function trim(s) {
   sub(/^[ \t\r]+/, "", s)
   sub(/[ \t\r]+$/, "", s)
@@ -457,32 +629,13 @@ END {
   print "<title>simply — Simple Downloads</title>" > OUT_HTML
   print "<link rel=\"stylesheet\" href=\"../glass.css\">" > OUT_HTML
   print "<style>" > OUT_HTML
-  print ".dl-summary { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }" > OUT_HTML
-  print ".dl-pill { padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.82rem; background: var(--proof-bg); border: 1px solid var(--card-border); }" > OUT_HTML
-  print ".dl-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: end; margin: 0.8rem 0; }" > OUT_HTML
-  print ".dl-control { display: flex; flex-direction: column; gap: 0.25rem; min-width: 12rem; flex: 1 1 12rem; }" > OUT_HTML
-  print ".dl-control label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }" > OUT_HTML
-  print ".dl-control select { padding: 0.45rem 0.6rem; border-radius: 0.5rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); font: inherit; }" > OUT_HTML
-  print ".dl-targets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }" > OUT_HTML
-  print ".dl-target-chip { font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 0.45rem; border: 1px solid var(--card-border); background: var(--proof-bg); color: var(--text); text-decoration: none; }" > OUT_HTML
-  print ".dl-rows { display: grid; gap: 1rem; margin-top: 0.8rem; }" > OUT_HTML
-  print ".dl-row, .dl-split-row { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--card-border); background: var(--proof-bg); }" > OUT_HTML
-  print ".dl-row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }" > OUT_HTML
-  print ".dl-row-head h3 { margin: 0; font-size: 1.05rem; }" > OUT_HTML
-  print ".dl-meta { margin: 0.4rem 0; display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 0.35rem 0.9rem; font-size: 0.88rem; }" > OUT_HTML
-  print ".dl-meta dt { color: var(--muted); font-weight: 600; }" > OUT_HTML
-  print ".dl-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }" > OUT_HTML
-  print ".dl-btn { display: inline-block; padding: 0.55rem 0.9rem; border-radius: 0.6rem; font-weight: 600; text-decoration: none; margin: 0.4rem 0.5rem 0.4rem 0; }" > OUT_HTML
+  while ((getline cssline < STYLE_BASE_FILE) > 0) {
+    print cssline > OUT_HTML
+  }
+  close(STYLE_BASE_FILE)
   if ((nsdk_qual + 0) > 0) {
     print ".dl-btn-sdk-qualified { background: var(--ok); color: #ffffff; border: 1px solid var(--ok); }" > OUT_HTML
-    print ".st-sdk-qualified { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }" > OUT_HTML
   }
-  print ".dl-btn-bootstrap { background: transparent; color: var(--accent); border: 1px solid var(--accent); }" > OUT_HTML
-  print ".st-bootstrap-ready { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }" > OUT_HTML
-  print ".st-withdrawn { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }" > OUT_HTML
-  print ".dl-cmd { display: block; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--card); border: 1px solid var(--card-border); font-family: ui-monospace, monospace; font-size: 0.84rem; margin: 0.4rem 0; }" > OUT_HTML
-  print ".dl-hidden { display: none; }" > OUT_HTML
-  print "@media (max-width: 40rem) { .dl-meta { grid-template-columns: minmax(0, 1fr); } }" > OUT_HTML
   print "</style></head><body class=\"detail\"><main>" > OUT_HTML
 
   print "<nav aria-label=\"Breadcrumb\"><a href=\"../index.html\">Simply</a> / <a href=\"../projects.html\">Projects</a> / <a href=\"../tools.html\">Tools</a> / <span aria-current=\"page\">Downloads</span></nav>" > OUT_HTML
@@ -675,62 +828,10 @@ END {
   print "</section>" > OUT_HTML
 
   # ---- Split ecosystem package channels ----
-  nsplit = 0
-  nsplit_rel = 0
-  while ((getline sline < SPLIT_FILE) > 0) {
-    sub(/\r$/, "", sline)
-    if (sline ~ /^[ \t]*$/ || sline ~ /^[ \t]*#/) continue
-    nf_s = split(sline, sa, "|")
-    if (nf_s != 8 || sa[1] == "" || sa[2] !~ /^https:\/\/github\.com\/ormastes\// || sa[3] != ("spm install " sa[1]) || sa[4] != "available" || (sa[5] != "available" && sa[5] != "pending_tag" && sa[5] != "pending_release_assets") || (sa[5] == "available" && (sa[6] == "" || sa[6] == "none")) || sa[7] != ("@ormastes/" sa[1]) || sa[8] != "pending_admission" || seen_sp[sa[1]]++) {
-      print "invalid split package catalog entry: " sline > "/dev/stderr"
-      exit 1
-    }
-    nsplit++
-    if (sa[5] == "available") nsplit_rel++
-    for (si = 1; si <= 8; si++) sp[nsplit, si] = sa[si]
+  while ((getline shtml < SPLIT_HTML_FILE) > 0) {
+    print shtml > OUT_HTML
   }
-  close(SPLIT_FILE)
-  if (nsplit < 1) {
-    print "split package catalog contains zero rows" > "/dev/stderr"
-    exit 1
-  }
-  print "<section class=\"card\" id=\"split-ecosystem-packages\">" > OUT_HTML
-  printf "<h2>Split Ecosystem Packages <span class=\"pct\">%d Git-source available · %d / %d releases published</span></h2>\n", nsplit, nsplit_rel, nsplit > OUT_HTML
-  print "<p>Split ecosystem projects live in canonical <code>ormastes/&lt;repo&gt;</code> repositories. Git source installation via <code>spm install &lt;name&gt;</code> is available today, published GitHub Releases (<code>.spk</code>/<code>.tar.gz</code>) link directly below, and <code>@ormastes/*</code> public registry installation awaits admission in <a href=\"https://github.com/ormastes/simple_registry\"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p>" > OUT_HTML
-  print "<div class=\"dl-rows\">" > OUT_HTML
-  for (si = 1; si <= nsplit; si++) {
-    sp_id = sp[si, 1]
-    sp_repo = sp[si, 2]
-    sp_cmd = sp[si, 3]
-    sp_bin = sp[si, 5]
-    sp_tag = sp[si, 6]
-    sp_reg = sp[si, 7]
-    if (sp_bin == "available") {
-      rel_url = sp_repo "/releases/tag/" sp_tag
-      bin_desc = "<a href=\"" safe_href(rel_url) "\"><code>" esc(sp_tag) "</code></a> (available via GitHub Releases &amp; <code>spm install</code>)"
-      badge_html = "<span class=\"st st-sdk-qualified\">Release available</span>"
-      dl_btn_html = "<p><a class=\"dl-btn dl-btn-bootstrap\" href=\"" safe_href(rel_url) "\">Download Release (" esc(sp_tag) ")</a></p>\n"
-    } else if (sp_bin == "pending_release_assets") {
-      bin_desc = "pending release assets (source tag <code>" esc(sp_tag) "</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
-      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
-      dl_btn_html = ""
-    } else {
-      bin_desc = "pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)"
-      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
-      dl_btn_html = ""
-    }
-    printf "<article class=\"dl-split-row\" id=\"split-%s\" data-profile=\"split-source\" data-state=\"%s\">\n", esc(sp_id), esc(sp_bin == "available" ? "release_available" : "available") > OUT_HTML
-    printf "<div class=\"dl-row-head\"><h3><a href=\"../projects/%s/\"><code>%s</code></a></h3>%s</div>\n", esc(sp_id), esc(sp_id), badge_html > OUT_HTML
-    if (dl_btn_html != "") printf "%s", dl_btn_html > OUT_HTML
-    printf "<p>Working install command:</p><code class=\"dl-cmd\">%s</code>\n", esc(sp_cmd) > OUT_HTML
-    print "<dl class=\"dl-meta\">" > OUT_HTML
-    printf "<dt>Canonical repository</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(sp_repo), esc(sp_repo) > OUT_HTML
-    print "<dt>Git source (<code>main</code>)</dt><dd>available today via <code>spm install</code></dd>" > OUT_HTML
-    printf "<dt>Binary release (<code>.spk</code>/<code>.tar.gz</code>)</dt><dd>%s</dd>\n", bin_desc > OUT_HTML
-    printf "<dt>Public registry (<code>%s</code>)</dt><dd>pending admission (<code>simple_registry</code> <code>public_install_enabled: false</code>)</dd>\n", esc(sp_reg) > OUT_HTML
-    print "</dl></article>" > OUT_HTML
-  }
-  print "</div></section>" > OUT_HTML
+  close(SPLIT_HTML_FILE)
 
   printf "<footer>Generated by <code>scripts/downloads_page.sh</code> from <code>%s</code> (generated_at: <code>%s</code>, manifest_sha256: <code>%s</code>). · <a href=\"../index.html\">Capability dashboard</a> · <a href=\"../tools.html\">Source tool inventory</a></footer>\n", esc(hdr["schema"]), esc(hdr["generated_at"]), esc(ACTUAL_SHA) > OUT_HTML
   print "<script>(function(){" > OUT_HTML
