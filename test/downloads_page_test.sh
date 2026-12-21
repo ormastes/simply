@@ -367,4 +367,167 @@ set -e
 test "$rc" -ne 0
 test ! -e "$TMP/win_msvc_msi_badsha.html"
 
-echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks)"
+# 12. Phase 3 + Phase 4 (release + debug) bootstrap SPKs coexist without collision
+cat > "$TMP/p3_p4.sdn" <<'EOF'
+schema: simple-downloads-v1
+release_tag: rc-1.0.0-rc.1
+version: 1.0.0-rc.1
+channel: rc
+source_revision: 0000000000000000000000000000000000000001
+release_status: bootstrap_only
+generated_at: 2026-12-21T00:00:00Z
+provenance: test
+rows:
+  - id: simple-bootstrap-linux-x86_64-gnu-release
+    product_id: simple-bootstrap
+    profile: bootstrap
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: 4
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-bootstrap-1.0.0-rc.1-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.1/simple-bootstrap-1.0.0-rc.1-linux-x86_64.spk
+    byte_length: 1000
+    sha256: 1111111111111111111111111111111111111111111111111111111111111111
+    runtime_abi: bootstrap-phase4
+    stdlib_id: core-1.0.0-rc.1
+    producer_digest: 1111111111111111111111111111111111111111111111111111111111111111
+    host_prerequisites: cc,ld
+    optional_tools_pin: none
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.1
+    cap_compiler: bin/simple
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+  - id: simple-bootstrap-linux-x86_64-gnu-debug
+    product_id: simple-bootstrap
+    profile: bootstrap
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: debug
+    phase: 4
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-bootstrap-1.0.0-rc.1-linux-x86_64-debug.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.1/simple-bootstrap-1.0.0-rc.1-linux-x86_64-debug.spk
+    byte_length: 2000
+    sha256: 2222222222222222222222222222222222222222222222222222222222222222
+    runtime_abi: bootstrap-phase4-debug
+    stdlib_id: core-1.0.0-rc.1
+    producer_digest: 2222222222222222222222222222222222222222222222222222222222222222
+    host_prerequisites: cc,ld
+    optional_tools_pin: none
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.1
+    cap_compiler: bin/simple
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+  - id: simple-bootstrap-phase3-linux-x86_64-gnu-release
+    product_id: simple-bootstrap-phase3
+    profile: bootstrap
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: 3
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.1/simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64.spk
+    byte_length: 3000
+    sha256: 3333333333333333333333333333333333333333333333333333333333333333
+    runtime_abi: bootstrap-phase3
+    stdlib_id: core-1.0.0-rc.1
+    producer_digest: 3333333333333333333333333333333333333333333333333333333333333333
+    host_prerequisites: cc,ld
+    optional_tools_pin: none
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.1
+    cap_compiler: bin/simple
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+  - id: simple-bootstrap-phase3-linux-x86_64-gnu-debug
+    product_id: simple-bootstrap-phase3
+    profile: bootstrap
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: debug
+    phase: 3
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64-debug.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.1/simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64-debug.spk
+    byte_length: 4000
+    sha256: 4444444444444444444444444444444444444444444444444444444444444444
+    runtime_abi: bootstrap-phase3-debug
+    stdlib_id: core-1.0.0-rc.1
+    producer_digest: 4444444444444444444444444444444444444444444444444444444444444444
+    host_prerequisites: cc,ld
+    optional_tools_pin: none
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.1
+    cap_compiler: bin/simple
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: lib/core
+    cap_build_runner: none
+    cap_test_runner: none
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+EOF
+make_matching_index "$TMP/p3_p4.sdn" "$TMP/p3_p4.index.sdn"
+sh "$GEN" --manifest "$TMP/p3_p4.sdn" --index "$TMP/p3_p4.index.sdn" --out "$TMP/p3_p4.html" >/dev/null
+grep -Fq 'simple-bootstrap-1.0.0-rc.1-linux-x86_64.spk' "$TMP/p3_p4.html"
+grep -Fq 'simple-bootstrap-1.0.0-rc.1-linux-x86_64-debug.spk' "$TMP/p3_p4.html"
+grep -Fq 'simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64.spk' "$TMP/p3_p4.html"
+grep -Fq 'simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64-debug.spk' "$TMP/p3_p4.html"
+python3 - "$ROOT/scripts/sync_downloads.sh" <<'PYEOF'
+import re, sys
+txt = open(sys.argv[1], encoding="utf-8").read()
+m = re.search(r"def is_release_asset_match.*?(?=\n\ndef )", txt, re.S)
+assert m, "is_release_asset_match not found"
+ns = {"re": re}
+exec(m.group(0), ns)
+fn = ns["is_release_asset_match"]
+assert fn("simple-bootstrap-1.0.0-rc.1-linux-x86_64.spk", "linux-x86_64", "bootstrap", "release")
+assert not fn("simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64.spk", "linux-x86_64", "bootstrap", "release")
+assert fn("simple-bootstrap-1.0.0-rc.1-linux-x86_64-debug.spk", "linux-x86_64", "bootstrap", "debug")
+assert not fn("simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64-debug.spk", "linux-x86_64", "bootstrap", "debug")
+assert fn("simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64.spk", "linux-x86_64", "bootstrap", "release", "phase3")
+assert fn("simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64-debug.spk", "linux-x86_64", "bootstrap", "debug", "phase3")
+assert not fn("simple-bootstrap-1.0.0-rc.1-linux-x86_64.spk", "linux-x86_64", "bootstrap", "release", "phase3")
+PYEOF
+
+echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + P3/P4 release+debug coexistence)"

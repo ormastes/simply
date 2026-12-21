@@ -181,11 +181,17 @@ def asset_sha256(tag, assets_by_name, name, fallback_map=None, plat=None):
     return None
 
 
-def is_release_asset_match(name, platform, kind, variant="release"):
+def is_release_asset_match(name, platform, kind, variant="release", phase_tag=None):
     if kind == "bootstrap":
+        if phase_tag:
+            infix = f"-{re.escape(phase_tag)}"
+            neg = ""
+        else:
+            infix = ""
+            neg = r"(?!.*-phase[1-4]-)"
         if variant == "debug":
-            return bool(re.fullmatch(rf"simple-bootstrap-.*-{re.escape(platform)}-debug\.spk", name))
-        return bool(re.fullmatch(rf"simple-bootstrap-.*-{re.escape(platform)}\.spk", name))
+            return bool(re.fullmatch(rf"simple-bootstrap-{neg}.*{infix}-{re.escape(platform)}-debug\.spk", name))
+        return bool(re.fullmatch(rf"simple-bootstrap-{neg}.*{infix}-{re.escape(platform)}\.spk", name))
     if kind == "tools":
         return bool(re.fullmatch(rf"simple-(?:tools|mcp|libs)-.*-{re.escape(platform)}\.(?:tar\.gz|spk)", name))
     return False
@@ -627,6 +633,50 @@ for plat, triple, abi, tier, prereqs in PLATFORM_MATRIX:
                 "cap_check_fmt_lint_doc": "none",
                 "cap_doctor": "none",
             })
+    for p3var in ("release", "debug"):
+        p3_asset = None
+        for name, meta in sorted(assets_by_name.items()):
+            if is_release_asset_match(name, plat, "bootstrap", p3var, phase_tag="phase3"):
+                p3_asset = (name, meta)
+                break
+        if p3_asset:
+            p3name, p3meta = p3_asset
+            p3digest = asset_sha256(tag, assets_by_name, p3name)
+            if p3digest and p3meta.get("size", 0) > 0:
+                rows.append({
+                    "id": f"simple-bootstrap-phase3-{plat}-{abi}-{p3var}",
+                    "product_id": "simple-bootstrap-phase3",
+                    "profile": "bootstrap",
+                    "platform": plat,
+                    "triple": triple,
+                    "abi": abi,
+                    "tier": tier,
+                    "variant": p3var,
+                    "phase": "3",
+                    "state": "qualified",
+                    "withdrawn_reason": "none",
+                    "superseded_by": "none",
+                    "asset_name": p3name,
+                    "asset_url": p3meta["browser_download_url"],
+                    "byte_length": int(p3meta["size"]),
+                    "sha256": p3digest,
+                    "runtime_abi": "bootstrap-phase3" if p3var == "release" else "bootstrap-phase3-debug",
+                    "stdlib_id": f"core-{version}",
+                    "producer_digest": p3digest,
+                    "host_prerequisites": prereqs,
+                    "optional_tools_pin": "none",
+                    "qualification_ref": f"https://github.com/{repo}/releases/tag/{tag}",
+                    "cap_compiler": "bin/simple",
+                    "cap_interpreter": "none",
+                    "cap_loader": "none",
+                    "cap_runtime_stdlib": "lib/core",
+                    "cap_build_runner": "none",
+                    "cap_test_runner": "none",
+                    "cap_spm": "none",
+                    "cap_scv_local": "none",
+                    "cap_check_fmt_lint_doc": "none",
+                    "cap_doctor": "none",
+                })
 
 # Append backend dynlibs from primary release (optional-tools profile)
 for name, meta in sorted(assets_by_name.items()):
