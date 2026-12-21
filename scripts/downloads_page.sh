@@ -388,6 +388,14 @@ END {
       if (st == "qualified") nboot_qual++
     } else if (prof == "optional-tools") {
       nopt++
+      if (st == "qualified" && prod == "simple-sdk-installer") {
+        ik = plat "|" abi "|" var
+        inst_url[ik] = row[r, "asset_url"]
+        inst_name[ik] = row[r, "asset_name"]
+        inst_sha[ik] = row[r, "sha256"]
+        inst_len[ik] = row[r, "byte_length"]
+        inst_seen[ik] = 1
+      }
     }
   }
 
@@ -521,10 +529,19 @@ END {
       qref = row[r, "qualification_ref"]
       printf "<article class=\"dl-row\" id=\"row-%s\" data-profile=\"sdk\" data-platform=\"%s\" data-abi=\"%s\" data-tier=\"%s\" data-state=\"%s\">\n", esc(row[r, "id"]), esc(plat), esc(abi), esc(tier), esc(st) > OUT_HTML
       printf "<div class=\"dl-row-head\"><h3><code>%s</code> · <code>abi=%s</code> · %s tier</h3>", esc(plat), esc(abi), esc(tier) > OUT_HTML
+      ik = plat "|" abi "|" row[r, "variant"]
       if (st == "qualified") {
         print "<span class=\"st st-sdk-qualified\">qualified Developer SDK</span></div>" > OUT_HTML
-        printf "<p><a class=\"dl-btn dl-btn-sdk-qualified\" href=\"%s\">Download Developer SDK (%s)</a></p>\n", safe_href(aurl), esc(aname) > OUT_HTML
+        if (inst_seen[ik]) {
+          printf "<p><a class=\"dl-btn dl-btn-sdk-qualified\" href=\"%s\">Download Developer SDK (%s)</a> <a class=\"dl-btn dl-btn-bootstrap\" href=\"%s\">Download Windows Installer (.msi)</a></p>\n", safe_href(aurl), esc(aname), safe_href(inst_url[ik]) > OUT_HTML
+        } else {
+          printf "<p><a class=\"dl-btn dl-btn-sdk-qualified\" href=\"%s\">Download Developer SDK (%s)</a></p>\n", safe_href(aurl), esc(aname) > OUT_HTML
+        }
         printf "<p>Pinned SPM install command (exact target and ABI):</p><code class=\"dl-cmd\">spm simple install --profile=sdk --channel=%s --tag=%s --platform=%s --abi=%s</code>\n", esc(hdr["channel"]), esc(hdr["release_tag"]), esc(plat), esc(abi) > OUT_HTML
+        if (plat == "windows-x86_64-msvc") {
+          print "<p>Windows MSVC setup (requires Visual Studio Build Tools (MSVC) and Windows SDK):</p>" > OUT_HTML
+          printf "<code class=\"dl-cmd\">call \"%%ProgramFiles(x86)%%\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\"&#10;certutil -hashfile %s SHA256&#10;simple doctor</code>\n", esc(aname) > OUT_HTML
+        }
       } else if (st == "withdrawn") {
         print "<span class=\"st st-withdrawn\">withdrawn</span></div>" > OUT_HTML
         printf "<p><strong>Withdrawn — do not install.</strong> Reason: <code>%s</code>. Superseded by: <code>%s</code>.</p>\n", esc(row[r, "withdrawn_reason"]), esc(row[r, "superseded_by"]) > OUT_HTML
@@ -541,6 +558,9 @@ END {
       printf "<dt>Phase &amp; runtime ABI</dt><dd>phase <code>%s</code> · runtime ABI <code>%s</code> · stdlib <code>%s</code></dd>\n", esc(row[r, "phase"]), esc(row[r, "runtime_abi"]), esc(row[r, "stdlib_id"]) > OUT_HTML
       printf "<dt>Asset &amp; byte size</dt><dd><code>%s</code> · %s</dd>\n", esc(aname), esc(human_bytes(row[r, "byte_length"])) > OUT_HTML
       printf "<dt>SHA-256</dt><dd><code>%s</code></dd>\n", esc(sha) > OUT_HTML
+      if (st == "qualified" && inst_seen[ik]) {
+        printf "<dt>Windows Installer (.msi)</dt><dd><a href=\"%s\"><code>%s</code></a> · %s · SHA-256: <code>%s</code></dd>\n", safe_href(inst_url[ik]), esc(inst_name[ik]), esc(human_bytes(inst_len[ik])), esc(inst_sha[ik]) > OUT_HTML
+      }
       printf "<dt>Host prerequisites</dt><dd><code>%s</code></dd>\n", esc(row[r, "host_prerequisites"]) > OUT_HTML
       if (qref ~ /^https:\/\//) {
         printf "<dt>Qualification ref</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(qref), esc(qref) > OUT_HTML
@@ -605,6 +625,9 @@ END {
       printf "<dt>Phase &amp; runtime ABI</dt><dd>phase <code>%s</code> · runtime ABI <code>%s</code> · stdlib <code>%s</code></dd>\n", esc(row[r, "phase"]), esc(row[r, "runtime_abi"]), esc(row[r, "stdlib_id"]) > OUT_HTML
       printf "<dt>Asset &amp; byte size</dt><dd><code>%s</code> · %s</dd>\n", esc(aname), esc(human_bytes(row[r, "byte_length"])) > OUT_HTML
       printf "<dt>SHA-256</dt><dd><code>%s</code></dd>\n", esc(sha) > OUT_HTML
+      if (st == "qualified" && inst_seen[ik]) {
+        printf "<dt>Windows Installer (.msi)</dt><dd><a href=\"%s\"><code>%s</code></a> · %s · SHA-256: <code>%s</code></dd>\n", safe_href(inst_url[ik]), esc(inst_name[ik]), esc(human_bytes(inst_len[ik])), esc(inst_sha[ik]) > OUT_HTML
+      }
       printf "<dt>Host prerequisites</dt><dd><code>%s</code></dd>\n", esc(row[r, "host_prerequisites"]) > OUT_HTML
       if (qref ~ /^https:\/\//) {
         printf "<dt>Qualification ref</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(qref), esc(qref) > OUT_HTML

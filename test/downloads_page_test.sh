@@ -229,4 +229,74 @@ grep -Fq 'href="https://github.com/ormastes/simple/releases/download/tools-1.0.0
 grep -Fq 'Download Release (v0.1.0)' "$TMP/opt_tools.html"
 grep -Fq 'Release available' "$TMP/opt_tools.html"
 
-echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links)"
+# 11. Qualified windows-x86_64-msvc SDK paired with companion Windows .msi installer
+awk '
+  /^receipts:$/ {
+    print "  - id: simple-sdk-installer-windows-x86_64-msvc-release"
+    print "    product_id: simple-sdk-installer"
+    print "    profile: optional-tools"
+    print "    platform: windows-x86_64-msvc"
+    print "    triple: x86_64-pc-windows-msvc"
+    print "    abi: msvc"
+    print "    tier: stable"
+    print "    variant: release"
+    print "    phase: none"
+    print "    state: qualified"
+    print "    withdrawn_reason: none"
+    print "    superseded_by: none"
+    print "    asset_name: simple-sdk-1.0.0-rc.78-windows-x86_64-msvc.msi"
+    print "    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.78/simple-sdk-1.0.0-rc.78-windows-x86_64-msvc.msi"
+    print "    byte_length: 340000123"
+    print "    sha256: 5555555555555555555555555555555555555555555555555555555555555555"
+    print "    runtime_abi: windows-msi-installer"
+    print "    stdlib_id: core-1.0.0-rc.78"
+    print "    producer_digest: 5555555555555555555555555555555555555555555555555555555555555555"
+    print "    host_prerequisites: msvc-build-tools,winsdk"
+    print "    optional_tools_pin: tools-1.0.0-rc.76.1"
+    print "    qualification_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.78"
+    print "    cap_compiler: none"
+    print "    cap_interpreter: none"
+    print "    cap_loader: none"
+    print "    cap_runtime_stdlib: none"
+    print "    cap_build_runner: none"
+    print "    cap_test_runner: none"
+    print "    cap_spm: none"
+    print "    cap_scv_local: none"
+    print "    cap_check_fmt_lint_doc: none"
+    print "    cap_doctor: none"
+  }
+  { print }
+' "$FIX/two_windows_abis.sdn" > "$TMP/win_msvc_msi.sdn"
+make_matching_index "$TMP/win_msvc_msi.sdn" "$TMP/win_msvc_msi.index.sdn"
+msi_html="$TMP/win_msvc_msi.html"
+sh "$GEN" --manifest "$TMP/win_msvc_msi.sdn" --index "$TMP/win_msvc_msi.index.sdn" --out "$msi_html" >/dev/null
+grep -Fq 'dl-btn-sdk-qualified' "$msi_html"
+grep -Fq 'Download Windows Installer (.msi)' "$msi_html"
+grep -Fq 'href="https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.78/simple-sdk-1.0.0-rc.78-windows-x86_64-msvc.msi"' "$msi_html"
+grep -Fq '5555555555555555555555555555555555555555555555555555555555555555' "$msi_html"
+grep -Fq 'spm simple install --profile=sdk --channel=rc --tag=sdk-1.0.0-rc.78 --platform=windows-x86_64-msvc --abi=msvc' "$msi_html"
+grep -Fq 'vcvars64.bat' "$msi_html"
+grep -Fq 'certutil -hashfile simple-sdk-1.0.0-rc.78-windows-x86_64-msvc.spk SHA256' "$msi_html"
+grep -Fq 'simple doctor' "$msi_html"
+
+# Negative: tampered .msi asset_url origin rejected
+sed 's|https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.78/simple-sdk-1.0.0-rc.78-windows-x86_64-msvc.msi|https://example.invalid/evil.msi|' "$TMP/win_msvc_msi.sdn" > "$TMP/win_msvc_msi_badurl.sdn"
+make_matching_index "$TMP/win_msvc_msi_badurl.sdn" "$TMP/win_msvc_msi_badurl.index.sdn"
+set +e
+sh "$GEN" --manifest "$TMP/win_msvc_msi_badurl.sdn" --index "$TMP/win_msvc_msi_badurl.index.sdn" --out "$TMP/win_msvc_msi_badurl.html" >/dev/null 2>&1
+rc=$?
+set -e
+test "$rc" -ne 0
+test ! -e "$TMP/win_msvc_msi_badurl.html"
+
+# Negative: bad .msi sha256 rejected
+sed 's/5555555555555555555555555555555555555555555555555555555555555555/not-a-sha256/' "$TMP/win_msvc_msi.sdn" > "$TMP/win_msvc_msi_badsha.sdn"
+make_matching_index "$TMP/win_msvc_msi_badsha.sdn" "$TMP/win_msvc_msi_badsha.index.sdn"
+set +e
+sh "$GEN" --manifest "$TMP/win_msvc_msi_badsha.sdn" --index "$TMP/win_msvc_msi_badsha.index.sdn" --out "$TMP/win_msvc_msi_badsha.html" >/dev/null 2>&1
+rc=$?
+set -e
+test "$rc" -ne 0
+test ! -e "$TMP/win_msvc_msi_badsha.html"
+
+echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks)"

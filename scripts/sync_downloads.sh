@@ -329,9 +329,9 @@ for cand in ("simple-downloads-v1.sdn", "platform-wide-rc-manifest.sdn", "phase-
 
 if use_direct_sdk_manifest:
     manifest_bytes = (tmp_dir / "dl" / "simple-downloads-v1.sdn").read_bytes()
-    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
     # Build matching index directly from manifest text
     mtext = manifest_bytes.decode("utf-8")
+    hdr = {}
     rows = []
     cur = None
     sec = "hdr"
@@ -348,7 +348,11 @@ if use_direct_sdk_manifest:
                 cur = None
             sec = "receipts"
             continue
-        if sec == "rows":
+        if sec == "hdr":
+            if ":" in line:
+                k, v = line.split(":", 1)
+                hdr[k.strip()] = v.strip()
+        elif sec == "rows":
             if line.startswith("  - "):
                 if cur:
                     rows.append(cur)
@@ -361,13 +365,111 @@ if use_direct_sdk_manifest:
                 cur[k.strip()] = v.strip()
     if cur:
         rows.append(cur)
+
+    # Prefer manifest header fields so index header strictly matches manifest
+    idx_channel = hdr.get("channel") or channel
+    idx_tag = hdr.get("release_tag") or tag
+    idx_version = hdr.get("version") or version
+    idx_source_rev = hdr.get("source_revision") or source_rev
+    idx_generated_at = hdr.get("generated_at") or generated_at
+
+    # Attach verified Windows MSI installer assets for qualified Windows SDK rows
+    qualified_win_sdk = {
+        r["platform"]: r
+        for r in rows
+        if r.get("profile") == "sdk"
+        and r.get("state") == "qualified"
+        and r.get("variant", "release") == "release"
+        and r.get("platform") in ("windows-x86_64-msvc", "windows-x86_64")
+    }
+    seen_ids = {r.get("id", "") for r in rows}
+    extra_msi_rows = []
+    for name, meta in sorted(assets_by_name.items()):
+        if name.endswith(".sha256"):
+            continue
+        m_sdk = re.fullmatch(r"simple-sdk-.*-(windows-x86_64-msvc|windows-x86_64)\.msi", name)
+        m_spm = re.fullmatch(r"simple-spm-.*-(windows-x86_64-msvc|windows-x86_64)\.msi", name)
+        if m_sdk:
+            plat = m_sdk.group(1)
+            prod = "simple-sdk-installer"
+        elif m_spm:
+            plat = m_spm.group(1)
+            prod = "simple-spm-installer"
+        else:
+            continue
+        sdk_row = qualified_win_sdk.get(plat)
+        if not sdk_row:
+            continue
+        abi = sdk_row.get("abi") or ("msvc" if plat == "windows-x86_64-msvc" else "gnu")
+        rid = f"{prod}-{plat}-{abi}-release"
+        if rid in seen_ids:
+            continue
+        digest = asset_sha256(tag, assets_by_name, name)
+        size = int(meta.get("size") or 0)
+        if not digest or size <= 0:
+            continue
+        seen_ids.add(rid)
+        msi_row = {
+            "id": rid,
+            "product_id": prod,
+            "profile": "optional-tools",
+            "platform": plat,
+            "triple": sdk_row.get("triple") or ("x86_64-pc-windows-msvc" if plat == "windows-x86_64-msvc" else "x86_64-pc-windows-gnu"),
+            "abi": abi,
+            "tier": sdk_row.get("tier") or "stable",
+            "variant": "release",
+            "phase": "none",
+            "state": "qualified",
+            "withdrawn_reason": "none",
+            "superseded_by": "none",
+            "asset_name": name,
+            "asset_url": meta["browser_download_url"],
+            "byte_length": str(size),
+            "sha256": digest,
+            "runtime_abi": "windows-msi-installer",
+            "stdlib_id": sdk_row.get("stdlib_id") or f"core-{idx_version}",
+            "producer_digest": digest,
+            "host_prerequisites": sdk_row.get("host_prerequisites") or ("msvc-build-tools,winsdk" if plat == "windows-x86_64-msvc" else "mingw-w64"),
+            "optional_tools_pin": sdk_row.get("optional_tools_pin") or "none",
+            "qualification_ref": f"https://github.com/{repo}/releases/tag/{tag}",
+            "cap_compiler": "none",
+            "cap_interpreter": "none",
+            "cap_loader": "none",
+            "cap_runtime_stdlib": "none",
+            "cap_build_runner": "none",
+            "cap_test_runner": "none",
+            "cap_spm": "bin/spm.exe" if prod == "simple-spm-installer" else "none",
+            "cap_scv_local": "none",
+            "cap_check_fmt_lint_doc": "none",
+            "cap_doctor": "none",
+        }
+        rows.append(msi_row)
+        extra_msi_rows.append(msi_row)
+
+    if extra_msi_rows:
+        block_lines = []
+        for er in extra_msi_rows:
+            first = True
+            for k, v in er.items():
+                prefix = "  - " if first else "    "
+                block_lines.append(f"{prefix}{k}: {v}")
+                first = False
+        raw_lines = [ln.rstrip("\r") for ln in mtext.splitlines()]
+        try:
+            rcp_idx = raw_lines.index("receipts:")
+            merged_lines = raw_lines[:rcp_idx] + block_lines + raw_lines[rcp_idx:]
+        except ValueError:
+            merged_lines = raw_lines + block_lines
+        manifest_bytes = ("\n".join(merged_lines) + "\n").encode("utf-8")
+
+    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
     idx_lines = [
         "schema: simple-downloads-index-v1",
-        f"channel: {channel}",
-        f"release_tag: {tag}",
-        f"version: {version}",
-        f"source_revision: {source_rev}",
-        f"generated_at: {generated_at}",
+        f"channel: {idx_channel}",
+        f"release_tag: {idx_tag}",
+        f"version: {idx_version}",
+        f"source_revision: {idx_source_rev}",
+        f"generated_at: {idx_generated_at}",
         f"manifest_asset: {manifest_asset_name}",
         f"manifest_url: {manifest_url}",
         f"manifest_sha256: {manifest_sha}",
@@ -384,9 +486,11 @@ if use_direct_sdk_manifest:
             f"    asset_name: {r['asset_name']}",
             f"    asset_url: {r['asset_url']}",
         ]
+    manifest_out.parent.mkdir(parents=True, exist_ok=True)
     manifest_out.write_bytes(manifest_bytes)
+    index_out.parent.mkdir(parents=True, exist_ok=True)
     index_out.write_text("\n".join(idx_lines) + "\n", encoding="utf-8")
-    print(f"PASS: synced direct SDK manifest from {tag} (manifest_sha256={manifest_sha})")
+    print(f"PASS: synced direct SDK manifest from {tag} (msi_rows={len(extra_msi_rows)}, manifest_sha256={manifest_sha})")
     sys.exit(0)
 
 # Build simple-downloads-v1 manifest from bootstrap RC (release + debug) + optional tools releases
