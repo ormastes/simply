@@ -181,8 +181,10 @@ def asset_sha256(tag, assets_by_name, name, fallback_map=None, plat=None):
     return None
 
 
-def is_release_asset_match(name, platform, kind):
+def is_release_asset_match(name, platform, kind, variant="release"):
     if kind == "bootstrap":
+        if variant == "debug":
+            return bool(re.fullmatch(rf"simple-bootstrap-.*-{re.escape(platform)}-debug\.spk", name))
         return bool(re.fullmatch(rf"simple-bootstrap-.*-{re.escape(platform)}\.spk", name))
     if kind == "tools":
         return bool(re.fullmatch(rf"simple-(?:tools|mcp|libs)-.*-{re.escape(platform)}\.(?:tar\.gz|spk)", name))
@@ -387,12 +389,12 @@ if use_direct_sdk_manifest:
     print(f"PASS: synced direct SDK manifest from {tag} (manifest_sha256={manifest_sha})")
     sys.exit(0)
 
-# Build simple-downloads-v1 manifest from bootstrap RC + optional tools releases
+# Build simple-downloads-v1 manifest from bootstrap RC (release + debug) + optional tools releases
 rows = []
 for plat, triple, abi, tier, prereqs in PLATFORM_MATRIX:
     matched_asset = None
     for name, meta in sorted(assets_by_name.items()):
-        if is_release_asset_match(name, plat, "bootstrap"):
+        if is_release_asset_match(name, plat, "bootstrap", "release"):
             matched_asset = (name, meta)
             break
     if matched_asset:
@@ -471,6 +473,50 @@ for plat, triple, abi, tier, prereqs in PLATFORM_MATRIX:
             "cap_check_fmt_lint_doc": "none",
             "cap_doctor": "none",
         })
+    dbg_asset = None
+    for name, meta in sorted(assets_by_name.items()):
+        if is_release_asset_match(name, plat, "bootstrap", "debug"):
+            dbg_asset = (name, meta)
+            break
+    if dbg_asset:
+        dname, dmeta = dbg_asset
+        ddigest = asset_sha256(tag, assets_by_name, dname)
+        if ddigest and dmeta.get("size", 0) > 0:
+            dphase = str(phases_map.get(plat, 4))
+            rows.append({
+                "id": f"simple-bootstrap-{plat}-{abi}-debug",
+                "product_id": "simple-bootstrap",
+                "profile": "bootstrap",
+                "platform": plat,
+                "triple": triple,
+                "abi": abi,
+                "tier": tier,
+                "variant": "debug",
+                "phase": dphase,
+                "state": "qualified",
+                "withdrawn_reason": "none",
+                "superseded_by": "none",
+                "asset_name": dname,
+                "asset_url": dmeta["browser_download_url"],
+                "byte_length": int(dmeta["size"]),
+                "sha256": ddigest,
+                "runtime_abi": f"bootstrap-phase{dphase}-debug",
+                "stdlib_id": f"core-{version}",
+                "producer_digest": ddigest,
+                "host_prerequisites": prereqs,
+                "optional_tools_pin": "none",
+                "qualification_ref": f"https://github.com/{repo}/releases/tag/{tag}",
+                "cap_compiler": "bin/simple",
+                "cap_interpreter": "none",
+                "cap_loader": "none",
+                "cap_runtime_stdlib": "lib/core",
+                "cap_build_runner": "none",
+                "cap_test_runner": "none",
+                "cap_spm": "none",
+                "cap_scv_local": "none",
+                "cap_check_fmt_lint_doc": "none",
+                "cap_doctor": "none",
+            })
 
 # Append backend dynlibs from primary release (optional-tools profile)
 for name, meta in sorted(assets_by_name.items()):
