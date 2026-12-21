@@ -65,9 +65,10 @@ make_matching_index() {
   ' "$_mmi_manifest" > "$_mmi_out"
 }
 
-# 1. Production baseline data/downloads_manifest.sdn + data/downloads_index.sdn (structural checks)
+# 1. Baseline structural checks (bootstrap_only fixture; production data may be the no-release state, see case 11)
+make_matching_index "$FIX/bootstrap_only.sdn" "$TMP/baseline.index.sdn"
 baseline_html="$TMP/baseline.html"
-sh "$GEN" --manifest "$ROOT/data/downloads_manifest.sdn" --index "$ROOT/data/downloads_index.sdn" --out "$baseline_html" >/dev/null
+sh "$GEN" --manifest "$FIX/bootstrap_only.sdn" --index "$TMP/baseline.index.sdn" --out "$baseline_html" >/dev/null
 grep -Fq 'href="../glass.css"' "$baseline_html"
 grep -Fq '<a href="../index.html">Simply</a> / <a href="../projects.html">Projects</a> / <a href="../tools.html">Tools</a> / <span aria-current="page">Downloads</span>' "$baseline_html"
 grep -Fq 'Qualified Developer SDK rows:' "$baseline_html"
@@ -367,4 +368,24 @@ set -e
 test "$rc" -ne 0
 test ! -e "$TMP/win_msvc_msi_badsha.html"
 
-echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks)"
+# 11. no-release state (production data after sync): notice, install commands, no asset links
+nr_html="$TMP/no_release.html"
+sh "$GEN" --manifest "$ROOT/data/downloads_manifest.sdn" --index "$ROOT/data/downloads_index.sdn" --out "$nr_html" >/dev/null
+grep -Fq 'No Simple release is published yet' "$nr_html"
+grep -Fq 'https://github.com/ormastes/simple/actions' "$nr_html"
+grep -Fq 'spm simple install --profile=sdk' "$nr_html"
+grep -Fq -- '--channel=rc' "$nr_html"
+grep -Fq 'set SIMPLE_WINDOWS_ABI=msvc' "$nr_html"
+! grep -Fq 'releases/download' "$nr_html"
+# Windows x64 is listed before every other target
+test "$(grep -n -o 'windows-x86_64</code>\|linux-x86_64</code>' "$nr_html" | head -1 | cut -d: -f2)" = 'windows-x86_64</code>'
+# Negative: no_release manifest that still declares rows is rejected
+sed 's/^rows:$/rows:\n  - id: x/' "$ROOT/data/downloads_manifest.sdn" > "$TMP/nr_rows.sdn"
+make_matching_index "$TMP/nr_rows.sdn" "$TMP/nr_rows.index.sdn"
+set +e
+sh "$GEN" --manifest "$TMP/nr_rows.sdn" --index "$TMP/nr_rows.index.sdn" --out "$TMP/nr_rows.html" >/dev/null 2>&1
+rc=$?
+set -e
+test "$rc" -ne 0
+
+echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + no-release state)"

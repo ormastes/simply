@@ -5,8 +5,10 @@
 #   - data/downloads_index.sdn
 #   - data/split_packages.sdn
 #
-# Fails non-zero without clobbering existing files if no ormastes/simple
-# release exists yet.
+# When ormastes/simple has no usable release (none published, or none carrying
+# a downloads manifest), the data is reset to the explicit "no_release" state
+# (release_tag: none, zero rows) so stale rows never point at assets that 404.
+# If the release list itself cannot be fetched, existing files are kept.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
@@ -248,6 +250,45 @@ def sync_split_packages():
     print(f"PASS: synced split_packages.sdn ({updated} with published release assets)")
 
 
+def write_no_release(reason):
+    """Reset manifest/index to the explicit no-published-release state."""
+    if manifest_out.is_file() and "release_status: no_release" in manifest_out.read_text(encoding="utf-8"):
+        print(f"sync_downloads: {reason}; already in no_release state")
+        sys.exit(0)
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    m_lines = [
+        "schema: simple-downloads-v1",
+        "release_tag: none",
+        "version: none",
+        "channel: rc",
+        "source_revision: " + "0" * 40,
+        "release_status: no_release",
+        f"generated_at: {now}",
+        "provenance: none",
+        "rows:",
+    ]
+    mbytes = ("\n".join(m_lines) + "\n").encode("utf-8")
+    msha = hashlib.sha256(mbytes).hexdigest()
+    i_lines = [
+        "schema: simple-downloads-index-v1",
+        "channel: rc",
+        "release_tag: none",
+        "version: none",
+        "source_revision: " + "0" * 40,
+        f"generated_at: {now}",
+        "manifest_asset: none",
+        "manifest_url: none",
+        f"manifest_sha256: {msha}",
+        "entries:",
+    ]
+    manifest_out.parent.mkdir(parents=True, exist_ok=True)
+    manifest_out.write_bytes(mbytes)
+    index_out.parent.mkdir(parents=True, exist_ok=True)
+    index_out.write_text("\n".join(i_lines) + "\n", encoding="utf-8")
+    print(f"sync_downloads: {reason}; reset downloads data to no_release state")
+    sys.exit(0)
+
+
 # 1. Always try syncing split packages first (independent of ormastes/simple releases)
 sync_split_packages()
 
@@ -260,8 +301,7 @@ except Exception as exc:
 
 pub_rels = [r for r in all_rels if not r.get("draft")]
 if not pub_rels:
-    print(f"sync_downloads: no non-draft releases published in {repo} yet; keeping existing downloads manifest", file=sys.stderr)
-    sys.exit(1)
+    write_no_release(f"no non-draft releases published in {repo}")
 
 sdk_rels = sorted([r for r in pub_rels if r.get("tag_name", "").startswith("sdk-")], key=tag_sort_key, reverse=True)
 rc_rels = sorted(
@@ -298,8 +338,7 @@ if primary_rel is None:
             break
 
 if primary_rel is None:
-    print(f"sync_downloads: no qualified sdk-* or Linux rc-*/compiler-v* release found in {repo}", file=sys.stderr)
-    sys.exit(1)
+    write_no_release(f"no qualified sdk-* or Linux rc-*/compiler-v* release found in {repo}")
 
 tag = primary_rel["tag_name"]
 version = parse_version_from_tag(tag)
