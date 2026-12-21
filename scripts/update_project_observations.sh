@@ -33,12 +33,21 @@ EOF
   [ "$live_branch" = "$branch" ] || { echo "FAIL: default branch drift for $id: $live_branch" >&2; exit 1; }
   commit=$(gh api "repos/$slug/commits/$branch" --jq .sha)
   printf '%s' "$commit" | grep -Eq '^[0-9a-f]{40}$' || { echo "FAIL: invalid live commit for $id" >&2; exit 1; }
+  tag_out=none
   tag_commit=none
   if [ "$tag" != none ]; then
-    tag_commit=$(gh api "repos/$slug/commits/$tag" --jq .sha)
-    printf '%s' "$tag_commit" | grep -Eq '^[0-9a-f]{40}$' || { echo "FAIL: invalid tag commit for $id" >&2; exit 1; }
+    if tag_res=$(gh api "repos/$slug/commits/$tag" --jq .sha 2>&1); then
+      printf '%s' "$tag_res" | grep -Eq '^[0-9a-f]{40}$' || { echo "FAIL: invalid tag commit for $id" >&2; exit 1; }
+      tag_out=$tag
+      tag_commit=$tag_res
+    elif printf '%s' "$tag_res" | grep -Eq 'HTTP (404|422)'; then
+      echo "WARN: tag '$tag' no longer resolves on $slug; recording tag=none (live $branch commit $commit)" >&2
+    else
+      echo "FAIL: could not resolve tag '$tag' for $id: $tag_res" >&2
+      exit 1
+    fi
   fi
-  printf '%s|%s|%s|%s|%s|public|%s\n' "$id" "$branch" "$commit" "$tag" "$tag_commit" "$observed_at" >> "$tmp/observations"
+  printf '%s|%s|%s|%s|%s|public|%s\n' "$id" "$branch" "$commit" "$tag_out" "$tag_commit" "$observed_at" >> "$tmp/observations"
 done < "$catalog"
 mv "$tmp/observations" "$current"
 echo "PASS: refreshed project observations at $observed_at"

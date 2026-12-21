@@ -104,7 +104,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ormastes/simple
-          ref: v1.0.1-beta.1
+          # Pin exact commit from data/simple_release.sdn; tag v1.0.1-beta.1 is currently absent upstream.
+          ref: 62eada434c050cb688598bef1ab4f5a25b5cb404
           path: simple-beta
       - name: Prove portable project-proof behavior
         working-directory: simply
