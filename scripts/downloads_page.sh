@@ -143,12 +143,90 @@ fi
 
 ACTUAL_MANIFEST_SHA=$(sha256_file "$MANIFEST_FILE") || fail_with_retention "could not compute manifest sha256"
 
+# ---- Validate & render split ecosystem package channels (shared by all states) ----
+SPLIT_HTML_FILE="$TMP_DIR/split.html"
+if ! awk -v OUT_HTML="$SPLIT_HTML_FILE" '
+function esc(s) {
+  gsub(/&/, "\\&amp;", s)
+  gsub(/</, "\\&lt;", s)
+  gsub(/>/, "\\&gt;", s)
+  gsub(/"/, "\\&quot;", s)
+  return s
+}
+function safe_href(u) {
+  if (u ~ /^https:\/\//) return esc(u)
+  return "#"
+}
+BEGIN { nsplit = 0; nsplit_rel = 0 }
+{
+  sub(/\r$/, "")
+  if ($0 ~ /^[ \t]*$/ || $0 ~ /^[ \t]*#/) next
+  nf_s = split($0, sa, "|")
+  if (nf_s != 8 || sa[1] == "" || sa[2] !~ /^https:\/\/github\.com\/ormastes\// || sa[3] != ("spm install " sa[1]) || sa[4] != "available" || (sa[5] != "available" && sa[5] != "pending_tag" && sa[5] != "pending_release_assets") || (sa[5] == "available" && (sa[6] == "" || sa[6] == "none")) || sa[7] != ("@ormastes/" sa[1]) || sa[8] != "pending_admission" || seen_sp[sa[1]]++) {
+    print "invalid split package catalog entry: " $0 > "/dev/stderr"
+    exit 1
+  }
+  nsplit++
+  if (sa[5] == "available") nsplit_rel++
+  for (si = 1; si <= 8; si++) sp[nsplit, si] = sa[si]
+}
+END {
+  if (nsplit < 1) {
+    print "split package catalog contains zero rows" > "/dev/stderr"
+    exit 1
+  }
+  print "<section class=\"card\" id=\"split-ecosystem-packages\">" > OUT_HTML
+  printf "<h2>Split Ecosystem Packages <span class=\"pct\">%d Git-source available · %d / %d releases published</span></h2>\n", nsplit, nsplit_rel, nsplit > OUT_HTML
+  print "<p>Split ecosystem projects live in canonical <code>ormastes/&lt;repo&gt;</code> repositories. Git source installation via <code>spm install &lt;name&gt;</code> is available today, published GitHub Releases (<code>.spk</code>/<code>.tar.gz</code>) link directly below, and <code>@ormastes/*</code> public registry installation awaits admission in <a href=\"https://github.com/ormastes/simple_registry\"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p>" > OUT_HTML
+  print "<div class=\"dl-rows\">" > OUT_HTML
+  for (si = 1; si <= nsplit; si++) {
+    sp_id = sp[si, 1]
+    sp_repo = sp[si, 2]
+    sp_cmd = sp[si, 3]
+    sp_bin = sp[si, 5]
+    sp_tag = sp[si, 6]
+    sp_reg = sp[si, 7]
+    if (sp_bin == "available") {
+      rel_url = sp_repo "/releases/tag/" sp_tag
+      bin_desc = "<a href=\"" safe_href(rel_url) "\"><code>" esc(sp_tag) "</code></a> (available via GitHub Releases &amp; <code>spm install</code>)"
+      badge_html = "<span class=\"st st-sdk-qualified\">Release available</span>"
+      dl_btn_html = "<p><a class=\"dl-btn dl-btn-bootstrap\" href=\"" safe_href(rel_url) "\">Download Release (" esc(sp_tag) ")</a></p>\n"
+    } else if (sp_bin == "pending_release_assets") {
+      bin_desc = "pending release assets (source tag <code>" esc(sp_tag) "</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
+      dl_btn_html = ""
+    } else {
+      bin_desc = "pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
+      dl_btn_html = ""
+    }
+    printf "<article class=\"dl-split-row\" id=\"split-%s\" data-profile=\"split-source\" data-state=\"%s\">\n", esc(sp_id), esc(sp_bin == "available" ? "release_available" : "available") > OUT_HTML
+    printf "<div class=\"dl-row-head\"><h3><a href=\"../projects/%s/\"><code>%s</code></a></h3>%s</div>\n", esc(sp_id), esc(sp_id), badge_html > OUT_HTML
+    if (dl_btn_html != "") printf "%s", dl_btn_html > OUT_HTML
+    printf "<p>Working install command:</p><code class=\"dl-cmd\">%s</code>\n", esc(sp_cmd) > OUT_HTML
+    print "<dl class=\"dl-meta\">" > OUT_HTML
+    printf "<dt>Canonical repository</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(sp_repo), esc(sp_repo) > OUT_HTML
+    print "<dt>Git source (<code>main</code>)</dt><dd>available today via <code>spm install</code></dd>" > OUT_HTML
+    printf "<dt>Binary release (<code>.spk</code>/<code>.tar.gz</code>)</dt><dd>%s</dd>\n", bin_desc > OUT_HTML
+    printf "<dt>Public registry (<code>%s</code>)</dt><dd>pending admission (<code>simple_registry</code> <code>public_install_enabled: false</code>)</dd>\n", esc(sp_reg) > OUT_HTML
+    print "</dl></article>" > OUT_HTML
+  }
+  print "</div></section>" > OUT_HTML
+  close(OUT_HTML)
+}
+' "$SPLIT_PACKAGES_FILE" 2>"$TMP_DIR/split_err.log"; then
+  _serr=$(cat "$TMP_DIR/split_err.log" 2>/dev/null || true)
+  [ -n "$_serr" ] || _serr="split package catalog validation failed"
+  fail_with_retention "$_serr"
+fi
+
 # ---- Explicit "no published release" state ----
 # sync_downloads.sh writes release_status: no_release / release_tag: none with
 # zero rows when ormastes/simple has no usable release. Render a notice with
 # install instructions instead of download links (none exist).
 if grep -q '^release_status:[[:space:]]*no_release[[:space:]]*$' "$MANIFEST_FILE"; then
   _nr_get() { sed -n "s/^$2:[[:space:]]*\\(.*[^[:space:]]\\)[[:space:]]*\$/\\1/p" "$1" | head -1 | tr -d '\r'; }
+  _nr_esc() { printf '%s' "$1" | awk '{ gsub(/&/, "\\&amp;"); gsub(/</, "\\&lt;"); gsub(/>/, "\\&gt;"); gsub(/"/, "\\&quot;"); printf "%s", $0 }'; }
   [ "$(_nr_get "$MANIFEST_FILE" schema)" = "simple-downloads-v1" ] || fail_with_retention "invalid manifest schema in no_release manifest"
   [ "$(_nr_get "$MANIFEST_FILE" release_tag)" = "none" ] || fail_with_retention "no_release manifest must have release_tag: none"
   if grep -q '^  - ' "$MANIFEST_FILE"; then fail_with_retention "no_release manifest must not declare rows"; fi
@@ -156,7 +234,7 @@ if grep -q '^release_status:[[:space:]]*no_release[[:space:]]*$' "$MANIFEST_FILE
   [ "$(_nr_get "$INDEX_FILE" manifest_sha256)" = "$ACTUAL_MANIFEST_SHA" ] || fail_with_retention "stale or tampered index manifest_sha256"
   [ "$(_nr_get "$INDEX_FILE" release_tag)" = "none" ] || fail_with_retention "index release_tag mismatch against manifest"
   if grep -q '^  - ' "$INDEX_FILE"; then fail_with_retention "no_release index must not declare entries"; fi
-  _nr_date=$(_nr_get "$MANIFEST_FILE" generated_at)
+  _nr_date=$(_nr_esc "$(_nr_get "$MANIFEST_FILE" generated_at)")
   mkdir -p "$(dirname -- "$OUT_FILE")"
   cat > "$TMP_DIR/index.html" <<EOF
 <!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -194,6 +272,9 @@ if grep -q '^release_status:[[:space:]]*no_release[[:space:]]*$' "$MANIFEST_FILE
 <p>Windows MSVC: set the ABI first.</p>
 <code class="dl-cmd">set SIMPLE_WINDOWS_ABI=msvc&#10;spm simple install --profile=sdk --channel=rc</code>
 </section>
+EOF
+  cat "$SPLIT_HTML_FILE" >> "$TMP_DIR/index.html"
+  cat >> "$TMP_DIR/index.html" <<'EOF'
 <footer>Generated by <code>scripts/downloads_page.sh</code> from the no-release manifest. · <a href="../index.html">Capability dashboard</a></footer>
 </main></body></html>
 EOF
@@ -202,7 +283,7 @@ EOF
   exit 0
 fi
 
-if ! awk -v INDEX_FILE="$INDEX_FILE" -v SPLIT_FILE="$SPLIT_PACKAGES_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
+if ! awk -v INDEX_FILE="$INDEX_FILE" -v SPLIT_HTML_FILE="$SPLIT_HTML_FILE" -v ACTUAL_SHA="$ACTUAL_MANIFEST_SHA" -v OUT_HTML="$TMP_DIR/index.html" '
 function trim(s) {
   sub(/^[ \t\r]+/, "", s)
   sub(/[ \t\r]+$/, "", s)
@@ -734,62 +815,10 @@ END {
   print "</section>" > OUT_HTML
 
   # ---- Split ecosystem package channels ----
-  nsplit = 0
-  nsplit_rel = 0
-  while ((getline sline < SPLIT_FILE) > 0) {
-    sub(/\r$/, "", sline)
-    if (sline ~ /^[ \t]*$/ || sline ~ /^[ \t]*#/) continue
-    nf_s = split(sline, sa, "|")
-    if (nf_s != 8 || sa[1] == "" || sa[2] !~ /^https:\/\/github\.com\/ormastes\// || sa[3] != ("spm install " sa[1]) || sa[4] != "available" || (sa[5] != "available" && sa[5] != "pending_tag" && sa[5] != "pending_release_assets") || (sa[5] == "available" && (sa[6] == "" || sa[6] == "none")) || sa[7] != ("@ormastes/" sa[1]) || sa[8] != "pending_admission" || seen_sp[sa[1]]++) {
-      print "invalid split package catalog entry: " sline > "/dev/stderr"
-      exit 1
-    }
-    nsplit++
-    if (sa[5] == "available") nsplit_rel++
-    for (si = 1; si <= 8; si++) sp[nsplit, si] = sa[si]
+  while ((getline shtml < SPLIT_HTML_FILE) > 0) {
+    print shtml > OUT_HTML
   }
-  close(SPLIT_FILE)
-  if (nsplit < 1) {
-    print "split package catalog contains zero rows" > "/dev/stderr"
-    exit 1
-  }
-  print "<section class=\"card\" id=\"split-ecosystem-packages\">" > OUT_HTML
-  printf "<h2>Split Ecosystem Packages <span class=\"pct\">%d Git-source available · %d / %d releases published</span></h2>\n", nsplit, nsplit_rel, nsplit > OUT_HTML
-  print "<p>Split ecosystem projects live in canonical <code>ormastes/&lt;repo&gt;</code> repositories. Git source installation via <code>spm install &lt;name&gt;</code> is available today, published GitHub Releases (<code>.spk</code>/<code>.tar.gz</code>) link directly below, and <code>@ormastes/*</code> public registry installation awaits admission in <a href=\"https://github.com/ormastes/simple_registry\"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p>" > OUT_HTML
-  print "<div class=\"dl-rows\">" > OUT_HTML
-  for (si = 1; si <= nsplit; si++) {
-    sp_id = sp[si, 1]
-    sp_repo = sp[si, 2]
-    sp_cmd = sp[si, 3]
-    sp_bin = sp[si, 5]
-    sp_tag = sp[si, 6]
-    sp_reg = sp[si, 7]
-    if (sp_bin == "available") {
-      rel_url = sp_repo "/releases/tag/" sp_tag
-      bin_desc = "<a href=\"" safe_href(rel_url) "\"><code>" esc(sp_tag) "</code></a> (available via GitHub Releases &amp; <code>spm install</code>)"
-      badge_html = "<span class=\"st st-sdk-qualified\">Release available</span>"
-      dl_btn_html = "<p><a class=\"dl-btn dl-btn-bootstrap\" href=\"" safe_href(rel_url) "\">Download Release (" esc(sp_tag) ")</a></p>\n"
-    } else if (sp_bin == "pending_release_assets") {
-      bin_desc = "pending release assets (source tag <code>" esc(sp_tag) "</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
-      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
-      dl_btn_html = ""
-    } else {
-      bin_desc = "pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)"
-      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
-      dl_btn_html = ""
-    }
-    printf "<article class=\"dl-split-row\" id=\"split-%s\" data-profile=\"split-source\" data-state=\"%s\">\n", esc(sp_id), esc(sp_bin == "available" ? "release_available" : "available") > OUT_HTML
-    printf "<div class=\"dl-row-head\"><h3><a href=\"../projects/%s/\"><code>%s</code></a></h3>%s</div>\n", esc(sp_id), esc(sp_id), badge_html > OUT_HTML
-    if (dl_btn_html != "") printf "%s", dl_btn_html > OUT_HTML
-    printf "<p>Working install command:</p><code class=\"dl-cmd\">%s</code>\n", esc(sp_cmd) > OUT_HTML
-    print "<dl class=\"dl-meta\">" > OUT_HTML
-    printf "<dt>Canonical repository</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(sp_repo), esc(sp_repo) > OUT_HTML
-    print "<dt>Git source (<code>main</code>)</dt><dd>available today via <code>spm install</code></dd>" > OUT_HTML
-    printf "<dt>Binary release (<code>.spk</code>/<code>.tar.gz</code>)</dt><dd>%s</dd>\n", bin_desc > OUT_HTML
-    printf "<dt>Public registry (<code>%s</code>)</dt><dd>pending admission (<code>simple_registry</code> <code>public_install_enabled: false</code>)</dd>\n", esc(sp_reg) > OUT_HTML
-    print "</dl></article>" > OUT_HTML
-  }
-  print "</div></section>" > OUT_HTML
+  close(SPLIT_HTML_FILE)
 
   printf "<footer>Generated by <code>scripts/downloads_page.sh</code> from <code>%s</code> (generated_at: <code>%s</code>, manifest_sha256: <code>%s</code>). · <a href=\"../index.html\">Capability dashboard</a> · <a href=\"../tools.html\">Source tool inventory</a></footer>\n", esc(hdr["schema"]), esc(hdr["generated_at"]), esc(ACTUAL_SHA) > OUT_HTML
   print "<script>(function(){" > OUT_HTML

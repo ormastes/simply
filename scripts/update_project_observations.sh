@@ -7,7 +7,15 @@ command -v gh >/dev/null 2>&1 || { echo 'FAIL: gh is required to refresh project
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
 gh repo list ormastes --limit 200 --json name,isPrivate --jq '.[] | select(.isPrivate == false and ((.name | startswith("simple")) or .name == "svllm")) | .name' | sort > "$tmp/live-public"
-awk -F'|' '$1 !~ /^#/ && $6 == "public" { print $1 }' "$current" | sort > "$tmp/catalog-public"
+# Several catalog projects can share one public repository.
+awk -F'|' '
+  FNR == NR { if ($1 !~ /^#/ && $6 == "public") public[$1] = 1; next }
+  $1 in public {
+    repository = $2
+    sub(/^https:\/\/github\.com\/ormastes\//, "", repository)
+    print repository
+  }
+' "$current" "$catalog" | sort -u > "$tmp/catalog-public"
 if ! diff -u "$tmp/catalog-public" "$tmp/live-public" > "$tmp/catalog.diff"; then
   echo 'FAIL: live public Simple-family repositories differ from the tracked catalog:' >&2
   cat "$tmp/catalog.diff" >&2
