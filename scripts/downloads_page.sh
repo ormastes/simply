@@ -375,6 +375,9 @@ END {
     mk = plat "|" abi "|" prof "|" var
     msha[mk] = row[r, "sha256"]
     mst[mk] = st
+    mka = mk "|" row[r, "asset_name"]
+    msha_a[mka] = row[r, "sha256"]
+    mst_a[mka] = st
     tk = plat "|" abi "|" row[r, "triple"] "|" row[r, "tier"]
     if (!seen_target[tk]++) {
       ntargets++
@@ -430,11 +433,16 @@ END {
   }
   for (e = 1; e <= ne; e++) {
     ek = ient[e, "platform"] "|" ient[e, "abi"] "|" ient[e, "profile"] "|" ient[e, "variant"]
-    if (!(ek in mst)) {
+    eka = ek "|" ient[e, "asset_name"]
+    if (ient[e, "asset_name"] != "" && (eka in mst_a)) {
+      if (mst_a[eka] != ient[e, "state"] || msha_a[eka] != ient[e, "archive_sha256"]) {
+        print "index entry stale for " eka > "/dev/stderr"
+        exit 1
+      }
+    } else if (!(ek in mst)) {
       print "index entry missing in manifest: " ek > "/dev/stderr"
       exit 1
-    }
-    if (mst[ek] != ient[e, "state"] || msha[ek] != ient[e, "archive_sha256"]) {
+    } else if (mst[ek] != ient[e, "state"] || msha[ek] != ient[e, "archive_sha256"]) {
       print "index entry stale for " ek > "/dev/stderr"
       exit 1
     }
@@ -625,9 +633,6 @@ END {
       printf "<dt>Phase &amp; runtime ABI</dt><dd>phase <code>%s</code> · runtime ABI <code>%s</code> · stdlib <code>%s</code></dd>\n", esc(row[r, "phase"]), esc(row[r, "runtime_abi"]), esc(row[r, "stdlib_id"]) > OUT_HTML
       printf "<dt>Asset &amp; byte size</dt><dd><code>%s</code> · %s</dd>\n", esc(aname), esc(human_bytes(row[r, "byte_length"])) > OUT_HTML
       printf "<dt>SHA-256</dt><dd><code>%s</code></dd>\n", esc(sha) > OUT_HTML
-      if (st == "qualified" && inst_seen[ik]) {
-        printf "<dt>Windows Installer (.msi)</dt><dd><a href=\"%s\"><code>%s</code></a> · %s · SHA-256: <code>%s</code></dd>\n", safe_href(inst_url[ik]), esc(inst_name[ik]), esc(human_bytes(inst_len[ik])), esc(inst_sha[ik]) > OUT_HTML
-      }
       printf "<dt>Host prerequisites</dt><dd><code>%s</code></dd>\n", esc(row[r, "host_prerequisites"]) > OUT_HTML
       if (qref ~ /^https:\/\//) {
         printf "<dt>Qualification ref</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(qref), esc(qref) > OUT_HTML

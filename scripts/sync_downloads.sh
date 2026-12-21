@@ -383,6 +383,10 @@ if use_direct_sdk_manifest:
         and r.get("platform") in ("windows-x86_64-msvc", "windows-x86_64")
     }
     seen_ids = {r.get("id", "") for r in rows}
+    seen_tuples = {
+        (r.get("product_id"), r.get("profile"), r.get("platform"), r.get("abi"), r.get("variant"))
+        for r in rows
+    }
     extra_msi_rows = []
     for name, meta in sorted(assets_by_name.items()):
         if name.endswith(".sha256"):
@@ -402,13 +406,15 @@ if use_direct_sdk_manifest:
             continue
         abi = sdk_row.get("abi") or ("msvc" if plat == "windows-x86_64-msvc" else "gnu")
         rid = f"{prod}-{plat}-{abi}-release"
-        if rid in seen_ids:
+        rtuple = (prod, "optional-tools", plat, abi, "release")
+        if rid in seen_ids or rtuple in seen_tuples:
             continue
         digest = asset_sha256(tag, assets_by_name, name)
         size = int(meta.get("size") or 0)
         if not digest or size <= 0:
             continue
         seen_ids.add(rid)
+        seen_tuples.add(rtuple)
         msi_row = {
             "id": rid,
             "product_id": prod,
@@ -431,7 +437,7 @@ if use_direct_sdk_manifest:
             "producer_digest": digest,
             "host_prerequisites": sdk_row.get("host_prerequisites") or ("msvc-build-tools,winsdk" if plat == "windows-x86_64-msvc" else "mingw-w64"),
             "optional_tools_pin": sdk_row.get("optional_tools_pin") or "none",
-            "qualification_ref": f"https://github.com/{repo}/releases/tag/{tag}",
+            "qualification_ref": f"https://github.com/{repo}/releases/tag/{idx_tag}",
             "cap_compiler": "none",
             "cap_interpreter": "none",
             "cap_loader": "none",
