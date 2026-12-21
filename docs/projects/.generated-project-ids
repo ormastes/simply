@@ -3,6 +3,7 @@ simple-os
 simple-erp
 simple-ubs
 simple-ide
+simple-office
 simple-browser
 simple-baremetal
 simple-qemu
