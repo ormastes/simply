@@ -38,8 +38,14 @@ for id in $expected_projects; do
   grep -Fq "$pkg" "$doc_file"
 done
 
-grep -Fq "pending release assets (source tag <code>v0.1.0-alpha.1</code>" "$root/docs/projects/simple.nvim/index.html"
-grep -Fq "pending release assets (source tag <code>v0.1.0-alpha.1</code>" "$root/docs/downloads/index.html"
+# Verify each split package renders either an available release link or pending status
+for id in $expected_projects; do
+  detail="$root/docs/projects/$id/index.html"
+  if grep -Fq "$id|https://github.com/ormastes/$id|spm install $id|available|available|" "$split_file"; then
+    grep -Fq "Release available" "$root/docs/downloads/index.html"
+    grep -Fq "/releases/tag/" "$detail"
+  fi
+done
 
 # Negative test: downloads_page.sh rejects invalid split_packages.sdn and preserves last-good
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/split-pkg-test.XXXXXX")

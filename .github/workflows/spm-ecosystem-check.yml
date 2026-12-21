@@ -77,7 +77,7 @@ jobs:
           gh release download "$tag" --repo ormastes/simple -p "$asset" -p "$sha_asset" -D "$RUNNER_TEMP/rc-cache" --clobber
           (cd "$RUNNER_TEMP/rc-cache" && sha256sum -c "$sha_asset")
           tar -xzf "$RUNNER_TEMP/rc-cache/$asset" -C "$PWD/_sdk" --strip-components=1
-          simple_bin=$(find "$PWD/_sdk" -maxdepth 3 -type f -name simple | head -n 1 || true)
+          simple_bin=$(find "$PWD/_sdk" -maxdepth 3 -type f \( -name simple -o -name simple-runtime \) | head -n 1 || true)
           [ -n "$simple_bin" ] && [ -x "$simple_bin" ] || { echo "ERROR: simple binary not found in _sdk" >&2; exit 1; }
           echo "SIMPLE_BIN=$simple_bin" >> "$GITHUB_ENV"
 

@@ -626,9 +626,14 @@ END {
     for (r = 1; r <= nr; r++) {
       if (row[r, "profile"] != "optional-tools") continue
       st = row[r, "state"]
+      aurl = row[r, "asset_url"]
+      aname = row[r, "asset_name"]
       printf "<article class=\"dl-row\" id=\"row-%s\" data-profile=\"optional-tools\" data-platform=\"%s\" data-abi=\"%s\" data-tier=\"%s\" data-state=\"%s\">\n", esc(row[r, "id"]), esc(row[r, "platform"]), esc(row[r, "abi"]), esc(row[r, "tier"]), esc(st) > OUT_HTML
       printf "<div class=\"dl-row-head\"><h3><code>%s</code> · <code>abi=%s</code></h3><span class=\"st st-declared\">%s</span></div>\n", esc(row[r, "platform"]), esc(row[r, "abi"]), esc(st) > OUT_HTML
-      printf "<p>Asset: <code>%s</code> · SHA-256: <code>%s</code></p></article>\n", esc(row[r, "asset_name"]), esc(row[r, "sha256"]) > OUT_HTML
+      if (st == "qualified" && aurl ~ /^https:\/\//) {
+        printf "<p><a class=\"dl-btn dl-btn-bootstrap\" href=\"%s\">Download (%s)</a></p>\n", safe_href(aurl), esc(aname) > OUT_HTML
+      }
+      printf "<p>Asset: <code>%s</code> · SHA-256: <code>%s</code></p></article>\n", esc(aname), esc(row[r, "sha256"]) > OUT_HTML
     }
     print "</div></section>" > OUT_HTML
   }
@@ -643,15 +648,17 @@ END {
 
   # ---- Split ecosystem package channels ----
   nsplit = 0
+  nsplit_rel = 0
   while ((getline sline < SPLIT_FILE) > 0) {
     sub(/\r$/, "", sline)
     if (sline ~ /^[ \t]*$/ || sline ~ /^[ \t]*#/) continue
     nf_s = split(sline, sa, "|")
-    if (nf_s != 8 || sa[1] == "" || sa[2] !~ /^https:\/\/github\.com\/ormastes\// || sa[3] != ("spm install " sa[1]) || sa[4] != "available" || (sa[5] != "pending_tag" && sa[5] != "pending_release_assets") || sa[7] != ("@ormastes/" sa[1]) || sa[8] != "pending_admission" || seen_sp[sa[1]]++) {
+    if (nf_s != 8 || sa[1] == "" || sa[2] !~ /^https:\/\/github\.com\/ormastes\// || sa[3] != ("spm install " sa[1]) || sa[4] != "available" || (sa[5] != "available" && sa[5] != "pending_tag" && sa[5] != "pending_release_assets") || (sa[5] == "available" && (sa[6] == "" || sa[6] == "none")) || sa[7] != ("@ormastes/" sa[1]) || sa[8] != "pending_admission" || seen_sp[sa[1]]++) {
       print "invalid split package catalog entry: " sline > "/dev/stderr"
       exit 1
     }
     nsplit++
+    if (sa[5] == "available") nsplit_rel++
     for (si = 1; si <= 8; si++) sp[nsplit, si] = sa[si]
   }
   close(SPLIT_FILE)
@@ -660,8 +667,8 @@ END {
     exit 1
   }
   print "<section class=\"card\" id=\"split-ecosystem-packages\">" > OUT_HTML
-  printf "<h2>Split Ecosystem Packages <span class=\"pct\">%d Git-source packages available today</span></h2>\n", nsplit > OUT_HTML
-  print "<p>Split ecosystem projects live in canonical <code>ormastes/&lt;repo&gt;</code> repositories. Git source installation via <code>spm install &lt;name&gt;</code> is available today, whereas binary <code>.spk</code>/<code>.tar.gz</code> release archives await release tags and <code>@ormastes/*</code> public registry installation awaits admission in <a href=\"https://github.com/ormastes/simple_registry\"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p>" > OUT_HTML
+  printf "<h2>Split Ecosystem Packages <span class=\"pct\">%d Git-source available · %d / %d releases published</span></h2>\n", nsplit, nsplit_rel, nsplit > OUT_HTML
+  print "<p>Split ecosystem projects live in canonical <code>ormastes/&lt;repo&gt;</code> repositories. Git source installation via <code>spm install &lt;name&gt;</code> is available today, published GitHub Releases (<code>.spk</code>/<code>.tar.gz</code>) link directly below, and <code>@ormastes/*</code> public registry installation awaits admission in <a href=\"https://github.com/ormastes/simple_registry\"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p>" > OUT_HTML
   print "<div class=\"dl-rows\">" > OUT_HTML
   for (si = 1; si <= nsplit; si++) {
     sp_id = sp[si, 1]
@@ -670,14 +677,24 @@ END {
     sp_bin = sp[si, 5]
     sp_tag = sp[si, 6]
     sp_reg = sp[si, 7]
-    if (sp_bin == "pending_release_assets") {
+    if (sp_bin == "available") {
+      rel_url = sp_repo "/releases/tag/" sp_tag
+      bin_desc = "<a href=\"" safe_href(rel_url) "\"><code>" esc(sp_tag) "</code></a> (available via GitHub Releases &amp; <code>spm install</code>)"
+      badge_html = "<span class=\"st st-sdk-qualified\">Release available</span>"
+      dl_btn_html = "<p><a class=\"dl-btn dl-btn-bootstrap\" href=\"" safe_href(rel_url) "\">Download Release (" esc(sp_tag) ")</a></p>\n"
+    } else if (sp_bin == "pending_release_assets") {
       bin_desc = "pending release assets (source tag <code>" esc(sp_tag) "</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
+      dl_btn_html = ""
     } else {
       bin_desc = "pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)"
+      badge_html = "<span class=\"st st-bootstrap-ready\">Git source available today</span>"
+      dl_btn_html = ""
     }
-    printf "<article class=\"dl-split-row\" id=\"split-%s\" data-profile=\"split-source\" data-state=\"available\">\n", esc(sp_id) > OUT_HTML
-    printf "<div class=\"dl-row-head\"><h3><a href=\"../projects/%s/\"><code>%s</code></a></h3><span class=\"st st-bootstrap-ready\">Git source available today</span></div>\n", esc(sp_id), esc(sp_id) > OUT_HTML
-    printf "<p>Working Git source install command:</p><code class=\"dl-cmd\">%s</code>\n", esc(sp_cmd) > OUT_HTML
+    printf "<article class=\"dl-split-row\" id=\"split-%s\" data-profile=\"split-source\" data-state=\"%s\">\n", esc(sp_id), esc(sp_bin == "available" ? "release_available" : "available") > OUT_HTML
+    printf "<div class=\"dl-row-head\"><h3><a href=\"../projects/%s/\"><code>%s</code></a></h3>%s</div>\n", esc(sp_id), esc(sp_id), badge_html > OUT_HTML
+    if (dl_btn_html != "") printf "%s", dl_btn_html > OUT_HTML
+    printf "<p>Working install command:</p><code class=\"dl-cmd\">%s</code>\n", esc(sp_cmd) > OUT_HTML
     print "<dl class=\"dl-meta\">" > OUT_HTML
     printf "<dt>Canonical repository</dt><dd><a href=\"%s\"><code>%s</code></a></dd>\n", safe_href(sp_repo), esc(sp_repo) > OUT_HTML
     print "<dt>Git source (<code>main</code>)</dt><dd>available today via <code>spm install</code></dd>" > OUT_HTML

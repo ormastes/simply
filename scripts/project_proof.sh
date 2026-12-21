@@ -73,7 +73,8 @@ if ! awk -F'|' 'NR==FNR { if ($1 !~ /^#/ && $1 !~ /^[[:space:]]*$/) cat[$1]=$2; 
   /^#/ || /^[[:space:]]*$/ { next }
   NF != 8 || !($1 in cat) || seen[$1]++ || $2 != cat[$1] ||
   $3 != ("spm install " $1) || $4 != "available" ||
-  ($5 != "pending_tag" && $5 != "pending_release_assets") ||
+  ($5 != "available" && $5 != "pending_tag" && $5 != "pending_release_assets") ||
+  ($5 == "available" && ($6 == "" || $6 == "none")) ||
   ($6 != "none" && $6 !~ /^[[:alnum:]][[:alnum:]._-]*$/) ||
   $7 != ("@ormastes/" $1) || $8 != "pending_admission" { bad=1 }
   { n++ }
@@ -241,7 +242,9 @@ render_detail() {
       IFS='|' read -r _sp_id _sp_repo _sp_cmd _sp_git _sp_bin _sp_tag _sp_reg _sp_reg_st <<EOF
 $split_row
 EOF
-      if [ "$_sp_bin" = pending_release_assets ]; then
+      if [ "$_sp_bin" = available ]; then
+        _sp_bin_label="<a href=\"$_sp_repo/releases/tag/$_sp_tag\"><code>$_sp_tag</code></a> (available)"
+      elif [ "$_sp_bin" = pending_release_assets ]; then
         _sp_bin_label="pending release assets (source tag <code>$_sp_tag</code>; no <code>.spk</code>/<code>.tar.gz</code> release yet)"
       else
         _sp_bin_label='pending tag (no <code>.spk</code>/<code>.tar.gz</code> release yet)'
@@ -354,7 +357,9 @@ EOF
   printf '%s\n' '<section class="card" id="split-ecosystem-packages"><h2>Split ecosystem package availability</h2><p>Git source installs via <code>spm install &lt;name&gt;</code> work today from each canonical <code>ormastes/&lt;repo&gt;</code> repository. Binary <code>.spk</code>/<code>.tar.gz</code> releases remain pending release tags, and <code>@ormastes/*</code> public registry installs remain pending admission in <a href="https://github.com/ormastes/simple_registry"><code>ormastes/simple_registry</code></a> (<code>public_install_enabled: false</code>).</p><div class="tblwrap" role="region" tabindex="0" aria-label="Split ecosystem package availability"><table><tr><th>project</th><th>canonical repository</th><th>Git source install (today)</th><th>binary release (.spk/.tar.gz)</th><th>@ormastes/* public registry</th></tr>'
   while IFS='|' read -r _sp_id _sp_repo _sp_cmd _sp_git _sp_bin _sp_tag _sp_reg _sp_reg_st; do
     case "$_sp_id" in ''|'#'*) continue;; esac
-    if [ "$_sp_bin" = pending_release_assets ]; then
+    if [ "$_sp_bin" = available ]; then
+      _sp_bin_cell="<a href=\"$_sp_repo/releases/tag/$_sp_tag\"><code>$_sp_tag</code></a> (available)"
+    elif [ "$_sp_bin" = pending_release_assets ]; then
       _sp_bin_cell="pending release assets (tag <code>$_sp_tag</code>)"
     else
       _sp_bin_cell='pending tag'

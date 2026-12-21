@@ -1,9 +1,9 @@
 # Split ecosystem package installation and release status (distinct from proof receipts).
 # id|repository|install_cmd|git_source_state|binary_release_state|binary_tag|registry_package|registry_state
-simple-restaurant|https://github.com/ormastes/simple-restaurant|spm install simple-restaurant|available|pending_tag|none|@ormastes/simple-restaurant|pending_admission
-simple-payment|https://github.com/ormastes/simple-payment|spm install simple-payment|available|pending_tag|none|@ormastes/simple-payment|pending_admission
-simple.nvim|https://github.com/ormastes/simple.nvim|spm install simple.nvim|available|pending_release_assets|v0.1.0-alpha.1|@ormastes/simple.nvim|pending_admission
-simple-erp|https://github.com/ormastes/simple-erp|spm install simple-erp|available|pending_tag|none|@ormastes/simple-erp|pending_admission
+simple-restaurant|https://github.com/ormastes/simple-restaurant|spm install simple-restaurant|available|available|v0.1.0|@ormastes/simple-restaurant|pending_admission
+simple-payment|https://github.com/ormastes/simple-payment|spm install simple-payment|available|available|v0.1.0|@ormastes/simple-payment|pending_admission
+simple.nvim|https://github.com/ormastes/simple.nvim|spm install simple.nvim|available|available|v0.1.0-alpha.2|@ormastes/simple.nvim|pending_admission
+simple-erp|https://github.com/ormastes/simple-erp|spm install simple-erp|available|available|v0.1.0|@ormastes/simple-erp|pending_admission
 simple-browser|https://github.com/ormastes/simple-browser|spm install simple-browser|available|pending_tag|none|@ormastes/simple-browser|pending_admission
 simple-caret-suite|https://github.com/ormastes/simple-caret-suite|spm install simple-caret-suite|available|pending_tag|none|@ormastes/simple-caret-suite|pending_admission
 simple-ide|https://github.com/ormastes/simple-ide|spm install simple-ide|available|pending_tag|none|@ormastes/simple-ide|pending_admission

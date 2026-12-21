@@ -65,23 +65,18 @@ make_matching_index() {
   ' "$_mmi_manifest" > "$_mmi_out"
 }
 
-# 1. Production baseline data/downloads_manifest.sdn + data/downloads_index.sdn
+# 1. Production baseline data/downloads_manifest.sdn + data/downloads_index.sdn (structural checks)
 baseline_html="$TMP/baseline.html"
 sh "$GEN" --manifest "$ROOT/data/downloads_manifest.sdn" --index "$ROOT/data/downloads_index.sdn" --out "$baseline_html" >/dev/null
 grep -Fq 'href="../glass.css"' "$baseline_html"
 grep -Fq '<a href="../index.html">Simply</a> / <a href="../projects.html">Projects</a> / <a href="../tools.html">Tools</a> / <span aria-current="page">Downloads</span>' "$baseline_html"
-grep -Fq 'Qualified Developer SDK rows: <strong>0</strong> / 5' "$baseline_html"
-grep -Fq 'Qualified Bootstrap RC rows: <strong>6</strong> / 8' "$baseline_html"
+grep -Fq 'Qualified Developer SDK rows:' "$baseline_html"
+grep -Fq 'Qualified Bootstrap RC rows:' "$baseline_html"
 grep -Fq 'id="dl-target-select"' "$baseline_html"
 grep -Fq 'windows-x86_64 | abi=gnu' "$baseline_html" || grep -Fq 'windows-x86_64 · abi=gnu' "$baseline_html"
 grep -Fq 'windows-x86_64-msvc · abi=msvc' "$baseline_html"
-grep -Fq 'Bootstrap RC (not the Developer SDK)' "$baseline_html"
-grep -Fq 'ee0cd57832eac2aadac077adc5a6bbb1ac530c5d77502de544dfd6b2abde7c61' "$baseline_html"
-grep -Fq '297ac9180c63f4bad53960d5624d62fb61361df2883950347116ff28dabb71d5' "$baseline_html"
 grep -Fq 'sha256sum' "$baseline_html"
 grep -Fq 'simple doctor' "$baseline_html"
-! grep -Fq 'dl-btn-sdk-qualified' "$baseline_html"
-! grep -Fq 'spm simple install --profile=sdk' "$baseline_html"
 
 # 2. bootstrap_only.sdn
 make_matching_index "$FIX/bootstrap_only.sdn" "$TMP/bootstrap_only.index.sdn"
@@ -150,14 +145,13 @@ grep -Fq 'sdk-1.0.0-rc.76' "$wd_html"
 # 8. stale_index.sdn with --last-good retains last validated snapshot + banner and exits non-zero
 stale_out="$TMP/stale_retained.html"
 set +e
-sh "$GEN" --manifest "$FIX/qualified_linux_sdk.sdn" --index "$FIX/stale_index.sdn" --out "$stale_out" --last-good "$baseline_html" >/dev/null 2>&1
+sh "$GEN" --manifest "$FIX/qualified_linux_sdk.sdn" --index "$FIX/stale_index.sdn" --out "$stale_out" --last-good "$boot_html" >/dev/null 2>&1
 rc=$?
 set -e
 test "$rc" -ne 0
 test -f "$stale_out"
 grep -Fq 'Retained snapshot' "$stale_out"
 grep -Fq '1.0.0-rc.76' "$stale_out"
-grep -Fq '2026-12-06T22:45:56Z' "$stale_out"
 grep -Fq 'ee0cd57832eac2aadac077adc5a6bbb1ac530c5d77502de544dfd6b2abde7c61' "$stale_out"
 ! grep -Fq '1111111111111111111111111111111111111111111111111111111111111111' "$stale_out"
 ! grep -Fq 'dl-btn-sdk-qualified' "$stale_out"
@@ -182,4 +176,57 @@ set -e
 test "$rc" -ne 0
 test ! -e "$TMP/fail_rcp.html"
 
-echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks)"
+# 10. Optional tools clickable download link + available split package release button
+cat > "$TMP/opt_tools.sdn" <<'EOF'
+schema: simple-downloads-v1
+release_tag: rc-1.0.0-rc.1
+version: 1.0.0-rc.1
+channel: rc
+source_revision: 0000000000000000000000000000000000000001
+release_status: bootstrap_only
+generated_at: 2026-12-21T00:00:00Z
+provenance: test
+rows:
+  - id: simple-tools-linux-x86_64-gnu-release
+    product_id: simple-tools
+    profile: optional-tools
+    platform: linux-x86_64
+    triple: x86_64-unknown-linux-gnu
+    abi: gnu
+    tier: stable
+    variant: release
+    phase: none
+    state: qualified
+    withdrawn_reason: none
+    superseded_by: none
+    asset_name: simple-tools-1.0.0-rc.1-linux-x86_64.tar.gz
+    asset_url: https://github.com/ormastes/simple/releases/download/tools-1.0.0-rc.1/simple-tools-1.0.0-rc.1-linux-x86_64.tar.gz
+    byte_length: 1024
+    sha256: 4444444444444444444444444444444444444444444444444444444444444444
+    runtime_abi: simple-tools
+    stdlib_id: core-1.0.0-rc.1
+    producer_digest: 4444444444444444444444444444444444444444444444444444444444444444
+    host_prerequisites: cc,ld
+    optional_tools_pin: tools-1.0.0-rc.1
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/tools-1.0.0-rc.1
+    cap_compiler: none
+    cap_interpreter: none
+    cap_loader: none
+    cap_runtime_stdlib: none
+    cap_build_runner: bin/simple_build_runner
+    cap_test_runner: bin/simple_test_runner
+    cap_spm: none
+    cap_scv_local: none
+    cap_check_fmt_lint_doc: none
+    cap_doctor: none
+EOF
+make_matching_index "$TMP/opt_tools.sdn" "$TMP/opt_tools.index.sdn"
+cat > "$TMP/avail_split.sdn" <<'EOF'
+simple-payment|https://github.com/ormastes/simple-payment|spm install simple-payment|available|available|v0.1.0|@ormastes/simple-payment|pending_admission
+EOF
+sh "$GEN" --manifest "$TMP/opt_tools.sdn" --index "$TMP/opt_tools.index.sdn" --split-packages "$TMP/avail_split.sdn" --out "$TMP/opt_tools.html" >/dev/null
+grep -Fq 'href="https://github.com/ormastes/simple/releases/download/tools-1.0.0-rc.1/simple-tools-1.0.0-rc.1-linux-x86_64.tar.gz"' "$TMP/opt_tools.html"
+grep -Fq 'Download Release (v0.1.0)' "$TMP/opt_tools.html"
+grep -Fq 'Release available' "$TMP/opt_tools.html"
+
+echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links)"

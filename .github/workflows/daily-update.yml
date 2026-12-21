@@ -14,10 +14,12 @@ on:
       - data/simple_release.sdn
       - data/downloads_manifest.sdn
       - data/downloads_index.sdn
+      - data/split_packages.sdn
       - scripts/update_site.sh
       - scripts/project_proof.sh
       - scripts/tool_catalog.sh
       - scripts/downloads_page.sh
+      - scripts/sync_downloads.sh
       - scripts/import_tool_catalog.sh
       - scripts/collect_project_proof.sh
       - scripts/check_worktree_clean.sh
@@ -25,6 +27,7 @@ on:
       - test/project_provenance_showcase_test.sh
       - test/tool_catalog_test.sh
       - test/downloads_page_test.sh
+      - test/split_packages_catalog_test.sh
       - test/site_visual_compare_test.sh
       - scripts/compare_site_visual.sh
       - test/collect_project_proof_test.sh
@@ -62,6 +65,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: sh scripts/update_project_observations.sh
+      - name: Refresh Simple & split-ecosystem downloads
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/sync_downloads.sh || true
       - name: Regenerate site
         id: gen
         # The generator always writes docs/index.html — including the STALE
@@ -76,7 +84,7 @@ jobs:
         run: |
           git config user.name "simply-bot"
           git config user.email "ormastespq@gmail.com"
-          git add docs/index.html docs/projects.html docs/projects docs/tools.html docs/tools docs/downloads/index.html docs/glass.css data/registry.sdn data/test_results.json data/project_observations.sdn
+          git add docs/index.html docs/projects.html docs/projects docs/tools.html docs/tools docs/downloads/index.html docs/glass.css data/registry.sdn data/test_results.json data/project_observations.sdn data/downloads_manifest.sdn data/downloads_index.sdn data/split_packages.sdn
           git diff --cached --quiet || git commit -m "chore(site): daily regenerate from test evidence"
           git push
       - name: Fail if the generator reported stale or refused
@@ -104,6 +112,7 @@ jobs:
           sh test/project_provenance_showcase_test.sh
           sh test/tool_catalog_test.sh
           sh test/downloads_page_test.sh
+          sh test/split_packages_catalog_test.sh
           sh test/site_visual_compare_test.sh
           sh test/collect_project_proof_test.sh
           sh test/worktree_clean_guard_test.sh
