@@ -95,7 +95,7 @@ qual_html="$TMP/qualified_linux_sdk.html"
 sh "$GEN" --manifest "$FIX/qualified_linux_sdk.sdn" --index "$FIX/valid_index.sdn" --out "$qual_html" >/dev/null
 grep -Fq 'dl-btn-sdk-qualified' "$qual_html"
 grep -Fq 'st-sdk-qualified' "$qual_html"
-grep -Fq 'spm simple install --profile=sdk --tag=sdk-1.0.0-rc.77 --platform=linux-x86_64 --abi=gnu' "$qual_html"
+grep -Fq 'spm simple install --profile=sdk --channel=rc --tag=sdk-1.0.0-rc.77 --platform=linux-x86_64 --abi=gnu' "$qual_html"
 grep -Fq '1111111111111111111111111111111111111111111111111111111111111111' "$qual_html"
 for crit in identity_cli spm_install scv_build_runner native_interp_loader test_runner_sspec artifact_compat; do
   grep -Fq "$crit" "$qual_html"
@@ -107,18 +107,18 @@ grep -Fq 'dl-btn-bootstrap' "$qual_html"
 make_matching_index "$FIX/missing_windows_sdk.sdn" "$TMP/missing_windows_sdk.index.sdn"
 mwin_html="$TMP/missing_windows_sdk.html"
 sh "$GEN" --manifest "$FIX/missing_windows_sdk.sdn" --index "$TMP/missing_windows_sdk.index.sdn" --out "$mwin_html" >/dev/null
-grep -Fq 'spm simple install --profile=sdk --tag=sdk-1.0.0-rc.77 --platform=linux-x86_64 --abi=gnu' "$mwin_html"
+grep -Fq 'spm simple install --profile=sdk --channel=rc --tag=sdk-1.0.0-rc.77 --platform=linux-x86_64 --abi=gnu' "$mwin_html"
 grep -Fq 'cap_scv_local' "$mwin_html"
 ! grep -Fq -- '--platform=windows-x86_64 --abi=gnu' "$mwin_html" || true
-! grep -Fq 'spm simple install --profile=sdk --tag=sdk-1.0.0-rc.77 --platform=windows-x86_64' "$mwin_html"
-! grep -Fq 'spm simple install --profile=sdk --tag=sdk-1.0.0-rc.77 --platform=windows-x86_64-msvc' "$mwin_html"
+! grep -Fq 'spm simple install --profile=sdk --channel=rc --tag=sdk-1.0.0-rc.77 --platform=windows-x86_64' "$mwin_html"
+! grep -Fq 'spm simple install --profile=sdk --channel=rc --tag=sdk-1.0.0-rc.77 --platform=windows-x86_64-msvc' "$mwin_html"
 
 # 5. two_windows_abis.sdn (distinct GNU vs MSVC qualified rows)
 make_matching_index "$FIX/two_windows_abis.sdn" "$TMP/two_windows_abis.index.sdn"
 two_html="$TMP/two_windows_abis.html"
 sh "$GEN" --manifest "$FIX/two_windows_abis.sdn" --index "$TMP/two_windows_abis.index.sdn" --out "$two_html" >/dev/null
-grep -Fq 'spm simple install --profile=sdk --tag=sdk-1.0.0-rc.78 --platform=windows-x86_64 --abi=gnu' "$two_html"
-grep -Fq 'spm simple install --profile=sdk --tag=sdk-1.0.0-rc.78 --platform=windows-x86_64-msvc --abi=msvc' "$two_html"
+grep -Fq 'spm simple install --profile=sdk --channel=rc --tag=sdk-1.0.0-rc.78 --platform=windows-x86_64 --abi=gnu' "$two_html"
+grep -Fq 'spm simple install --profile=sdk --channel=rc --tag=sdk-1.0.0-rc.78 --platform=windows-x86_64-msvc --abi=msvc' "$two_html"
 grep -Fq '2222222222222222222222222222222222222222222222222222222222222222' "$two_html"
 grep -Fq '3333333333333333333333333333333333333333333333333333333333333333' "$two_html"
 

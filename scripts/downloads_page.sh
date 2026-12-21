@@ -524,7 +524,7 @@ END {
       if (st == "qualified") {
         print "<span class=\"st st-sdk-qualified\">qualified Developer SDK</span></div>" > OUT_HTML
         printf "<p><a class=\"dl-btn dl-btn-sdk-qualified\" href=\"%s\">Download Developer SDK (%s)</a></p>\n", safe_href(aurl), esc(aname) > OUT_HTML
-        printf "<p>Pinned SPM install command (exact target and ABI):</p><code class=\"dl-cmd\">spm simple install --profile=sdk --tag=%s --platform=%s --abi=%s</code>\n", esc(hdr["release_tag"]), esc(plat), esc(abi) > OUT_HTML
+        printf "<p>Pinned SPM install command (exact target and ABI):</p><code class=\"dl-cmd\">spm simple install --profile=sdk --channel=%s --tag=%s --platform=%s --abi=%s</code>\n", esc(hdr["channel"]), esc(hdr["release_tag"]), esc(plat), esc(abi) > OUT_HTML
       } else if (st == "withdrawn") {
         print "<span class=\"st st-withdrawn\">withdrawn</span></div>" > OUT_HTML
         printf "<p><strong>Withdrawn — do not install.</strong> Reason: <code>%s</code>. Superseded by: <code>%s</code>.</p>\n", esc(row[r, "withdrawn_reason"]), esc(row[r, "superseded_by"]) > OUT_HTML
