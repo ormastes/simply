@@ -26,7 +26,7 @@ Showcase, capability registry and example corpus for implementing the world's ma
 
 ## Ecosystem packages
 
-The split ecosystem repositories (`simple-restaurant`, `simple-payment`, `simple.nvim`, `simple-erp`, `simple-browser`, `simple-caret-suite`, `simple-ide`, `simple-os`) are installable from Git source with `spm install <name>`. Binary release and public-registry channels are tracked on the site's downloads page.
+The split ecosystem repositories (`simple-restaurant`, `simple-payment`, `simple.nvim`, `simple-erp`, `simple-browser`, `simple-caret-suite`, `simple-ide`, `simple-os`, `simple-media-editor`) are installable from Git source with `spm install <name>`. Binary release and public-registry channels are tracked on the site's downloads page.
 
 ## Maintenance
 

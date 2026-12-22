@@ -1,6 +1,6 @@
 #!/bin/sh
 # Verify split-ecosystem CI workflows, SPM package manifests, and observation sync
-# across all 8 split repos + ormastes/simple, with optional live SPM download check.
+# across all 9 split repos + ormastes/simple, with optional live SPM download check.
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
@@ -24,7 +24,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-SPLIT_REPOS="simple-restaurant simple-payment simple.nvim simple-erp simple-browser simple-caret-suite simple-ide simple-os"
+SPLIT_REPOS="simple-restaurant simple-payment simple.nvim simple-erp simple-browser simple-caret-suite simple-ide simple-os simple-media-editor"
 
 check_manifest_and_ci() {
   _repo=$1
@@ -60,7 +60,7 @@ gh api "repos/ormastes/simple/contents/.github/workflows/ci-round-robin-precheck
 gh api "repos/ormastes/simple/contents/scripts/ci/check-round-robin-build-test-spm.shs?ref=main" --jq .path >/dev/null
 echo "PASS [simple] ci=.github/workflows/ci-round-robin-precheck.yml + scripts/ci/check-round-robin-build-test-spm.shs obs=$(printf '%.10s' "$_simple_obs")"
 
-echo "=== Check all 8 split ecosystem repos ==="
+echo "=== Check all 9 split ecosystem repos ==="
 for _r in $SPLIT_REPOS; do
   check_manifest_and_ci "$_r"
 done

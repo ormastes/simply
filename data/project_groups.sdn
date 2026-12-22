@@ -18,6 +18,7 @@ simple-erp|applications|examples/12_business/simple_erp
 simple-restaurant|applications|examples/06_io/restaurant_webapp
 simple_game|applications|-
 simple-ubs|applications|-
+simple-media-editor|applications|-
 simple-payment|libraries-examples|src/lib/nogc_async_mut/payment
 simple-spostgre|libraries-examples|-
 svllm|libraries-examples|-

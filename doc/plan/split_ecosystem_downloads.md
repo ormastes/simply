@@ -20,5 +20,6 @@ Every split ecosystem project below lives in its canonical `ormastes/<repo>` rep
 | `simple-caret-suite` | https://github.com/ormastes/simple-caret-suite | `spm install simple-caret-suite` | pending tag (no release yet) | `@ormastes/simple-caret-suite` — pending admission |
 | `simple-ide` | https://github.com/ormastes/simple-ide | `spm install simple-ide` | pending tag (no release yet) | `@ormastes/simple-ide` — pending admission |
 | `simple-os` | https://github.com/ormastes/simple-os | `spm install simple-os` | pending tag (no release yet) | `@ormastes/simple-os` — pending admission |
+| `simple-media-editor` | https://github.com/ormastes/simple-media-editor | `spm install simple-media-editor` | pending tag (no release yet) | `@ormastes/simple-media-editor` — pending admission |
 
 Source of truth: [`data/split_packages.sdn`](../../data/split_packages.sdn), rendered onto [`docs/projects.html`](../../docs/projects.html), [`docs/projects/<id>/`](../../docs/projects/), and [`docs/downloads/index.html`](../../docs/downloads/index.html).
