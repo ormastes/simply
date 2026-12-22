@@ -1,10 +1,98 @@
 schema: simple-downloads-index-v1
 channel: rc
-release_tag: none
-version: none
-source_revision: 0000000000000000000000000000000000000000
-generated_at: 2026-12-21T05:31:22Z
-manifest_asset: none
-manifest_url: none
-manifest_sha256: 9d2329b044415a15bac623b4b051d2263f8665eb140faf1269fbce28c4cb88ff
+release_tag: rc-1.0.0-rc.81
+version: 1.0.0-rc.81
+source_revision: c402a4f298aaa73f79675a105977c3f97db4f873
+generated_at: 2026-12-22T11:26:54Z
+manifest_asset: platform-wide-rc-manifest.sdn
+manifest_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.81/platform-wide-rc-manifest.sdn
+manifest_sha256: b890e215a0606188703b10a53aad8c7e7a31db838bb84d8ee227a9ac2d53bbb3
 entries:
+  - platform: linux-x86_64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: qualified
+    archive_sha256: b7e550143d34ec60be477ee94c760e01a94953de8c1f7098c261618faff19088
+    asset_name: simple-bootstrap-1.0.0-rc.81-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.81/simple-bootstrap-1.0.0-rc.81-linux-x86_64.spk
+  - platform: linux-aarch64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: darwin-arm64
+    abi: macho
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: windows-x86_64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: windows-x86_64-msvc
+    abi: msvc
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: darwin-x86_64
+    abi: macho
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: windows-aarch64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: linux-riscv64
+    abi: gnu
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: freebsd-x86_64
+    abi: elf
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: freebsd-aarch64
+    abi: elf
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
+  - platform: freebsd-riscv64
+    abi: elf
+    profile: bootstrap
+    variant: release
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none

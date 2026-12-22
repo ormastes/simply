@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="downloads-snapshot-version" content="none">
-<meta name="downloads-snapshot-tag" content="none">
-<meta name="downloads-snapshot-date" content="2026-12-21T05:31:22Z">
+<meta name="downloads-snapshot-version" content="1.0.0-rc.81">
+<meta name="downloads-snapshot-tag" content="rc-1.0.0-rc.81">
+<meta name="downloads-snapshot-date" content="2026-12-22T11:26:54Z">
 <title>simply — Simple Downloads</title>
 <link rel="stylesheet" href="../glass.css">
 <style>
@@ -32,30 +32,205 @@
 </style></head><body class="detail"><main>
 <nav aria-label="Breadcrumb"><a href="../index.html">Simply</a> / <a href="../projects.html">Projects</a> / <a href="../tools.html">Tools</a> / <span aria-current="page">Downloads</span></nav>
 <header class="hero">
-<p class="eyebrow">Simple Downloads Contract (<code>simple-downloads-v1</code>) · status: <code>no_release</code></p>
+<p class="eyebrow">Simple Downloads Contract (<code>simple-downloads-v1</code>) · channel: <code>rc</code> · status: <code>bootstrap_only</code></p>
 <h1>Simple Downloads</h1>
-<p id="no-release-notice" class="noev" role="status"><strong>No Simple release is published yet</strong> — builds are in progress; see <a href="https://github.com/ormastes/simple/actions">https://github.com/ormastes/simple/actions</a>.</p>
-<p>Manifest SHA-256: <code>9d2329b044415a15bac623b4b051d2263f8665eb140faf1269fbce28c4cb88ff</code> (generated_at: <code>2026-12-21T05:31:22Z</code>)</p>
+<p>Release <code>rc-1.0.0-rc.81</code> (version <code>1.0.0-rc.81</code>) at source revision <a href="https://github.com/ormastes/simple/commit/c402a4f298aaa73f79675a105977c3f97db4f873"><code>c402a4f298aaa73f79675a105977c3f97db4f873</code></a>.</p>
+<p><strong>Developer SDK</strong> and <strong>Bootstrap RC</strong> are strictly separate profiles. A Bootstrap RC artifact is a compiler rebuild binary only and never substitutes for a qualified Developer SDK.</p>
+<div class="dl-summary"><span class="dl-pill">Qualified Developer SDK rows: <strong>0</strong> / 0</span><span class="dl-pill">Qualified Bootstrap RC rows: <strong>1</strong> / 11</span><span class="dl-pill">Manifest SHA-256: <code>b890e215a0606188703b10a53aad8c7e7a31db838bb84d8ee227a9ac2d53bbb3</code></span></div>
 </header>
-<section class="card" id="planned-targets">
-<h2>Planned targets</h2>
-<p>No download links are shown because no release assets exist. Targets, Windows x64 first:</p>
-<ul>
-<li><code>windows-x86_64</code> · abi=gnu (Windows x64)</li>
-<li><code>windows-x86_64-msvc</code> · abi=msvc (Windows x64, MSVC)</li>
-<li><code>linux-x86_64</code> · abi=gnu</li>
-<li><code>linux-aarch64</code> · abi=gnu</li>
-<li><code>darwin-arm64</code> · abi=macho</li>
-</ul>
+<section class="card" id="target-selector" aria-label="Manual OS, architecture, and ABI selector">
+<h2>Manual target selector <span class="pct">No silent ABI or profile fallback</span></h2>
+<p>Select an exact <code>(platform, abi)</code> and tier manually. Windows GNU (<code>windows-x86_64</code>, <code>abi: gnu</code>) and Windows MSVC (<code>windows-x86_64-msvc</code>, <code>abi: msvc</code>) are distinct targets with separate ABIs and receipts. Stable and experimental tiers are labeled explicitly.</p>
+<div class="dl-controls">
+<div class="dl-control"><label for="dl-target-select">Target OS / Arch / ABI</label><select id="dl-target-select">
+<option value="all">All targets (11)</option>
+<option value="linux-x86_64|gnu">linux-x86_64 · abi=gnu · stable (x86_64-unknown-linux-gnu)</option>
+<option value="linux-aarch64|gnu">linux-aarch64 · abi=gnu · stable (aarch64-unknown-linux-gnu)</option>
+<option value="darwin-arm64|macho">darwin-arm64 · abi=macho · stable (aarch64-apple-darwin)</option>
+<option value="windows-x86_64|gnu">windows-x86_64 · abi=gnu · stable (x86_64-pc-windows-gnu)</option>
+<option value="windows-x86_64-msvc|msvc">windows-x86_64-msvc · abi=msvc · stable (x86_64-pc-windows-msvc)</option>
+<option value="darwin-x86_64|macho">darwin-x86_64 · abi=macho · experimental (x86_64-apple-darwin)</option>
+<option value="windows-aarch64|gnu">windows-aarch64 · abi=gnu · experimental (aarch64-pc-windows-gnu)</option>
+<option value="linux-riscv64|gnu">linux-riscv64 · abi=gnu · experimental (riscv64gc-unknown-linux-gnu)</option>
+<option value="freebsd-x86_64|elf">freebsd-x86_64 · abi=elf · experimental (x86_64-unknown-freebsd)</option>
+<option value="freebsd-aarch64|elf">freebsd-aarch64 · abi=elf · experimental (aarch64-unknown-freebsd)</option>
+<option value="freebsd-riscv64|elf">freebsd-riscv64 · abi=elf · experimental (riscv64gc-unknown-freebsd)</option>
+</select></div>
+<div class="dl-control"><label for="dl-tier-select">Support tier</label><select id="dl-tier-select"><option value="all">All tiers (stable + experimental)</option><option value="stable">stable</option><option value="experimental">experimental</option></select></div>
+<div class="dl-control"><label for="dl-profile-select">Package profile</label><select id="dl-profile-select"><option value="all">All profiles</option><option value="sdk">Developer SDK (sdk)</option><option value="bootstrap">Bootstrap RC (bootstrap)</option></select></div>
+</div>
+<div class="dl-targets" aria-label="Declared target inventory">
+<span class="dl-target-chip"><strong>linux-x86_64</strong> · <code>gnu</code> · stable</span>
+<span class="dl-target-chip"><strong>linux-aarch64</strong> · <code>gnu</code> · stable</span>
+<span class="dl-target-chip"><strong>darwin-arm64</strong> · <code>macho</code> · stable</span>
+<span class="dl-target-chip"><strong>windows-x86_64</strong> · <code>gnu</code> · stable</span>
+<span class="dl-target-chip"><strong>windows-x86_64-msvc</strong> · <code>msvc</code> · stable</span>
+<span class="dl-target-chip"><strong>darwin-x86_64</strong> · <code>macho</code> · experimental</span>
+<span class="dl-target-chip"><strong>windows-aarch64</strong> · <code>gnu</code> · experimental</span>
+<span class="dl-target-chip"><strong>linux-riscv64</strong> · <code>gnu</code> · experimental</span>
+<span class="dl-target-chip"><strong>freebsd-x86_64</strong> · <code>elf</code> · experimental</span>
+<span class="dl-target-chip"><strong>freebsd-aarch64</strong> · <code>elf</code> · experimental</span>
+<span class="dl-target-chip"><strong>freebsd-riscv64</strong> · <code>elf</code> · experimental</span>
+</div></section>
+<section class="card" id="developer-sdk">
+<h2>Developer SDK <span class="pct">0 qualified / 0 declared</span></h2>
+<p>A Developer SDK row reaches <code>qualified</code> only when all 10 required capabilities (including <code>cap_scv_local</code>) are packaged and all 6 clean-install gates pass against that exact archive SHA-256 with no seed fallback or gateway requirement.</p>
+<p class="noev">No Developer SDK rows are declared in this manifest. Check the Bootstrap RC section below if you need a Phase Ladder compiler rebuild artifact.</p>
 </section>
-<section class="card" id="install-when-published">
-<h2>Install once published</h2>
-<p>Developer SDK:</p>
-<code class="dl-cmd">spm simple install --profile=sdk</code>
-<p>For release candidates add <code>--channel=rc</code>:</p>
-<code class="dl-cmd">spm simple install --profile=sdk --channel=rc</code>
-<p>Windows MSVC: set the ABI first.</p>
-<code class="dl-cmd">set SIMPLE_WINDOWS_ABI=msvc&#10;spm simple install --profile=sdk --channel=rc</code>
+<section class="card" id="bootstrap-rc">
+<h2>Bootstrap RC (not the Developer SDK) <span class="pct">1 qualified / 11 declared</span></h2>
+<p>Bootstrap RC packages contain a Phase Ladder compiler rebuild binary and core stdlib for compiler bring-up only. They are <strong>not</strong> the Developer SDK and do not provide packaged SPM, local SCV, build/test runners, interpreter, loader, or doctor tooling.</p>
+<div class="dl-rows">
+<article class="dl-row" id="row-simple-bootstrap-linux-x86_64-gnu-release" data-profile="bootstrap" data-platform="linux-x86_64" data-abi="gnu" data-tier="stable" data-state="qualified">
+<div class="dl-row-head"><h3><code>linux-x86_64</code> · <code>abi=gnu</code> · stable tier</h3><span class="st st-bootstrap-ready">bootstrap RC (not Developer SDK)</span></div>
+<p><a class="dl-btn dl-btn-bootstrap" href="https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.81/simple-bootstrap-1.0.0-rc.81-linux-x86_64.spk">Download Bootstrap RC (simple-bootstrap-1.0.0-rc.81-linux-x86_64.spk)</a></p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-linux-x86_64-gnu-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>x86_64-unknown-linux-gnu</code> (<code>abi=gnu</code>, tier: <code>stable</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>1</code> · runtime ABI <code>bootstrap-phase1</code> · stdlib <code>core-1.0.0-rc.81</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>simple-bootstrap-1.0.0-rc.81-linux-x86_64.spk</code> · 305.7 MiB (320561610 bytes)</dd>
+<dt>SHA-256</dt><dd><code>b7e550143d34ec60be477ee94c760e01a94953de8c1f7098c261618faff19088</code></dd>
+<dt>Host prerequisites</dt><dd><code>cc,ld</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_interpreter, cap_loader, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-linux-aarch64-gnu-release" data-profile="bootstrap" data-platform="linux-aarch64" data-abi="gnu" data-tier="stable" data-state="missing">
+<div class="dl-row-head"><h3><code>linux-aarch64</code> · <code>abi=gnu</code> · stable tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-linux-aarch64-gnu-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>aarch64-unknown-linux-gnu</code> (<code>abi=gnu</code>, tier: <code>stable</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>cc,ld</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-darwin-arm64-macho-release" data-profile="bootstrap" data-platform="darwin-arm64" data-abi="macho" data-tier="stable" data-state="missing">
+<div class="dl-row-head"><h3><code>darwin-arm64</code> · <code>abi=macho</code> · stable tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-darwin-arm64-macho-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>aarch64-apple-darwin</code> (<code>abi=macho</code>, tier: <code>stable</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>clang,xcode-clt</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-windows-x86_64-gnu-release" data-profile="bootstrap" data-platform="windows-x86_64" data-abi="gnu" data-tier="stable" data-state="missing">
+<div class="dl-row-head"><h3><code>windows-x86_64</code> · <code>abi=gnu</code> · stable tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-windows-x86_64-gnu-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>x86_64-pc-windows-gnu</code> (<code>abi=gnu</code>, tier: <code>stable</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>mingw-w64</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-windows-x86_64-msvc-msvc-release" data-profile="bootstrap" data-platform="windows-x86_64-msvc" data-abi="msvc" data-tier="stable" data-state="missing">
+<div class="dl-row-head"><h3><code>windows-x86_64-msvc</code> · <code>abi=msvc</code> · stable tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-windows-x86_64-msvc-msvc-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>x86_64-pc-windows-msvc</code> (<code>abi=msvc</code>, tier: <code>stable</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>msvc,windows-sdk</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-darwin-x86_64-macho-release" data-profile="bootstrap" data-platform="darwin-x86_64" data-abi="macho" data-tier="experimental" data-state="missing">
+<div class="dl-row-head"><h3><code>darwin-x86_64</code> · <code>abi=macho</code> · experimental tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-darwin-x86_64-macho-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>x86_64-apple-darwin</code> (<code>abi=macho</code>, tier: <code>experimental</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>clang,xcode-clt</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-windows-aarch64-gnu-release" data-profile="bootstrap" data-platform="windows-aarch64" data-abi="gnu" data-tier="experimental" data-state="missing">
+<div class="dl-row-head"><h3><code>windows-aarch64</code> · <code>abi=gnu</code> · experimental tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-windows-aarch64-gnu-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>aarch64-pc-windows-gnu</code> (<code>abi=gnu</code>, tier: <code>experimental</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>mingw-w64</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-linux-riscv64-gnu-release" data-profile="bootstrap" data-platform="linux-riscv64" data-abi="gnu" data-tier="experimental" data-state="missing">
+<div class="dl-row-head"><h3><code>linux-riscv64</code> · <code>abi=gnu</code> · experimental tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-linux-riscv64-gnu-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>riscv64gc-unknown-linux-gnu</code> (<code>abi=gnu</code>, tier: <code>experimental</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>cc,ld</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-freebsd-x86_64-elf-release" data-profile="bootstrap" data-platform="freebsd-x86_64" data-abi="elf" data-tier="experimental" data-state="missing">
+<div class="dl-row-head"><h3><code>freebsd-x86_64</code> · <code>abi=elf</code> · experimental tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-freebsd-x86_64-elf-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>x86_64-unknown-freebsd</code> (<code>abi=elf</code>, tier: <code>experimental</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>cc,ld</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-freebsd-aarch64-elf-release" data-profile="bootstrap" data-platform="freebsd-aarch64" data-abi="elf" data-tier="experimental" data-state="missing">
+<div class="dl-row-head"><h3><code>freebsd-aarch64</code> · <code>abi=elf</code> · experimental tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-freebsd-aarch64-elf-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>aarch64-unknown-freebsd</code> (<code>abi=elf</code>, tier: <code>experimental</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>cc,ld</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+<article class="dl-row" id="row-simple-bootstrap-freebsd-riscv64-elf-release" data-profile="bootstrap" data-platform="freebsd-riscv64" data-abi="elf" data-tier="experimental" data-state="missing">
+<div class="dl-row-head"><h3><code>freebsd-riscv64</code> · <code>abi=elf</code> · experimental tier</h3><span class="st st-unproven">missing</span></div>
+<p>No Bootstrap RC archive is published for this target/ABI in this release.</p>
+<dl class="dl-meta">
+<dt>Row ID</dt><dd><code>simple-bootstrap-freebsd-riscv64-elf-release</code></dd>
+<dt>Target triple &amp; ABI</dt><dd><code>riscv64gc-unknown-freebsd</code> (<code>abi=elf</code>, tier: <code>experimental</code>, variant: <code>release</code>)</dd>
+<dt>Phase &amp; runtime ABI</dt><dd>phase <code>none</code> · runtime ABI <code>none</code> · stdlib <code>none</code></dd>
+<dt>Asset &amp; byte size</dt><dd><code>none</code> · 0 B</dd>
+<dt>SHA-256</dt><dd><code>none</code></dd>
+<dt>Host prerequisites</dt><dd><code>cc,ld</code></dd>
+<dt>Qualification ref</dt><dd><a href="https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81"><code>https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81</code></a></dd>
+<dt>Missing SDK capabilities</dt><dd><code>cap_compiler, cap_interpreter, cap_loader, cap_runtime_stdlib, cap_build_runner, cap_test_runner, cap_spm, cap_scv_local, cap_check_fmt_lint_doc, cap_doctor</code></dd>
+</dl></article>
+</div>
+</section>
+<section class="card" id="verify-offline">
+<h2>Offline SHA-256 Verification &amp; <code>simple doctor</code></h2>
+<p>Always verify the downloaded archive SHA-256 offline against the manifest digest above before extracting or executing:</p>
+<code class="dl-cmd"># Linux&#10;sha256sum &lt;asset_name&gt;&#10;&#10;# macOS&#10;shasum -a 256 &lt;asset_name&gt;&#10;&#10;# Windows (PowerShell)&#10;Get-FileHash &lt;asset_name&gt; -Algorithm SHA256</code>
+<p>On a qualified Developer SDK installation, run <code>simple doctor</code> to verify the compiler, runtime/stdlib, host linker prerequisites, build/test runners, and local SCV inventory offline (no gateway server required).</p>
 </section>
 <section class="card" id="split-ecosystem-packages">
 <h2>Split Ecosystem Packages <span class="pct">9 Git-source available · 4 / 9 releases published</span></h2>
@@ -147,5 +322,13 @@
 <dt>Public registry (<code>@ormastes/simple-media-editor</code>)</dt><dd>pending admission (<code>simple_registry</code> <code>public_install_enabled: false</code>)</dd>
 </dl></article>
 </div></section>
-<footer>Generated by <code>scripts/downloads_page.sh</code> from the no-release manifest. · <a href="../index.html">Capability dashboard</a></footer>
+<footer>Generated by <code>scripts/downloads_page.sh</code> from <code>simple-downloads-v1</code> (generated_at: <code>2026-12-22T11:26:54Z</code>, manifest_sha256: <code>b890e215a0606188703b10a53aad8c7e7a31db838bb84d8ee227a9ac2d53bbb3</code>). · <a href="../index.html">Capability dashboard</a> · <a href="../tools.html">Source tool inventory</a></footer>
+<script>(function(){
+var ts=document.getElementById("dl-target-select"),rs=document.getElementById("dl-tier-select"),ps=document.getElementById("dl-profile-select");
+if(!ts||!rs||!ps)return;
+function apply(){var tv=ts.value,rv=rs.value,pv=ps.value,rows=document.querySelectorAll(".dl-row");
+for(var i=0;i<rows.length;i++){var el=rows[i],tp=el.getAttribute("data-platform")+"|"+el.getAttribute("data-abi"),tr=el.getAttribute("data-tier"),pr=el.getAttribute("data-profile");
+var ok=(tv==="all"||tv===tp)&&(rv==="all"||rv===tr)&&(pv==="all"||pv===pr);el.classList.toggle("dl-hidden",!ok);}}
+ts.addEventListener("change",apply);rs.addEventListener("change",apply);ps.addEventListener("change",apply);
+})();</script>
 </main></body></html>
