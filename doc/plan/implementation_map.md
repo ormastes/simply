@@ -508,6 +508,8 @@ Required workflows use the existing capability registry and its feature, usabili
 
 The [world software delivery plan](world_software_delivery_plan.md) reconciles existing product source and older physical emulation evidence. It assigns a grade, work state and next verification event to each catalog kind and specialized workflow. See the [delivery tracker](../../data/software_delivery_plan.sdn).
 
+The [implementation progress database plan](software_implementation_progress_db_plan.md) extends the catalog with dated per-kind and per-target implementation observations. It uses the existing subject, kind and product IDs.
+
 ### Catalog to-do
 
 - [x] Establish subject, kind and product schemas and a dated starter inventory.

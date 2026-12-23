@@ -19,6 +19,10 @@ Work states are independent. `unassessed` means the audit could not establish sc
 
 The existing 77 subject nodes and 110 external/reference and ecosystem software records remain catalog data. The tracker supplements the three tables without altering their identities. `subjects` → `software_kinds` → `software_products` remains the catalog join. The work package filter connects a delivery record to one or more existing kinds and keeps each profile testable.
 
+## Related delivery and data plans
+
+The [connectivity, firmware, and gateway plan](connectivity_firmware_and_gateway_plan.md) adds 16 work packages for Wi-Fi, Bluetooth, USB, Type-C/PD, USB4/Thunderbolt and OPNsense-style router/firewall features. The [implementation progress database plan](software_implementation_progress_db_plan.md) defines a fourth catalog table for kind, repo, implementation state and scoped quality. The current tracker includes 101 kind rows and 62 specialized work packages, with 31 packages marked not started.
+
 ## Reconciled existing work
 
 | Area | Reusable implementation or result | Evidence boundary and next test |
@@ -45,12 +49,12 @@ The existing 77 subject nodes and 110 external/reference and ecosystem software 
 | P0 | Linux SDK and common release receipt | Exact archive installs and an external build/test runs on a clean host. |
 | P1 | Shared workbench/document/job/device boundaries, old emulation retests, OS and content-tool slices | Two consumers, scoped provider compatibility and replayable fixtures. |
 | P2 | Mechanical CAD and factory simulation, automotive service and workshop tools, table kiosk, US/KR tax/payments, research volume and administrative prototypes | End-to-end fictitious or fixture workflow with independently checked outputs and recovery. |
-| P3 | Vehicle CAD profiles, solver validation, target profiles, eight additional markets, advanced imaging and media | Per-product API, artifact, jurisdiction/target, and quality receipts. Scope the eight markets before admission. |
+| P3 | Vehicle CAD profiles, solver validation, target profiles, eight additional markets, advanced imaging and media, USB-C/USB4 dock and radio coexistence profiles | Per-product API, artifact, jurisdiction/target, and quality receipts. Scope the eight markets before admission. |
 | P4 | Weather research replay, wider industrial/hardware and regulated evaluation, optional receivable factoring | Scope-specific baselines and approvals where required by the domain, supported release gate and audited controls. |
 
 - [x] Reconcile the old catalog, current named workspaces, older physical emulation plans and retained scoped results in the delivery tracker.
 - [ ] Confirm owners and proposed contract shapes with two consuming code paths each.
-- [ ] Validate tracker IDs, allowable states and evidence before projecting delivery rows into the live site.
+- [ ] Validate tracker IDs, allowable states and evidence before projecting delivery rows into the live site. Import reviewed repo, target, state and grade observations into the fourth table.
 - [ ] Link product-owned SSpec and clean-install receipts. Keep failed and expired results visible.
 - [ ] Add intake/checklist pages for currently unmapped LCC subjects and maintain dated source snapshots.
 
