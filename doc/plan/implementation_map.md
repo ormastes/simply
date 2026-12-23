@@ -506,6 +506,8 @@ Product identities use upstream publisher evidence and stable internal IDs. Stor
 
 Required workflows use the existing capability registry and its feature, usability and performance evidence. A documented external product supplies a reference workflow. A Simple production claim requires a reproducible installed-tool test on the declared target. Catalog row counts and release readiness have separate denominators.
 
+The [world software delivery plan](world_software_delivery_plan.md) reconciles existing product source and older physical emulation evidence. It assigns a grade, work state and next verification event to each catalog kind and specialized workflow. See the [delivery tracker](../../data/software_delivery_plan.sdn).
+
 ### Catalog to-do
 
 - [x] Establish subject, kind and product schemas and a dated starter inventory.

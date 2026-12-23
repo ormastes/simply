@@ -18,6 +18,8 @@ Showcase, capability registry and example corpus for implementing the world's ma
 | `data/downloads_manifest.sdn`, `data/split_packages.sdn` | Download channels for Simple releases and the split ecosystem packages |
 | `doc/plan/implementation_map.md` | Implementation map: infrastructure and application-domain catalogs, scoring model, dependency map and wave plan |
 | `data/software_catalog_seed.sql` | SQLite seed for library subjects, software kinds and named software products |
+| `data/software_delivery_plan.sdn` | Software delivery work states, scoped evidence grades, ownership and next verification events |
+| `doc/plan/world_software_delivery_plan.md` | Reviewed platform, product and specialized delivery plan |
 | `doc/plan/design.md` | Design of this repository (registry format, dashboard, theme, recursion prevention) |
 | `doc/plan/split_ecosystem_downloads.md` | Download-channel matrix for the split repositories |
 | `docs/` | Generated dashboard site served by GitHub Pages (`projects.html`, `projects/<id>/`, `tools/<id>/`, `downloads/`) |
