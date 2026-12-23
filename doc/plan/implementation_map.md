@@ -35,6 +35,8 @@ At the same time, the implementation is highly asymmetric:
 * Enterprise has many real domain kernels, but they are not yet one integrated suite.
 * Cloud, distributed data, full database-server parity, collaboration, industrial control, robotics and specialist physical domains remain much less complete.
 
+The two planning catalogs define implementation scope. The [World Software Catalog](#world-software-catalog) provides the three linked data tables for subject codes, software kinds and named products.
+
 ## How the scores work
 
 The scores are my repository-audit estimates as of **August 23, 2026**, with an uncertainty of roughly ±10 percentage points.
@@ -485,6 +487,34 @@ This solves the existing problem where source presence or an `implemented: true`
 ### Exit gate
 
 Every public feature claim must resolve to executable evidence or be clearly marked as planned.
+
+---
+
+## World software catalog
+
+The [SQLite catalog seed](../../data/software_catalog_seed.sql) complements the A01–A31 application domains, I01–I38 infrastructure rows and existing evidence registry. It provides 77 book subject nodes, 101 software kinds and 110 named software products and projects, including eight independently sourced distribution observations. The subject seed includes all 21 Library of Congress Classification class letters and selected finer divisions. Counts describe this curated seed.
+
+| Table | Ownership and relationships |
+|---|---|
+| `subjects` | Stable subject ID, scheme, original code, caption, explicit parent, authority, observation date and legacy domain references. LCC ranges are browse nodes. Local extensions use a separate scheme and can link to LCC parents. |
+| `software_kinds` | Stable kind ID and optional parent, functional scope, primary subject relationship and secondary subject links. Keep embedded OS, RTOS, RTOS kernel, embedded Linux distribution, image builder and firmware distinct. |
+| `software_products` | Stable software identity, publisher, primary kind, documented workflow, official source, observation date, secondary kinds and dated catalog observations. Each catalog observation carries an external listing ID, source and delivery context. |
+
+Use the [Library of Congress schedules](https://www.loc.gov/aba/publications/FreeLCC/freelcc.html) for book classification and [LC F 710](https://www.loc.gov/aba/publications/FreeCSM/F710.pdf) for cataloging software. Store versioned and licensed academic or occupational crosswalks with their matching relationship. Assign a local subject when an identifiable user, working objects and measurable outcome justify a distinct workflow. Inventory the tools, reusable libraries and providers the workflow actually needs.
+
+Product identities use upstream publisher evidence and stable internal IDs. Store listings, package names, hosted offers, architecture, board support, release status, and geographic availability are dated observations. Preserve distinct forks, major product identities and independently maintained variants. Resolve ambiguous title matches by review. Package coordinates and catalog identifiers are aliases for discovery and provenance. Check API permissions, terms and source reuse rights before bulk collection. Collect a bounded sample where an approved full listing feed is unavailable. Publish the source frame, observation date and unresolved gaps with every aggregate.
+
+Required workflows use the existing capability registry and its feature, usability and performance evidence. A documented external product supplies a reference workflow. A Simple production claim requires a reproducible installed-tool test on the declared target. Catalog row counts and release readiness have separate denominators.
+
+### Catalog to-do
+
+- [x] Establish subject, kind and product schemas and a dated starter inventory.
+- [ ] Add an import validator for acyclic hierarchies, secondary references, quarantined matches, provenance, and package/listing identity. Enable foreign keys on every database connection.
+- [ ] Add reviewed crosswalks for mobile, desktop, Linux packages, cloud and enterprise offers, extensions, games, scientific tools and embedded systems. Retain the original channel labels and locale.
+- [ ] Generate a subject browser, software-kind hierarchy and searchable named-product index. Show source and observation date per entry and coverage by source, locale and kind.
+- [ ] Map the legacy A01–A31 and I01–I38 rows to reusable dependencies and required workflow tests. Verify the developer SDK, education, GIS, creative and embedded examples through their normal entry points.
+
+The seed is transactional and intended for a fresh SQLite database with JSON support. Query `subjects` → `software_kinds` → `software_products` through the primary foreign keys. Use `json_each` to expand reviewed secondary relationships and catalog observations. Additive JSON relationships are validated at import. The site can read a generated projection after the importer and dashboard steps land.
 
 ---
 
