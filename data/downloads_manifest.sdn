@@ -1,11 +1,11 @@
 schema: simple-downloads-v1
-release_tag: rc-1.0.0-rc.81
-version: 1.0.0-rc.81
+release_tag: rc-1.0.0-rc.82
+version: 1.0.0-rc.82
 channel: rc
-source_revision: c402a4f298aaa73f79675a105977c3f97db4f873
+source_revision: 242247afb1d2d7a0ba95bb7a92ecb108ecf0a9b2
 release_status: bootstrap_only
-generated_at: 2026-12-22T11:26:54Z
-provenance: github-release:ormastes/simple@rc-1.0.0-rc.81
+generated_at: 2026-12-22T14:43:36Z
+provenance: github-release:ormastes/simple@rc-1.0.0-rc.82
 rows:
   - id: simple-bootstrap-linux-x86_64-gnu-release
     product_id: simple-bootstrap
@@ -19,16 +19,16 @@ rows:
     state: qualified
     withdrawn_reason: none
     superseded_by: none
-    asset_name: simple-bootstrap-1.0.0-rc.81-linux-x86_64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.81/simple-bootstrap-1.0.0-rc.81-linux-x86_64.spk
-    byte_length: 320561610
-    sha256: b7e550143d34ec60be477ee94c760e01a94953de8c1f7098c261618faff19088
+    asset_name: simple-bootstrap-1.0.0-rc.82-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-x86_64.spk
+    byte_length: 291366289
+    sha256: dfff27c58bf4bd7b29f6aa0ec8624a562f59c979b8d59b20c019d96ab5d68f3e
     runtime_abi: bootstrap-phase1
-    stdlib_id: core-1.0.0-rc.81
-    producer_digest: b7e550143d34ec60be477ee94c760e01a94953de8c1f7098c261618faff19088
+    stdlib_id: core-1.0.0-rc.82
+    producer_digest: dfff27c58bf4bd7b29f6aa0ec8624a562f59c979b8d59b20c019d96ab5d68f3e
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: bin/simple
     cap_interpreter: none
     cap_loader: none
@@ -47,24 +47,24 @@ rows:
     abi: gnu
     tier: stable
     variant: release
-    phase: none
-    state: missing
+    phase: 1
+    state: qualified
     withdrawn_reason: none
     superseded_by: none
-    asset_name: none
-    asset_url: none
-    byte_length: 0
-    sha256: none
-    runtime_abi: none
-    stdlib_id: none
-    producer_digest: none
+    asset_name: simple-bootstrap-1.0.0-rc.82-linux-aarch64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-aarch64.spk
+    byte_length: 291698335
+    sha256: a23e637bd58e71aafe0e6fcbfe766d33e50f7d72344440ab83ec8a98bad8f353
+    runtime_abi: bootstrap-phase1
+    stdlib_id: core-1.0.0-rc.82
+    producer_digest: a23e637bd58e71aafe0e6fcbfe766d33e50f7d72344440ab83ec8a98bad8f353
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
-    cap_compiler: none
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    cap_compiler: bin/simple
     cap_interpreter: none
     cap_loader: none
-    cap_runtime_stdlib: none
+    cap_runtime_stdlib: lib/core
     cap_build_runner: none
     cap_test_runner: none
     cap_spm: none
@@ -92,7 +92,7 @@ rows:
     producer_digest: none
     host_prerequisites: clang,xcode-clt
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -124,7 +124,7 @@ rows:
     producer_digest: none
     host_prerequisites: mingw-w64
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -156,7 +156,7 @@ rows:
     producer_digest: none
     host_prerequisites: msvc,windows-sdk
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -188,7 +188,7 @@ rows:
     producer_digest: none
     host_prerequisites: clang,xcode-clt
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -220,7 +220,7 @@ rows:
     producer_digest: none
     host_prerequisites: mingw-w64
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -239,24 +239,24 @@ rows:
     abi: gnu
     tier: experimental
     variant: release
-    phase: none
-    state: missing
+    phase: 1
+    state: qualified
     withdrawn_reason: none
     superseded_by: none
-    asset_name: none
-    asset_url: none
-    byte_length: 0
-    sha256: none
-    runtime_abi: none
-    stdlib_id: none
-    producer_digest: none
+    asset_name: simple-bootstrap-1.0.0-rc.82-linux-riscv64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-riscv64.spk
+    byte_length: 294666456
+    sha256: 1255d9bc344629ceb1c849707d7a0d100f0e61cdd8e5764f8478c001bbc4b365
+    runtime_abi: bootstrap-phase1
+    stdlib_id: core-1.0.0-rc.82
+    producer_digest: 1255d9bc344629ceb1c849707d7a0d100f0e61cdd8e5764f8478c001bbc4b365
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
-    cap_compiler: none
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    cap_compiler: bin/simple
     cap_interpreter: none
     cap_loader: none
-    cap_runtime_stdlib: none
+    cap_runtime_stdlib: lib/core
     cap_build_runner: none
     cap_test_runner: none
     cap_spm: none
@@ -271,24 +271,24 @@ rows:
     abi: elf
     tier: experimental
     variant: release
-    phase: none
-    state: missing
+    phase: 1
+    state: qualified
     withdrawn_reason: none
     superseded_by: none
-    asset_name: none
-    asset_url: none
-    byte_length: 0
-    sha256: none
-    runtime_abi: none
-    stdlib_id: none
-    producer_digest: none
+    asset_name: simple-bootstrap-1.0.0-rc.82-freebsd-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-freebsd-x86_64.spk
+    byte_length: 289264976
+    sha256: adabf8ceee7e56613807cf2e24ad0b4ea8ecc1f65fd7b245a3f88c9d85bcb654
+    runtime_abi: bootstrap-phase1
+    stdlib_id: core-1.0.0-rc.82
+    producer_digest: adabf8ceee7e56613807cf2e24ad0b4ea8ecc1f65fd7b245a3f88c9d85bcb654
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
-    cap_compiler: none
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    cap_compiler: bin/simple
     cap_interpreter: none
     cap_loader: none
-    cap_runtime_stdlib: none
+    cap_runtime_stdlib: lib/core
     cap_build_runner: none
     cap_test_runner: none
     cap_spm: none
@@ -316,7 +316,7 @@ rows:
     producer_digest: none
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -348,7 +348,7 @@ rows:
     producer_digest: none
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.81
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
