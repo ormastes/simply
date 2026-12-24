@@ -7,19 +7,11 @@ on:
       - 'data/projects.sdn'
       - 'data/project_observations.sdn'
       - 'scripts/check_spm_and_ci.sh'
+      - 'test/check_spm_and_ci_test.sh'
       - '.github/workflows/spm-ecosystem-check.yml'
   schedule:
     - cron: '45 */6 * * *'
   workflow_dispatch:
-    inputs:
-      spm_slot:
-        description: "SPM slot selector (auto or all)"
-        required: false
-        default: "all"
-        type: choice
-        options:
-          - "all"
-          - "auto"
 
 permissions:
   contents: read
@@ -27,66 +19,16 @@ permissions:
 jobs:
   verify-ecosystem-ci-and-spm:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - name: Checkout simply
         uses: actions/checkout@v4
 
-      - name: Checkout ormastes/simple main (shallow)
-        uses: actions/checkout@v4
-        with:
-          repository: ormastes/simple
-          ref: main
-          path: _simple_src
-          fetch-depth: 1
+      - name: Test the check itself
+        run: sh test/check_spm_and_ci_test.sh
 
-      - name: Resolve latest linux-x86_64 RC compiler
+      - name: Verify observations, split-repo CI, manifests, and installs with the shipped spm
         shell: sh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          mkdir -p _sdk "$RUNNER_TEMP/rc-cache"
-          if sh _simple_src/scripts/release/deploy-gh-rc-local.shs --platform linux-x86_64 --dest "$PWD/_sdk" --cache-dir "$RUNNER_TEMP/rc-cache"; then
-            if [ -x "$PWD/_sdk/simple" ]; then
-              echo "SIMPLE_BIN=$PWD/_sdk/simple" >> "$GITHUB_ENV"
-              exit 0
-            fi
-          fi
-
-          echo "deploy-gh-rc-local did not populate _sdk/simple; resolving newest linux-x86_64 RC .spk via gh release"
-          tag=""
-          asset=""
-          sha_asset=""
-          for cand_tag in $(gh release list --repo ormastes/simple --limit 40 --json tagName --jq '.[].tagName'); do
-            case "$cand_tag" in
-              rc-*|compiler-v*)
-                assets=$(gh release view "$cand_tag" --repo ormastes/simple --json assets --jq '.assets[].name')
-                cand_spk=$(printf '%s\n' "$assets" | grep -E '^simple-bootstrap-.*-linux-x86_64\.spk$' | head -n 1 || true)
-                if [ -n "$cand_spk" ] && printf '%s\n' "$assets" | grep -Fx "${cand_spk}.sha256" >/dev/null 2>&1; then
-                  tag="$cand_tag"
-                  asset="$cand_spk"
-                  sha_asset="${cand_spk}.sha256"
-                  break
-                fi
-                ;;
-            esac
-          done
-          [ -n "$tag" ] && [ -n "$asset" ] || { echo "ERROR: no attested linux-x86_64 RC .spk found" >&2; exit 1; }
-          echo "Downloading $tag ($asset)"
-          gh release download "$tag" --repo ormastes/simple -p "$asset" -p "$sha_asset" -D "$RUNNER_TEMP/rc-cache" --clobber
-          (cd "$RUNNER_TEMP/rc-cache" && sha256sum -c "$sha_asset")
-          tar -xzf "$RUNNER_TEMP/rc-cache/$asset" -C "$PWD/_sdk" --strip-components=1
-          simple_bin=$(find "$PWD/_sdk" -maxdepth 3 -type f \( -name simple -o -name simple-runtime \) | head -n 1 || true)
-          [ -n "$simple_bin" ] && [ -x "$simple_bin" ] || { echo "ERROR: simple binary not found in _sdk" >&2; exit 1; }
-          echo "SIMPLE_BIN=$simple_bin" >> "$GITHUB_ENV"
-
-
-      - name: Verify observations, split-repo CI, manifests, and live SPM downloads
-        shell: sh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          _slot="${{ github.event.inputs.spm_slot || 'auto' }}"
-          sh scripts/check_spm_and_ci.sh --live-spm --spm-slot "$_slot" --simple-repo "$PWD/_simple_src" ${SIMPLE_BIN:+--simple-bin "$SIMPLE_BIN"}
+        run: sh scripts/check_spm_and_ci.sh --live-spm
