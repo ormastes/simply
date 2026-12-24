@@ -226,7 +226,7 @@ END {
     printf "<div class=big>%d%%<span> composite over the %d row(s) with evidence</span></div>", int(compsum / proven + 0.5), proven
   else
     printf "<div class=big>—<span> no row has test evidence</span></div>"
-  printf "<p class=links><a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md\">implementation map</a> · <a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/completion_criteria.md\">completion criteria</a> · <a href=\"projects.html\">project proofs</a> · <a href=\"tools.html\">tools</a> · <a href=\"downloads/\">downloads</a> · <a href=\"https://github.com/ormastes/simply/tree/main/examples\">examples</a></p></header><main>"
+  printf "<p class=links><a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md\">implementation map</a> · <a href=\"https://github.com/ormastes/simply/blob/main/doc/plan/completion_criteria.md\">completion criteria</a> · <a href=\"projects.html\">project proofs</a> · <a href=\"tools.html\">tools</a> · <a href=\"downloads/\">downloads</a> · <a href=\"delivery/\">delivery progress</a> · <a href=\"https://github.com/ormastes/simply/tree/main/examples\">examples</a></p></header><main>"
 
   # --- staleness banner ---
   nw = 0
@@ -307,6 +307,7 @@ case "$proof_status" in
   *) echo "FAIL: project proof page could not be rendered safely" >&2; exit 2;;
 esac
 sh scripts/downloads_page.sh --last-good docs/downloads/index.html || exit 2
+sh scripts/delivery_tracker_db.shs page || exit 2
 
 STALE=0
 if [ -s "$TMP/warn" ] || [ -s "$TMP/warn.derived" ]; then STALE=1; fi

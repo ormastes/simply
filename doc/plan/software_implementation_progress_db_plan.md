@@ -25,6 +25,27 @@ A row can carry E3 for a seeded Wi-Fi manager fixture while the physical station
 5. Importer validates test semantics. E3 requires a passing declared test. E4 requires an independently reproducible installed workflow. E5 requires the published scope’s acceptance, recovery and performance matrix. Derive grade currentness from the exact artifact, target, observation and linked receipt rather than a date-only promotion.
 6. Generate subject, kind, repo and work-state projections from latest observations. Show history and allow filters for target, evidence grade, and proposed/existing repo. Count functional coverage by distinct kinds, never by number of observations or providers.
 
+## Import mapping
+
+`scripts/delivery_tracker_db.shs` validates the [delivery tracker](../../data/software_delivery_plan.sdn) and has three modes. `check` prints a summary, `sql` prints the import to load after the seed and the schema, and `page` renders the [delivery progress page](../../docs/delivery/index.html). `scripts/update_site.sh` runs `page`, so the daily job refreshes it.
+
+| Column | Value from the tracker |
+|---|---|
+| `kind_id` | Each `kind_refs` entry. A work package with several kinds becomes one row per kind. |
+| `product_id` | NULL. The tracker names no catalog product. |
+| `implementation_key` | Tracker ID. |
+| `target_key` | `catalog` for kind rows, `unspecified` for work packages. |
+| `recorded_at_utc` | Midnight KST at the start of the header's baseline day. 2026-12-23 KST is `2026-12-22T15:00:00Z`, so any later observation on that day sorts after the baseline. |
+| `owner_label` | Owner text, unchanged. |
+| `repo_state`, `repository_url` | `existing` with a URL only when the whole owner text is one known ormastes repository. `proposed` without a URL when any part of the owner is marked "(proposed)". `unassigned` without a URL for every other owner, including several repositories or a repository plus an unnamed party, because no single repository is assigned. A single name that is not a known repository fails validation. |
+| `work_state`, `quality_grade`, `next_event` | Tracker values, unchanged. |
+| `evidence_url` | `baseline_source` for E1 and E2, where a baseline or design link is enough. NULL for E0, which claims nothing. |
+| `evidence_scope`, `source_revision`, `artifact_id` | NULL. The tracker does not hold them. |
+
+Label and phase have no column in the table. The page reads them from the tracker by ID.
+
+Rows at E3 or higher need an evidence scope that the tracker does not hold. They are not imported. The script and the page list them as staged for review, and the page counts leave them out. Their state and grade are still checked against the schema, using placeholder evidence that is rolled back. To import one, record its reviewed scope and evidence link first.
+
 ## Example queries
 
 ```sql
@@ -43,4 +64,4 @@ WHERE i.position = 1
 ORDER BY k.label, i.implementation_key, i.target_key;
 ```
 
-Implementation sequence is schema validation, reviewed import from the SDN tracker, then a site projection with the existing proof pipeline. The schema defines the new relation. Import and site integration are tracked delivery steps.
+Implementation sequence is schema validation, reviewed import from the SDN tracker, then a site projection with the existing proof pipeline. The schema defines the new relation. Validation, the baseline import and the delivery page are in place. History, filters, and scoped evidence for staged rows are the remaining steps.
