@@ -1,0 +1,202 @@
+#!/bin/sh
+# Validate data/software_delivery_plan.sdn and project it into the
+# software_implementations table (doc/plan/software_implementation_progress_db_plan.md).
+#
+#   check   validate and print the import summary
+#   sql     print the import SQL; load it after the catalog seed and the schema
+#   page    render docs/delivery/index.html from the latest observations
+#
+# The schema's own constraints decide which state/grade pairs are valid.
+# Exit codes: 0 = ok, 1 = invalid tracker (offending rows on stderr), 2 = usage/environment.
+set -eu
+LC_ALL=C; export LC_ALL
+root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+tracker="$root/data/software_delivery_plan.sdn"
+mode=${1:-check}
+case "$mode" in check|sql|page) ;; *) echo "usage: $0 [check|sql|page]" >&2; exit 2;; esac
+command -v sqlite3 >/dev/null 2>&1 || { echo 'FAIL: sqlite3 is required' >&2; exit 2; }
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+
+# Structure checks SQL cannot see, then one staging INSERT per row and kind ref.
+awk -v q="'" '
+  function bad(m) { print "FAIL: tracker line " NR ": " $1 ": " m > "/dev/stderr"; failed = 1 }
+  function str(s) { gsub(q, q q, s); return q s q }
+  BEGIN { FS = "|"
+    # Owners that are exactly one existing ormastes repository.
+    n = split("simple simple-caret-suite simple-erp simple-ide simple-media-editor simple-os simple-payment simple-restaurant", r, " ")
+    for (i = 1; i <= n; i++) repo[r[i]] = 1
+    print "BEGIN;"
+    print "CREATE TABLE tracker_rows (line INTEGER PRIMARY KEY, id TEXT, area TEXT, label TEXT, work_state TEXT, grade INTEGER, phase TEXT, owner TEXT, next_event TEXT, baseline_source TEXT, repo_state TEXT, repository_url TEXT);"
+    print "CREATE TABLE tracker_refs (line INTEGER, position INTEGER, kind_id TEXT);"
+    print "CREATE TABLE tracker_baseline (recorded_at_utc TEXT);"
+  }
+  { sub(/\r$/, "") }
+  NR == 1 {
+    if ($0 !~ /, [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] KST$/) { bad("header has no \", YYYY-MM-DD KST\" baseline date"); next }
+    # Midnight KST (UTC+9) that starts the baseline day.
+    print "INSERT INTO tracker_baseline VALUES (strftime(" str("%Y-%m-%dT%H:%M:%SZ") ", " str(substr($0, length($0) - 13, 10)) ", " str("-9 hours") "));"
+  }
+  /^#/ || /^$/ { next }
+  NF != 10 { bad("expected 10 fields, found " NF); next }
+  {
+    rows++
+    for (i = 1; i <= NF; i++) if ($i ~ /^ *$/ || $i ~ /[[:cntrl:]]/) bad("field " i " is empty or has a control character")
+    if ($1 in seen) bad("duplicate ID, first used on line " seen[$1]); else seen[$1] = NR
+    if ($2 != "kind" && $2 != "work-package") bad("unknown area " $2)
+    if ($2 == "kind" && $3 != $1) bad("kind row must reference its own kind, not " $3)
+    if ($10 !~ /^https:\/\/[^ ]+$/) bad("baseline source is not an https URL")
+    state = "unassigned"; url = "NULL"
+    if ($8 in repo) { state = "existing"; url = str("https://github.com/ormastes/" $8) }
+    else if ($8 ~ /\(proposed\)/) state = "proposed"
+    else if ($8 != "unassigned" && $8 !~ / [\/+] /) bad("owner is not a known repository: " $8)
+    printf "INSERT INTO tracker_rows VALUES (%d", NR
+    for (i = 1; i <= NF; i++) if (i != 3) printf ", %s", str($i)
+    print ", " str(state) ", " url ");"
+    n = split($3, k, ",")
+    for (i = 1; i <= n; i++) {
+      if ((NR, k[i]) in ref) bad("repeated kind reference " k[i])
+      ref[NR, k[i]] = 1
+      print "INSERT INTO tracker_refs VALUES (" NR ", " i ", " str(k[i]) ");"
+    }
+  }
+  END { print "COMMIT;"; if (!rows) { print "FAIL: tracker has no rows" > "/dev/stderr"; failed = 1 } exit failed }
+' "$tracker" > "$tmp/rows.sql" || exit 1
+
+# Tracker rows at E3 or higher have no evidence_scope, so they are staged, never
+# imported. Their state and grade still have to satisfy the schema: insert them
+# with placeholder evidence, note what was accepted, and roll the placeholders back.
+cat > "$tmp/import.sql" <<'SQL'
+CREATE VIEW staged AS SELECT * FROM tracker_rows WHERE grade >= 3;
+CREATE TEMP TABLE problems (line INTEGER, message TEXT);
+INSERT INTO problems SELECT line, 'unknown kind reference ' || kind_id
+  FROM tracker_refs WHERE kind_id NOT IN (SELECT kind_id FROM software_kinds);
+INSERT INTO problems SELECT 1, 'baseline is not a valid date'
+  FROM tracker_baseline WHERE recorded_at_utc IS NULL;
+
+BEGIN;
+INSERT OR IGNORE INTO software_implementations
+SELECT r.kind_id, NULL, s.id, 'schema-probe', b.recorded_at_utc, s.owner, 'existing', 'https://invalid.example/',
+       s.work_state, s.grade, 'probe', 'https://invalid.example/', 'probe', 'probe', s.next_event
+FROM staged s JOIN tracker_refs r USING (line) CROSS JOIN tracker_baseline b
+WHERE r.kind_id IN (SELECT kind_id FROM software_kinds);
+.output accepted.sql
+SELECT DISTINCT 'INSERT INTO accepted VALUES (' || quote(implementation_key) || ');' FROM software_implementations;
+.output
+ROLLBACK;
+CREATE TEMP TABLE accepted (id TEXT);
+.read accepted.sql
+
+INSERT OR IGNORE INTO software_implementations
+SELECT r.kind_id, NULL, t.id, CASE t.area WHEN 'kind' THEN 'catalog' ELSE 'unspecified' END,
+       b.recorded_at_utc, t.owner, t.repo_state, t.repository_url, t.work_state, t.grade,
+       NULL, CASE WHEN t.grade > 0 THEN t.baseline_source END, NULL, NULL, t.next_event
+FROM tracker_rows t JOIN tracker_refs r USING (line) CROSS JOIN tracker_baseline b
+WHERE t.line NOT IN (SELECT line FROM staged) AND r.kind_id IN (SELECT kind_id FROM software_kinds)
+ORDER BY t.line, r.position;
+INSERT INTO accepted SELECT DISTINCT implementation_key FROM software_implementations;
+INSERT INTO problems SELECT line, 'schema rejects state ' || work_state || ' with grade ' || grade
+  FROM tracker_rows
+  WHERE id NOT IN (SELECT id FROM accepted) AND line NOT IN (SELECT line FROM problems);
+
+SELECT 'FAIL: tracker line ' || p.line || ': ' || coalesce(t.id, 'header') || ': ' || p.message
+FROM problems p LEFT JOIN tracker_rows t USING (line) ORDER BY p.line, p.message;
+SQL
+cat "$root/data/software_catalog_seed.sql" "$root/data/software_implementation_progress_schema.sql" \
+  "$tmp/rows.sql" "$tmp/import.sql" > "$tmp/load.sql"
+(cd "$tmp" && sqlite3 -batch -bail tracker.db < load.sql > problems) || { echo 'FAIL: tracker did not load into SQLite' >&2; exit 2; }
+if [ -s "$tmp/problems" ]; then tr -d '\r' < "$tmp/problems" >&2; exit 1; fi
+
+# Query from stdin, tab-separated, without the CR a Windows sqlite3 adds.
+query() {
+  (cd "$tmp" && sqlite3 -batch -bail -list -separator "$(printf '\t')" tracker.db > out) || { echo 'FAIL: tracker query failed' >&2; exit 2; }
+  tr -d '\r' < "$tmp/out"
+}
+
+query > "$tmp/summary" <<'SQL'
+SELECT 'PASS: ' || (SELECT count(*) FROM tracker_rows) || ' tracker rows valid; imported '
+  || (SELECT count(DISTINCT implementation_key) FROM software_implementations) || ' as '
+  || (SELECT count(*) FROM software_implementations) || ' observations; staged '
+  || (SELECT count(*) FROM staged) || ' for review (no evidence scope)';
+SELECT 'staged: ' || id || ' (' || area || ', ' || work_state || ', E' || grade || ')' FROM staged ORDER BY line;
+SQL
+
+case "$mode" in
+check) cat "$tmp/summary" ;;
+sql)
+  sed 's/^/-- /' "$tmp/summary"
+  echo 'BEGIN;'
+  query <<'SQL'
+SELECT 'INSERT INTO software_implementations VALUES (' || quote(kind_id) || ', ' || quote(product_id) || ', '
+  || quote(implementation_key) || ', ' || quote(target_key) || ', ' || quote(recorded_at_utc) || ', '
+  || quote(owner_label) || ', ' || quote(repo_state) || ', ' || quote(repository_url) || ', '
+  || quote(work_state) || ', ' || quote(quality_grade) || ', ' || quote(evidence_scope) || ', '
+  || quote(evidence_url) || ', ' || quote(source_revision) || ', ' || quote(artifact_id) || ', '
+  || quote(next_event) || ');'
+FROM software_implementations ORDER BY rowid;
+SQL
+  echo 'COMMIT;'
+  ;;
+page)
+  query > "$tmp/data" <<'SQL'
+CREATE TEMP VIEW latest AS
+SELECT * FROM (
+  SELECT i.*, ROW_NUMBER() OVER (
+    PARTITION BY kind_id, implementation_key, target_key ORDER BY recorded_at_utc DESC
+  ) AS position FROM software_implementations i
+) WHERE position = 1;
+SELECT 'H', (SELECT recorded_at_utc FROM tracker_baseline), (SELECT count(*) FROM tracker_rows),
+  count(DISTINCT implementation_key), (SELECT count(*) FROM staged),
+  count(DISTINCT kind_id), (SELECT count(*) FROM software_kinds) FROM latest;
+SELECT 'C', work_state, quality_grade,
+  count(DISTINCT CASE target_key WHEN 'catalog' THEN kind_id END),
+  count(DISTINCT CASE target_key WHEN 'unspecified' THEN implementation_key END)
+FROM latest GROUP BY work_state, quality_grade ORDER BY quality_grade, work_state;
+SELECT 'W', i.implementation_key, t.label, group_concat(i.label, ', '), i.work_state, i.quality_grade,
+  t.phase, i.owner_label, i.repo_state, i.repository_url, i.next_event, i.evidence_url
+FROM (SELECT l.*, k.label FROM latest l JOIN software_kinds k USING (kind_id)
+      WHERE l.target_key = 'unspecified' ORDER BY l.implementation_key, k.label) i
+JOIN tracker_rows t ON t.id = i.implementation_key
+GROUP BY i.implementation_key ORDER BY i.implementation_key;
+SELECT 'K', i.kind_id, k.label, '', i.work_state, i.quality_grade,
+  '', i.owner_label, i.repo_state, i.repository_url, i.next_event, i.evidence_url
+FROM latest i JOIN software_kinds k USING (kind_id)
+WHERE i.target_key = 'catalog' ORDER BY k.label, i.kind_id;
+SELECT 'S', id, label, area, work_state, grade, owner, next_event, baseline_source FROM staged ORDER BY line;
+SQL
+  mkdir -p "$root/docs/delivery"
+  awk '
+    function esc(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); gsub(/"/, "\\&quot;", s); return s }
+    function link(u, t) { return u == "" ? esc(t) : "<a href=\"" esc(u) "\">" esc(t) "</a>" }
+    function cell(s) { return "<td>" s "</td>" }
+    function state(s) { return cell("<span class=\"st st-" esc(s) "\">" esc(s) "</span>") }
+    function open(title, note, heads,  h, i, n) {
+      if (section) print "</table></div></section>"
+      section = 1
+      printf "<section class=\"card\"><h2>%s</h2><p>%s</p><div class=\"tblwrap\" role=\"region\" tabindex=\"0\" aria-label=\"%s\"><table><tr>", title, note, title
+      n = split(heads, h, "|"); for (i = 1; i <= n; i++) printf "<th>%s</th>", h[i]
+      print "</tr>"
+    }
+    BEGIN {
+      FS = "\t"; blob = "https://github.com/ormastes/simply/blob/main/"
+      print "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>simply — Delivery progress</title><link rel=\"stylesheet\" href=\"../glass.css\"></head><body class=\"detail\"><main><nav aria-label=\"Breadcrumb\"><a href=\"../index.html\">Simply</a> / <a href=\"../projects.html\">Projects</a> / <a href=\"../tools.html\">Tools</a> / <span aria-current=\"page\">Delivery</span></nav>"
+    }
+    $1 == "H" {
+      staged = $5
+      print "<header class=\"hero\"><h1>Delivery progress</h1><p>Latest recorded state and evidence grade of each software kind and work package.</p></header>"
+      printf "<section class=\"card\"><p>Baseline %s. %d of %d tracker rows are imported and %d are staged for review. Imported rows reference %d of the %d catalog kinds, directly or through a work package.</p><p>Grades: E0 unconfirmed, E1 foundation, E2 documented functional source, E3 scoped test, E4 clean installed workflow, E5 supported qualification. Work state is separate from grade.</p><p><a href=\"%sdata/software_delivery_plan.sdn\">Delivery tracker</a> · <a href=\"%sdoc/plan/software_implementation_progress_db_plan.md\">Record shape and import rules</a></p></section>\n", esc($2), $4, $3, $5, $6, $7, blob, blob
+      open("Counts by state and grade", "Imported rows only. Kinds are distinct catalog kinds.", "State|Grade|Kinds|Work packages")
+    }
+    $1 == "C" { print "<tr>" state($2) cell("E" $3) cell($4) cell($5) "</tr>" }
+    $1 == "W" && !w++ { open("Work packages", "Each package appears once, with every catalog kind it touches.", "ID|Work package|Kinds|State|Grade|Phase|Owner|Repository|Next event|Baseline") }
+    $1 == "K" && !k++ { open("Software kinds", "One catalog-level row per kind.", "ID|Kind|State|Grade|Owner|Repository|Next event|Baseline") }
+    $1 == "W" || $1 == "K" {
+      print "<tr><td class=\"id\">" esc($2) "</td>" cell(esc($3)) ($1 == "W" ? cell(esc($4)) : "") state($5) cell("E" $6) ($1 == "W" ? cell(esc($7)) : "") cell(esc($8)) cell(link($10, $9)) cell(esc($11)) cell($12 == "" ? "—" : link($12, "source")) "</tr>"
+    }
+    $1 == "S" && !s++ { open("Staged for review: " staged, "The tracker claims E3 or higher for these rows but records no evidence scope, so they are not imported or counted above.", "ID|Label|Area|State|Claimed grade|Owner|Next event|Baseline") }
+    $1 == "S" { print "<tr><td class=\"id\">" esc($2) "</td>" cell(esc($3)) cell(esc($4)) state($5) cell("E" $6) cell(esc($7)) cell(esc($8)) cell(link($9, "source")) "</tr>" }
+    END { print "</table></div></section></main><footer>Generated by scripts/delivery_tracker_db.shs.</footer></body></html>" }
+  ' "$tmp/data" > "$tmp/index.html"
+  cp "$tmp/index.html" "$root/docs/delivery/index.html"
+  cat "$tmp/summary"
+  ;;
+esac

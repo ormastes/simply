@@ -15,10 +15,14 @@ on:
       - data/downloads_manifest.sdn
       - data/downloads_index.sdn
       - data/split_packages.sdn
+      - data/software_delivery_plan.sdn
+      - data/software_catalog_seed.sql
+      - data/software_implementation_progress_schema.sql
       - scripts/update_site.sh
       - scripts/project_proof.sh
       - scripts/tool_catalog.sh
       - scripts/downloads_page.sh
+      - scripts/delivery_tracker_db.shs
       - scripts/sync_downloads.sh
       - scripts/import_tool_catalog.sh
       - scripts/collect_project_proof.sh
@@ -27,6 +31,7 @@ on:
       - test/project_provenance_showcase_test.sh
       - test/tool_catalog_test.sh
       - test/downloads_page_test.sh
+      - test/delivery_tracker_test.sh
       - test/split_packages_catalog_test.sh
       - test/site_visual_compare_test.sh
       - scripts/compare_site_visual.sh
@@ -84,7 +89,7 @@ jobs:
         run: |
           git config user.name "simply-bot"
           git config user.email "ormastespq@gmail.com"
-          git add docs/index.html docs/projects.html docs/projects docs/tools.html docs/tools docs/downloads/index.html docs/glass.css data/registry.sdn data/test_results.json data/project_observations.sdn data/downloads_manifest.sdn data/downloads_index.sdn data/split_packages.sdn
+          git add docs/index.html docs/projects.html docs/projects docs/tools.html docs/tools docs/downloads/index.html docs/delivery/index.html docs/glass.css data/registry.sdn data/test_results.json data/project_observations.sdn data/downloads_manifest.sdn data/downloads_index.sdn data/split_packages.sdn
           git diff --cached --quiet || git commit -m "chore(site): daily regenerate from test evidence"
           git push
       - name: Fail if the generator reported stale or refused
@@ -110,6 +115,7 @@ jobs:
       - name: Prove portable project-proof behavior
         working-directory: simply
         run: |
+          sh test/delivery_tracker_test.sh
           sh test/project_provenance_showcase_test.sh
           sh test/tool_catalog_test.sh
           sh test/downloads_page_test.sh
