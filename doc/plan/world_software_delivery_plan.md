@@ -21,6 +21,8 @@ The existing 77 subject nodes and 110 external/reference and ecosystem software 
 
 ## Related delivery and data plans
 
+The [Ubuntu and common userland feature and quality matrix](userland_feature_and_quality_matrix.md) tracks command, library and app coverage. The [GNU command baseline](../../data/userland_coreutils_baseline.tsv) records the first per-command scope. The P0 inventory expands it to pinned installed Ubuntu profiles.
+
 Full planning documents: [world software master plan](world_software_master_plan.md) · [engineering, factory and physical emulation](engineering_factory_and_physical_emulation_plan.md) · [medical applications](medical_application_development_plan.md) · [shared infrastructure, APIs and repositories](shared_infrastructure_api_and_repository_plan.md).
 
 The [connectivity, firmware, and gateway plan](connectivity_firmware_and_gateway_plan.md) adds 16 work packages for Wi-Fi, Bluetooth, USB, Type-C/PD, USB4/Thunderbolt and OPNsense-style router/firewall features. The [implementation progress database plan](software_implementation_progress_db_plan.md) defines a fourth catalog table for kind, repo, implementation state and scoped quality. The current tracker includes 101 kind rows and 62 specialized work packages, with 31 packages marked not started.
