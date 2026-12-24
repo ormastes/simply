@@ -65,7 +65,7 @@ make_matching_index() {
   ' "$_mmi_manifest" > "$_mmi_out"
 }
 
-# 1. Baseline structural checks (bootstrap_only fixture; production data may be the no-release state, see case 13)
+# 1. Baseline structural checks (bootstrap_only fixture; production data has its own check, see case 14)
 make_matching_index "$FIX/bootstrap_only.sdn" "$TMP/baseline.index.sdn"
 baseline_html="$TMP/baseline.html"
 sh "$GEN" --manifest "$FIX/bootstrap_only.sdn" --index "$TMP/baseline.index.sdn" --out "$baseline_html" >/dev/null
@@ -531,9 +531,13 @@ assert fn("simple-bootstrap-1.0.0-rc.1-phase3-linux-x86_64-debug.spk", "linux-x8
 assert not fn("simple-bootstrap-1.0.0-rc.1-linux-x86_64.spk", "linux-x86_64", "bootstrap", "release", "phase3")
 PYEOF
 
-# 13. no-release state (production data after sync): notice, styles, install commands, no asset links
+# 13. no-release state: notice, styles, install commands, no asset links.
+# Uses a fixture: data/downloads_*.sdn is rewritten by sync_downloads.sh and
+# leaves this state as soon as ormastes/simple publishes a release.
+NR="$FIX/no_release.sdn"
+make_matching_index "$NR" "$TMP/nr.index.sdn"
 nr_html="$TMP/no_release.html"
-sh "$GEN" --manifest "$ROOT/data/downloads_manifest.sdn" --index "$ROOT/data/downloads_index.sdn" --out "$nr_html" >/dev/null
+sh "$GEN" --manifest "$NR" --index "$TMP/nr.index.sdn" --out "$nr_html" >/dev/null
 grep -Fq 'No Simple release is published yet' "$nr_html"
 grep -Fq 'https://github.com/ormastes/simple/actions' "$nr_html"
 grep -Fq 'spm simple install --profile=sdk' "$nr_html"
@@ -547,7 +551,7 @@ grep -Fq '.st-sdk-qualified {' "$nr_html"
 # Windows x64 is listed before every other target
 test "$(grep -n -o 'windows-x86_64</code>\|linux-x86_64</code>' "$nr_html" | head -1 | cut -d: -f2)" = 'windows-x86_64</code>'
 # Negative: no_release manifest that still declares rows is rejected (portable awk)
-awk '{ print } /^rows:$/ { print "  - id: x" }' "$ROOT/data/downloads_manifest.sdn" > "$TMP/nr_rows.sdn"
+awk '{ print } /^rows:$/ { print "  - id: x" }' "$NR" > "$TMP/nr_rows.sdn"
 make_matching_index "$TMP/nr_rows.sdn" "$TMP/nr_rows.index.sdn"
 set +e
 sh "$GEN" --manifest "$TMP/nr_rows.sdn" --index "$TMP/nr_rows.index.sdn" --out "$TMP/nr_rows.html" >/dev/null 2>&1
@@ -591,7 +595,7 @@ test "$sync_rc" -ne 0
 grep -Fq 'keep-me: true' "$TMP/sync_m.sdn"
 
 # Positive: sync_downloads.sh repairs missing/stale index when already in no_release state (LF endings)
-cp "$ROOT/data/downloads_manifest.sdn" "$TMP/repair_m.sdn"
+cp "$NR" "$TMP/repair_m.sdn"
 printf 'manifest_sha256: 0000000000000000000000000000000000000000000000000000000000000000\n' > "$TMP/repair_i.sdn"
 cat > "$TMP/stubbin/gh" <<'STUB'
 #!/bin/sh
@@ -606,4 +610,26 @@ repair_sha=$(sha256_file "$TMP/repair_m.sdn")
 grep -Fq "manifest_sha256: $repair_sha" "$TMP/repair_i.sdn"
 ! grep -q "$(printf '\r')" "$TMP/repair_i.sdn"
 
-echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + P3/P4 release+debug coexistence + no-release state)"
+# 14. Committed production data, whatever state the last sync left it in, must
+# render and must link every qualified asset it declares.
+prod_m="$ROOT/data/downloads_manifest.sdn"
+sh "$GEN" --manifest "$prod_m" --index "$ROOT/data/downloads_index.sdn" --out "$TMP/prod.html" >/dev/null
+if grep -q '^release_status:[[:space:]]*no_release' "$prod_m"; then
+  grep -Fq 'No Simple release is published yet' "$TMP/prod.html"
+else
+  grep -Fq "$(sed -n 's/^release_tag:[[:space:]]*//p' "$prod_m" | tr -d '\r')" "$TMP/prod.html"
+  # each row declares state before asset_url
+  awk '$1 == "-" { q = 0 }
+       $1 == "state:" { q = ($2 == "qualified") }
+       $1 == "asset_url:" && q { print $2 }' "$prod_m" | tr -d '\r' > "$TMP/prod.urls"
+  while IFS= read -r url; do
+    grep -Fq "href=\"$url\"" "$TMP/prod.html" || { echo "FAIL: page lacks qualified asset $url" >&2; exit 1; }
+  done < "$TMP/prod.urls"
+fi
+
+# 15) The regenerate job pushes to its branch, so it must check out the branch
+# tip: a run that waited in the queue is otherwise behind and its push rejected.
+awk '/^  regenerate:/ { j = 1; next } /^  [a-z]/ { j = 0 } j' "$ROOT/.github/workflows/daily-update.yml" |
+  grep -Fq 'ref: ${{ github.ref }}' || { echo "FAIL: daily-update regenerate does not check out the branch tip" >&2; exit 1; }
+
+echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + P3/P4 release+debug coexistence + no-release state + committed production data + branch-tip checkout)"
