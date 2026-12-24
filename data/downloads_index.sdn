@@ -1,32 +1,32 @@
 schema: simple-downloads-index-v1
 channel: rc
-release_tag: rc-1.0.0-rc.82
-version: 1.0.0-rc.82
-source_revision: 242247afb1d2d7a0ba95bb7a92ecb108ecf0a9b2
-generated_at: 2026-12-22T14:43:36Z
-manifest_asset: phase-ladder-release.sdn
-manifest_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/phase-ladder-release.sdn
-manifest_sha256: 20b82d95af2282342936e1d705b1fbb1b210eda1ef18c7c29e38fbc85ed982a4
+release_tag: sdk-1.0.0-rc.1
+version: 1.0.0-rc.1
+source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+generated_at: 2026-12-24T01:50:01Z
+manifest_asset: simple-downloads-v1.sdn
+manifest_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.1/simple-downloads-v1.sdn
+manifest_sha256: b38a09c9d5fc81b06c9ea4dba8631c4e225034bbace69600e9d7d3209c8f7c64
 entries:
   - platform: linux-x86_64
     abi: gnu
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: qualified
-    archive_sha256: dfff27c58bf4bd7b29f6aa0ec8624a562f59c979b8d59b20c019d96ab5d68f3e
-    asset_name: simple-bootstrap-1.0.0-rc.82-linux-x86_64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-x86_64.spk
+    archive_sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    asset_name: simple-sdk-1.0.0-rc.1-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.1/simple-sdk-1.0.0-rc.1-linux-x86_64.spk
   - platform: linux-aarch64
     abi: gnu
-    profile: bootstrap
+    profile: sdk
     variant: release
-    state: qualified
-    archive_sha256: a23e637bd58e71aafe0e6fcbfe766d33e50f7d72344440ab83ec8a98bad8f353
-    asset_name: simple-bootstrap-1.0.0-rc.82-linux-aarch64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-aarch64.spk
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
   - platform: darwin-arm64
     abi: macho
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: missing
     archive_sha256: none
@@ -34,7 +34,7 @@ entries:
     asset_url: none
   - platform: windows-x86_64
     abi: gnu
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: missing
     archive_sha256: none
@@ -42,7 +42,7 @@ entries:
     asset_url: none
   - platform: windows-x86_64-msvc
     abi: msvc
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: missing
     archive_sha256: none
@@ -50,7 +50,7 @@ entries:
     asset_url: none
   - platform: darwin-x86_64
     abi: macho
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: missing
     archive_sha256: none
@@ -58,7 +58,7 @@ entries:
     asset_url: none
   - platform: windows-aarch64
     abi: gnu
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: missing
     archive_sha256: none
@@ -66,23 +66,23 @@ entries:
     asset_url: none
   - platform: linux-riscv64
     abi: gnu
-    profile: bootstrap
+    profile: sdk
     variant: release
-    state: qualified
-    archive_sha256: 1255d9bc344629ceb1c849707d7a0d100f0e61cdd8e5764f8478c001bbc4b365
-    asset_name: simple-bootstrap-1.0.0-rc.82-linux-riscv64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-riscv64.spk
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
   - platform: freebsd-x86_64
     abi: elf
-    profile: bootstrap
+    profile: sdk
     variant: release
-    state: qualified
-    archive_sha256: adabf8ceee7e56613807cf2e24ad0b4ea8ecc1f65fd7b245a3f88c9d85bcb654
-    asset_name: simple-bootstrap-1.0.0-rc.82-freebsd-x86_64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-freebsd-x86_64.spk
+    state: missing
+    archive_sha256: none
+    asset_name: none
+    asset_url: none
   - platform: freebsd-aarch64
     abi: elf
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: missing
     archive_sha256: none
@@ -90,7 +90,7 @@ entries:
     asset_url: none
   - platform: freebsd-riscv64
     abi: elf
-    profile: bootstrap
+    profile: sdk
     variant: release
     state: missing
     archive_sha256: none

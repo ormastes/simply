@@ -1,79 +1,79 @@
 schema: simple-downloads-v1
-release_tag: rc-1.0.0-rc.82
-version: 1.0.0-rc.82
+release_tag: sdk-1.0.0-rc.1
+version: 1.0.0-rc.1
 channel: rc
-source_revision: 242247afb1d2d7a0ba95bb7a92ecb108ecf0a9b2
-release_status: bootstrap_only
-generated_at: 2026-12-22T14:43:36Z
-provenance: github-release:ormastes/simple@rc-1.0.0-rc.82
+source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+release_status: partial_rc
+generated_at: 2026-12-24T01:50:01Z
+provenance: github-release:ormastes/simple@326a168f67b38ac11a5b5b9ad43e13166c20d829
 rows:
-  - id: simple-bootstrap-linux-x86_64-gnu-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-linux-x86_64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
     platform: linux-x86_64
     triple: x86_64-unknown-linux-gnu
     abi: gnu
     tier: stable
     variant: release
-    phase: 1
+    phase: 2
     state: qualified
     withdrawn_reason: none
     superseded_by: none
-    asset_name: simple-bootstrap-1.0.0-rc.82-linux-x86_64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-x86_64.spk
-    byte_length: 291366289
-    sha256: dfff27c58bf4bd7b29f6aa0ec8624a562f59c979b8d59b20c019d96ab5d68f3e
-    runtime_abi: bootstrap-phase1
-    stdlib_id: core-1.0.0-rc.82
-    producer_digest: dfff27c58bf4bd7b29f6aa0ec8624a562f59c979b8d59b20c019d96ab5d68f3e
+    asset_name: simple-sdk-1.0.0-rc.1-linux-x86_64.spk
+    asset_url: https://github.com/ormastes/simple/releases/download/sdk-1.0.0-rc.1/simple-sdk-1.0.0-rc.1-linux-x86_64.spk
+    byte_length: 117162433
+    sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    runtime_abi: simple-rt-v1
+    stdlib_id: core-1.0.0-rc.1
+    producer_digest: 88362a0dfec5d06df925bb4969e0f0a9960f198fcaeae3c42c639c1c133109cd
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.1
     cap_compiler: bin/simple
-    cap_interpreter: none
-    cap_loader: none
-    cap_runtime_stdlib: lib/core
-    cap_build_runner: none
-    cap_test_runner: none
-    cap_spm: none
-    cap_scv_local: none
-    cap_check_fmt_lint_doc: none
-    cap_doctor: none
-  - id: simple-bootstrap-linux-aarch64-gnu-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+    cap_interpreter: embedded:simple-interp
+    cap_loader: embedded:loader
+    cap_runtime_stdlib: lib
+    cap_build_runner: bin/simple_build_runner
+    cap_test_runner: bin/simple_test_runner
+    cap_spm: bin/spm
+    cap_scv_local: embedded:buildrunner-scv
+    cap_check_fmt_lint_doc: bin/simple_lint
+    cap_doctor: embedded:doctor
+  - id: simple-sdk-linux-aarch64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
     platform: linux-aarch64
     triple: aarch64-unknown-linux-gnu
     abi: gnu
     tier: stable
     variant: release
-    phase: 1
-    state: qualified
+    phase: none
+    state: missing
     withdrawn_reason: none
     superseded_by: none
-    asset_name: simple-bootstrap-1.0.0-rc.82-linux-aarch64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-aarch64.spk
-    byte_length: 291698335
-    sha256: a23e637bd58e71aafe0e6fcbfe766d33e50f7d72344440ab83ec8a98bad8f353
-    runtime_abi: bootstrap-phase1
-    stdlib_id: core-1.0.0-rc.82
-    producer_digest: a23e637bd58e71aafe0e6fcbfe766d33e50f7d72344440ab83ec8a98bad8f353
+    asset_name: none
+    asset_url: none
+    byte_length: 0
+    sha256: none
+    runtime_abi: none
+    stdlib_id: none
+    producer_digest: none
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
-    cap_compiler: bin/simple
+    qualification_ref: none
+    cap_compiler: none
     cap_interpreter: none
     cap_loader: none
-    cap_runtime_stdlib: lib/core
+    cap_runtime_stdlib: none
     cap_build_runner: none
     cap_test_runner: none
     cap_spm: none
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-darwin-arm64-macho-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-darwin-arm64-macho-release
+    product_id: simple-sdk
+    profile: sdk
     platform: darwin-arm64
     triple: aarch64-apple-darwin
     abi: macho
@@ -90,9 +90,9 @@ rows:
     runtime_abi: none
     stdlib_id: none
     producer_digest: none
-    host_prerequisites: clang,xcode-clt
+    host_prerequisites: xcode-clt
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: none
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -103,9 +103,9 @@ rows:
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-windows-x86_64-gnu-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-windows-x86_64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
     platform: windows-x86_64
     triple: x86_64-pc-windows-gnu
     abi: gnu
@@ -124,7 +124,7 @@ rows:
     producer_digest: none
     host_prerequisites: mingw-w64
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: none
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -135,9 +135,9 @@ rows:
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-windows-x86_64-msvc-msvc-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-windows-x86_64-msvc-release
+    product_id: simple-sdk
+    profile: sdk
     platform: windows-x86_64-msvc
     triple: x86_64-pc-windows-msvc
     abi: msvc
@@ -154,9 +154,9 @@ rows:
     runtime_abi: none
     stdlib_id: none
     producer_digest: none
-    host_prerequisites: msvc,windows-sdk
+    host_prerequisites: msvc-build-tools,winsdk
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: none
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -167,9 +167,9 @@ rows:
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-darwin-x86_64-macho-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-darwin-x86_64-macho-release
+    product_id: simple-sdk
+    profile: sdk
     platform: darwin-x86_64
     triple: x86_64-apple-darwin
     abi: macho
@@ -186,9 +186,9 @@ rows:
     runtime_abi: none
     stdlib_id: none
     producer_digest: none
-    host_prerequisites: clang,xcode-clt
+    host_prerequisites: xcode-clt
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: none
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -199,9 +199,9 @@ rows:
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-windows-aarch64-gnu-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-windows-aarch64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
     platform: windows-aarch64
     triple: aarch64-pc-windows-gnu
     abi: gnu
@@ -220,7 +220,7 @@ rows:
     producer_digest: none
     host_prerequisites: mingw-w64
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: none
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -231,73 +231,73 @@ rows:
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-linux-riscv64-gnu-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-linux-riscv64-gnu-release
+    product_id: simple-sdk
+    profile: sdk
     platform: linux-riscv64
     triple: riscv64gc-unknown-linux-gnu
     abi: gnu
     tier: experimental
     variant: release
-    phase: 1
-    state: qualified
+    phase: none
+    state: missing
     withdrawn_reason: none
     superseded_by: none
-    asset_name: simple-bootstrap-1.0.0-rc.82-linux-riscv64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-linux-riscv64.spk
-    byte_length: 294666456
-    sha256: 1255d9bc344629ceb1c849707d7a0d100f0e61cdd8e5764f8478c001bbc4b365
-    runtime_abi: bootstrap-phase1
-    stdlib_id: core-1.0.0-rc.82
-    producer_digest: 1255d9bc344629ceb1c849707d7a0d100f0e61cdd8e5764f8478c001bbc4b365
+    asset_name: none
+    asset_url: none
+    byte_length: 0
+    sha256: none
+    runtime_abi: none
+    stdlib_id: none
+    producer_digest: none
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
-    cap_compiler: bin/simple
+    qualification_ref: none
+    cap_compiler: none
     cap_interpreter: none
     cap_loader: none
-    cap_runtime_stdlib: lib/core
+    cap_runtime_stdlib: none
     cap_build_runner: none
     cap_test_runner: none
     cap_spm: none
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-freebsd-x86_64-elf-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-freebsd-x86_64-elf-release
+    product_id: simple-sdk
+    profile: sdk
     platform: freebsd-x86_64
     triple: x86_64-unknown-freebsd
     abi: elf
     tier: experimental
     variant: release
-    phase: 1
-    state: qualified
+    phase: none
+    state: missing
     withdrawn_reason: none
     superseded_by: none
-    asset_name: simple-bootstrap-1.0.0-rc.82-freebsd-x86_64.spk
-    asset_url: https://github.com/ormastes/simple/releases/download/rc-1.0.0-rc.82/simple-bootstrap-1.0.0-rc.82-freebsd-x86_64.spk
-    byte_length: 289264976
-    sha256: adabf8ceee7e56613807cf2e24ad0b4ea8ecc1f65fd7b245a3f88c9d85bcb654
-    runtime_abi: bootstrap-phase1
-    stdlib_id: core-1.0.0-rc.82
-    producer_digest: adabf8ceee7e56613807cf2e24ad0b4ea8ecc1f65fd7b245a3f88c9d85bcb654
+    asset_name: none
+    asset_url: none
+    byte_length: 0
+    sha256: none
+    runtime_abi: none
+    stdlib_id: none
+    producer_digest: none
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
-    cap_compiler: bin/simple
+    qualification_ref: none
+    cap_compiler: none
     cap_interpreter: none
     cap_loader: none
-    cap_runtime_stdlib: lib/core
+    cap_runtime_stdlib: none
     cap_build_runner: none
     cap_test_runner: none
     cap_spm: none
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-freebsd-aarch64-elf-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-freebsd-aarch64-elf-release
+    product_id: simple-sdk
+    profile: sdk
     platform: freebsd-aarch64
     triple: aarch64-unknown-freebsd
     abi: elf
@@ -316,7 +316,7 @@ rows:
     producer_digest: none
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: none
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -327,9 +327,9 @@ rows:
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
-  - id: simple-bootstrap-freebsd-riscv64-elf-release
-    product_id: simple-bootstrap
-    profile: bootstrap
+  - id: simple-sdk-freebsd-riscv64-elf-release
+    product_id: simple-sdk
+    profile: sdk
     platform: freebsd-riscv64
     triple: riscv64gc-unknown-freebsd
     abi: elf
@@ -348,7 +348,7 @@ rows:
     producer_digest: none
     host_prerequisites: cc,ld
     optional_tools_pin: none
-    qualification_ref: https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82
+    qualification_ref: none
     cap_compiler: none
     cap_interpreter: none
     cap_loader: none
@@ -359,3 +359,70 @@ rows:
     cap_scv_local: none
     cap_check_fmt_lint_doc: none
     cap_doctor: none
+receipts:
+  - archive_sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    platform: linux-x86_64
+    abi: gnu
+    criterion: identity_cli
+    environment: linux-x86_64-clean-prefix
+    source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+    producer_digest: 88362a0dfec5d06df925bb4969e0f0a9960f198fcaeae3c42c639c1c133109cd
+    route: self-hosted-cli
+    executed_count: 7
+    result: pass
+    evidence_ref: file:///qualification/logs/identity_cli.log
+  - archive_sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    platform: linux-x86_64
+    abi: gnu
+    criterion: spm_install
+    environment: linux-x86_64-clean-prefix
+    source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+    producer_digest: 88362a0dfec5d06df925bb4969e0f0a9960f198fcaeae3c42c639c1c133109cd
+    route: relocated-standalone-spm
+    executed_count: 6
+    result: pass
+    evidence_ref: file:///qualification/logs/spm_install.log
+  - archive_sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    platform: linux-x86_64
+    abi: gnu
+    criterion: scv_build_runner
+    environment: linux-x86_64-clean-prefix
+    source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+    producer_digest: 88362a0dfec5d06df925bb4969e0f0a9960f198fcaeae3c42c639c1c133109cd
+    route: self-hosted-buildrunner-scv-local
+    executed_count: 4
+    result: pass
+    evidence_ref: file:///qualification/logs/scv_build_runner.log
+  - archive_sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    platform: linux-x86_64
+    abi: gnu
+    criterion: native_interp_loader
+    environment: linux-x86_64-clean-prefix
+    source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+    producer_digest: 88362a0dfec5d06df925bb4969e0f0a9960f198fcaeae3c42c639c1c133109cd
+    route: self-hosted-native-and-interp-without-smf-run
+    executed_count: 4
+    result: pass
+    evidence_ref: file:///qualification/logs/native_interp_loader.log
+  - archive_sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    platform: linux-x86_64
+    abi: gnu
+    criterion: test_runner_sspec
+    environment: linux-x86_64-clean-prefix
+    source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+    producer_digest: 88362a0dfec5d06df925bb4969e0f0a9960f198fcaeae3c42c639c1c133109cd
+    route: self-hosted-test-runner
+    executed_count: 2
+    result: pass
+    evidence_ref: file:///qualification/logs/test_runner_sspec.log
+  - archive_sha256: 9579f205eb5deac842293b90ed415f781986fb75d8c9014d32d2090165ae7a27
+    platform: linux-x86_64
+    abi: gnu
+    criterion: artifact_compat
+    environment: linux-x86_64-clean-prefix
+    source_revision: 326a168f67b38ac11a5b5b9ad43e13166c20d829
+    producer_digest: 88362a0dfec5d06df925bb4969e0f0a9960f198fcaeae3c42c639c1c133109cd
+    route: self-hosted-artifact-check
+    executed_count: 3
+    result: pass
+    evidence_ref: file:///qualification/logs/artifact_compat.log
