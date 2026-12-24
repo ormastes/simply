@@ -24,7 +24,7 @@ iso_epoch() {
   printf '%s' "$parsed"
 }
 release_repo=$(one "$release" repository); release_tag=$(one "$release" tag); release_commit=$(one "$release" commit)
-[ "$release_repo" = https://github.com/ormastes/simple ] && [ "$release_tag" = v1.0.1-beta.1 ] && printf '%s' "$release_commit" | grep -Eq '^[0-9a-f]{40}$' || exit 2
+[ "$release_repo" = https://github.com/ormastes/simple ] && [ "$release_tag" = rc-1.0.0-rc.84 ] && printf '%s' "$release_commit" | grep -Eq '^[0-9a-f]{40}$' || exit 2
 proof_now=${PROOF_NOW:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}
 now_epoch=$(iso_epoch "$proof_now") || { echo "FAIL: invalid PROOF_NOW: $proof_now" >&2; exit 2; }
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -266,7 +266,7 @@ EOF
 {
   printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>simply — Project proofs</title><link rel="stylesheet" href="glass.css"></head><body>'
   printf '%s\n' '<header class="hero"><h1>Simple project propagation</h1><p>Immutable, offline proof receipts. Last-observed revisions aid discovery but never count as working evidence.</p>'
-  printf '<p>Compatibility baseline: <a href="%s/tree/%s">%s</a> (<a href="%s/commit/%s"><code>%s</code></a>, beta).</p></header><main>' "$release_repo" "$release_tag" "$release_tag" "$release_repo" "$release_commit" "$release_commit"
+  printf '<p>Compatibility baseline: <a href="%s/tree/%s">%s</a> (<a href="%s/commit/%s"><code>%s</code></a>, release candidate).</p></header><main>' "$release_repo" "$release_tag" "$release_tag" "$release_repo" "$release_commit" "$release_commit"
   printf '%s\n' '<section class="card"><h2>Advertised projects</h2><div class="tblwrap" role="region" tabindex="0" aria-label="Advertised project proof records"><table><tr><th>project</th><th>branch</th><th>project revision</th><th>proof</th><th>SSpec / test</th><th>last known</th><th>follow-up</th></tr>'
   while IFS='|' read -r id repo branch caps; do
     case "$id" in ''|'#'*) continue;; esac
@@ -341,7 +341,7 @@ EOF
 ' "$id" "$state" >> "$tmp/states"
     printf '<tr><td><a href="projects/%s/">%s</a><br><small>%s · %s</small></td><td>%s</td><td>%s</td><td><span class="st st-%s">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>\n' "$id" "$id" "$caps" "$visibility" "$branch" "$commit" "$state" "$state" "$evidence" "$checked" "$follow_display"
   done < "$catalog"
-  printf '%s\n' '</table></div><footer>A project becomes verified only through a clean checkout, a pinned commit, the pinned Simple beta tag/commit, and an explicit successful test receipt. Observations are maintenance-time discovery metadata only. This page never queries GitHub or runs projects.</footer></section>'
+  printf '%s\n' '</table></div><footer>A project becomes verified only through a clean checkout, a pinned commit, the pinned Simple release-candidate tag/commit, and an explicit successful test receipt. Observations are maintenance-time discovery metadata only. This page never queries GitHub or runs projects.</footer></section>'
   printf '%s\n' '<section class="card" id="groups"><h2>Catalog groups</h2><p>Every catalog project in one group. Status is the proof state computed above from receipts (unverified means no accepted receipt); the evidence link is the project detail page. Source directories are in-tree paths recorded in the ecosystem plan.</p>'
   for g in language-sdk developer-tools systems-hardware applications libraries-examples; do
     printf '<h3>%s</h3><div class="tblwrap" role="region" tabindex="0" aria-label="%s projects"><table><tr><th>project</th><th>canonical repository</th><th>in-tree source</th><th>status</th><th>evidence</th></tr>\n' "$(group_title "$g")" "$(group_title "$g")"

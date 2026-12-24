@@ -42,20 +42,20 @@ sh scripts/install_hooks.sh          # install the pre-commit guard
 
 ## Project proof receipts
 
-A receipt records that a project's test ran against a pinned Simple beta checkout. Create one from a clean sibling checkout:
+A receipt records that a project's test ran against a pinned Simple release-candidate checkout. Create one from a clean sibling checkout:
 
 ```sh
 valid_until=$(date -u -d '+7 days' '+%Y-%m-%dT%H:%M:%SZ')
 sh scripts/collect_project_proof.sh PROJECT PROJECT_CHECKOUT test/path/proof_spec.spl \
-  --simple-checkout SIMPLE_BETA_CHECKOUT --valid-until "$valid_until" \
+  --simple-checkout SIMPLE_CHECKOUT --valid-until "$valid_until" \
   --output /tmp/PROJECT.sdn --log /tmp/PROJECT.log -- \
   simple test test/path/proof_spec.spl
 ```
 
-`SIMPLE_BETA_CHECKOUT` must be a clean checkout at the pinned tag and commit with its tracked production `bin/simple_native`. The collector uses that exact binary and rejects PATH substitutes, seed or debug binaries, mutated checkouts and output paths inside either checkout. The `project-proof` GitHub Actions workflow runs the same operation manually and uploads the receipt and raw test log.
+`SIMPLE_CHECKOUT` must be a clean checkout at the pinned tag and commit with its tracked production `bin/simple_native`. The collector uses that exact binary and rejects PATH substitutes, seed/debug binaries, mutated checkouts and output paths inside either checkout. The `project-proof` GitHub Actions workflow runs the same operation manually and uploads the receipt and raw test log.
 
-Known issue: the pinned beta Linux artifact currently crashes before it can execute SSpec ([simple#497](https://github.com/ormastes/simple/issues/497)). CI runs the portable behavior gates and attempts the beta SSpec, but labels that step blocked rather than presenting it as proof.
+Known issue: the baseline is `rc-1.0.0-rc.84`. It ships its compiler as a release asset, tracks no `bin/simple_native` and ships no test runner, so the collector cannot produce a receipt against it. CI runs the portable behavior gates and attempts the SSpec, but labels that step blocked rather than presenting it as proof.
 
 ## License
 
-No license file is included in this repository. Check with the maintainers before reuse.
+[Apache License 2.0](LICENSE), the same license as [Simple](https://github.com/ormastes/simple).

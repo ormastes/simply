@@ -23,7 +23,7 @@ awk -v q="'" '
   function str(s) { gsub(q, q q, s); return q s q }
   BEGIN { FS = "|"
     # Owners that are exactly one existing ormastes repository.
-    n = split("simple simple-caret-suite simple-erp simple-ide simple-media-editor simple-os simple-payment simple-restaurant", r, " ")
+    n = split("simple simple-caret-suite simple-engineering simple-erp simple-ide simple-media-editor simple-medical simple-os simple-payment simple-restaurant", r, " ")
     for (i = 1; i <= n; i++) repo[r[i]] = 1
     print "BEGIN;"
     print "CREATE TABLE tracker_rows (line INTEGER PRIMARY KEY, id TEXT, area TEXT, label TEXT, work_state TEXT, grade INTEGER, phase TEXT, owner TEXT, next_event TEXT, baseline_source TEXT, repo_state TEXT, repository_url TEXT);"

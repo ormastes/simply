@@ -1,5 +1,5 @@
 # Immutable Simple compatibility baseline. Do not substitute main.
 repository=https://github.com/ormastes/simple
-tag=v1.0.1-beta.1
-commit=62eada434c050cb688598bef1ab4f5a25b5cb404
-channel=beta
+tag=rc-1.0.0-rc.84
+commit=b0e47dbd9f07025b970c5a3e1447a4889e9e838f
+channel=rc

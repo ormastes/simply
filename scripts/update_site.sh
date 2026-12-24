@@ -221,7 +221,7 @@ END {
   print "<meta name=viewport content=\"width=device-width,initial-scale=1\">"
   print "<title>simply — whole-earth software in Simple</title>"
   print "<link rel=stylesheet href=glass.css></head><body>"
-  printf "<header class=hero><h1>simply</h1><p>Whole-earth software targeting the <a href=\"https://github.com/ormastes/simple/tree/%s\">Simple %s beta baseline</a>. One capability registry, %d rows — every percentage below comes from the last-known test snapshot, never hand-typed. Compatibility with the beta is claimed only by the separate project proofs.</p>", STAG, STAG, nr
+  printf "<header class=hero><h1>simply</h1><p>Whole-earth software targeting the <a href=\"https://github.com/ormastes/simple/tree/%s\">Simple %s baseline</a>. One capability registry, %d rows — every percentage below comes from the last-known test snapshot, never hand-typed. Compatibility with it is claimed only by the separate project proofs.</p>", STAG, STAG, nr
   if (proven > 0)
     printf "<div class=big>%d%%<span> composite over the %d row(s) with evidence</span></div>", int(compsum / proven + 0.5), proven
   else
@@ -242,7 +242,7 @@ END {
 
   # --- evidence summary ---
   printf "<section class=card><h2>Evidence coverage <span class=pct>%d proven / %d unproven</span></h2>", proven, unproven
-  printf "<footer>A row is <b>unproven</b> when data/tests.sdn maps it to no spec file that appears in the test run — it shows <i>no evidence</i>, never a percentage. <b>available</b> identifies a real beta suite absent from this unit-only snapshot; it earns nothing. <b>0%%</b> means tests ran and failed. Gates per completion_criteria.md: F = unit pass-rate, U = system pass-rate, P = bench pass-rate, done = 55F+25U+20P renormalized over the gates that are actually measured. Test data: <code>data/test_results.json</code> (%s).</footer></section>", esc(RDATE)
+  printf "<footer>A row is <b>unproven</b> when data/tests.sdn maps it to no spec file that appears in the test run — it shows <i>no evidence</i>, never a percentage. <b>available</b> identifies a real suite at the pinned baseline that is absent from this unit-only snapshot; it earns nothing. <b>0%%</b> means tests ran and failed. Gates per completion_criteria.md: F = unit pass-rate, U = system pass-rate, P = bench pass-rate, done = 55F+25U+20P renormalized over the gates that are actually measured. Test data: <code>data/test_results.json</code> (%s).</footer></section>", esc(RDATE)
 
   # --- test panel from groups[] ---
   if (ng > 0) {

@@ -11,3 +11,5 @@ Records the completion of all remaining Phase 1 repository reconciliations from 
 | `simple-os` | https://github.com/ormastes/simple-os | `6058f1ef9e01d8d7655c14099f15d067ac6d551b` | `src/os`, `examples/09_embedded/simple_os` | `compile apps/archive_manager/archive_model.spl --format=smf` PASS (`exit 0`, `sha256: cfad49fafce06d795bdbfe8e0ab1acb26aa30bd91dfd72768d0bb36d3efb4056`); QEMU boot/guest workload stays gated for Phase 2 |
 
 Deliberate failing probe (`deliberate_fail.spl`, missing `b` arg in `mul_pair(7)`): `exit 1` (HIR lowering error). Also refreshed `simple-caret-suite` (`03b2560d229`), `simple-restaurant` (`a2eee8c28e8`), and `simple-payment` (`b422fc96b55`) observations to include explicit `package.name` manifest PRs.
+
+Owner decision, 2026-12-25: `simple-mllvm-qemu-rtl`, `simple-qemu`, `simple-riscv` and `simple_obsidian_tools` stay without package files and CI.

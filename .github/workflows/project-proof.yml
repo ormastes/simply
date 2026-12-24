@@ -47,10 +47,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ormastes/simple
-          ref: v1.0.1-beta.1
-          path: simple-beta
+          ref: rc-1.0.0-rc.84
+          path: simple-pinned
       - name: Verify pinned Simple revision
-        run: test "$(git -C simple-beta rev-parse HEAD)" = 62eada434c050cb688598bef1ab4f5a25b5cb404
+        run: test "$(git -C simple-pinned rev-parse HEAD)" = b0e47dbd9f07025b970c5a3e1447a4889e9e838f
       - name: Verify pristine Simply checkout before collection
         working-directory: simply
         run: sh scripts/check_worktree_clean.sh
@@ -72,16 +72,16 @@ jobs:
           # A pre-existing tracked receipt must not survive an early collector
           # failure and get selected by the renderer as current evidence.
           rm -f "data/project_proofs/$PROJECT_ID.sdn"
-          # The collector must prove against this exact checked-out beta.
+          # The collector must prove against this exact checked-out release candidate.
           valid_until=$(date -u -d '+7 days' '+%Y-%m-%dT%H:%M:%SZ')
           set -f
           set -- $PROOF_COMMAND
           set +f
           collector_status=0
           if [ -n "$PROJECT_TAG" ]; then
-            sh scripts/collect_project_proof.sh "$PROJECT_ID" "$GITHUB_WORKSPACE/project" "$SSPEC_PATHS" --tag "$PROJECT_TAG" --simple-checkout "$GITHUB_WORKSPACE/simple-beta" --valid-until "$valid_until" --output "$receipt" --log "$log" -- "$@" || collector_status=$?
+            sh scripts/collect_project_proof.sh "$PROJECT_ID" "$GITHUB_WORKSPACE/project" "$SSPEC_PATHS" --tag "$PROJECT_TAG" --simple-checkout "$GITHUB_WORKSPACE/simple-pinned" --valid-until "$valid_until" --output "$receipt" --log "$log" -- "$@" || collector_status=$?
           else
-            sh scripts/collect_project_proof.sh "$PROJECT_ID" "$GITHUB_WORKSPACE/project" "$SSPEC_PATHS" --simple-checkout "$GITHUB_WORKSPACE/simple-beta" --valid-until "$valid_until" --output "$receipt" --log "$log" -- "$@" || collector_status=$?
+            sh scripts/collect_project_proof.sh "$PROJECT_ID" "$GITHUB_WORKSPACE/project" "$SSPEC_PATHS" --simple-checkout "$GITHUB_WORKSPACE/simple-pinned" --valid-until "$valid_until" --output "$receipt" --log "$log" -- "$@" || collector_status=$?
           fi
           # Only a newly-created receipt may become renderer input or an artifact.
           if [ -s "$receipt" ]; then

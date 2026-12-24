@@ -5,9 +5,9 @@
 ## Scope
 
 The site shall advertise every `ormastes` project whose name begins with
-`simple` and `svllm` through a dedicated Projects page. Initial Simple
-compatibility is pinned to the published pre-release `v1.0.1-beta.1`, resolving
-to commit `62eada434c050cb688598bef1ab4f5a25b5cb404`.
+`simple` and `svllm` through a dedicated Projects page. Simple
+compatibility is pinned to the published pre-release `rc-1.0.0-rc.84`, resolving
+to commit `b0e47dbd9f07025b970c5a3e1447a4889e9e838f`.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ to commit `62eada434c050cb688598bef1ab4f5a25b5cb404`.
   installable Git pre-commit hook. Both shall reject dirty tracked or untracked
   files beneath the repository root, except explicit ignored build artifacts.
 - **REQ-PPS-007:** The site shall state the last known Simple version and label
-  it beta until a later stable version is deliberately admitted.
+  it a release candidate until a later stable version is deliberately admitted.
 
 ## Acceptance evidence
 

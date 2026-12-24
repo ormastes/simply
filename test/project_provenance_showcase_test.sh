@@ -10,8 +10,8 @@ project=simple
 repository=https://github.com/ormastes/simple
 branch=main
 commit=62eada434c050cb688598bef1ab4f5a25b5cb404
-simple_tag=v1.0.1-beta.1
-simple_commit=62eada434c050cb688598bef1ab4f5a25b5cb404
+simple_tag=rc-1.0.0-rc.84
+simple_commit=b0e47dbd9f07025b970c5a3e1447a4889e9e838f
 simple_binary_sha256=1111111111111111111111111111111111111111111111111111111111111111
 simple_version_sha256=2222222222222222222222222222222222222222222222222222222222222222
 tree=clean
@@ -72,7 +72,7 @@ grep -q 'simple.*st-failed' "$work/docs/projects.html"
 
 cp "$valid" "$proof"; sed -i 's/tree=clean/tree=dirty/' "$proof"; reject dirty
 cp "$valid" "$proof"; sed -i '/^schema=/d' "$proof"; reject malformed
-cp "$valid" "$proof"; sed -i 's/simple_commit=./simple_commit=f/' "$proof"; reject beta-mismatch
+cp "$valid" "$proof"; sed -i 's/simple_commit=./simple_commit=f/' "$proof"; reject simple-commit-mismatch
 cp "$valid" "$proof"; printf '%s\n' 'tree=clean' >> "$proof"; reject duplicate-key
 cp "$valid" "$proof"; sed -i 's#test_command=.*#test_command=<script>#' "$proof"; reject unsafe-field
 cp "$valid" "$proof"; sed -i 's/valid_until=.*/valid_until=2026-09-07T11:00:00Z/' "$proof"; reject expired

@@ -76,7 +76,7 @@ then fails the job on that exit code. It never synthesises results.
 ormastes/simple (or a sibling repo, prefixed `repo:`).
 
 - `kind` = `unit` (feature gate), `system` (usability gate), `bench`
-  (performance gate), `available` (the suite exists at the pinned Simple beta
+  (performance gate), `available` (the suite exists at the pinned Simple release-candidate
   revision but was not executed by the current result snapshot and earns no
   score), or `planned` (a future-impl `planned()` spec — declared now,
   implemented later; reports as pending, never failed).
