@@ -72,8 +72,8 @@ Each signature is a contract sketch. Names and value shapes should be frozen wit
 | [ormastes/simple-caret-suite][caret] | Agent workbench, orchestration, messaging, SCV/DevHub product integration | Reuses editor, workflow, provider metadata and evidence tooling. |
 | [ormastes/simple-erp][erp], [ormastes/simple-restaurant][restaurant] and [ormastes/simple-payment][payment] | Ledger and localization, ordering/kiosk UX, and tender/provider integrations, respectively | Share money/identities/events. Expose independently testable interfaces for stock, order, tender and reconciliation. |
 | [ormastes/simple_registry][registry] | Registry admission policy and index | Accepts released packs via authorized publication. An approved source route is independent of a production binary channel. |
-| Engineering profile, **proposed** | CAD and domain authoring, validated solver models, factory planning, shop repair connectors | Start with external SDK consumer fixtures and IDE profile. Create a dedicated repository only when a clean install, separate owner and package boundary are proven. |
-| Medical profile, **proposed** | Administrative and research profile policies, provenance and authorization, DICOM/FHIR adapters and medical evidence | Begin offline with synthetic/public evidence and shared viewer/geometry/provider contracts. Clinical scope is a separate governed track. |
+| [ormastes/simple-engineering](https://github.com/ormastes/simple-engineering) (no code yet) | CAD and domain authoring, validated solver models, factory planning, shop repair connectors | Start with external SDK consumer fixtures and IDE profile. Publish a package only when a clean install, separate owner and package boundary are proven. |
+| [ormastes/simple-medical](https://github.com/ormastes/simple-medical) (no code yet) | Administrative and research profile policies, provenance and authorization, DICOM/FHIR adapters and medical evidence | Begin offline with synthetic/public evidence and shared viewer/geometry/provider contracts. Clinical scope is a separate governed track. |
 
 ## Build, publish and promote
 

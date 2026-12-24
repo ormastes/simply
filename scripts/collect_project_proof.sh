@@ -33,7 +33,7 @@ release="$root/data/simple_release.sdn"
 simple_repository=$(sed -n 's/^repository=//p' "$release")
 simple_tag=$(sed -n 's/^tag=//p' "$release")
 simple_commit=$(sed -n 's/^commit=//p' "$release")
-[ "$(grep -c '^repository=' "$release")" -eq 1 ] && [ "$(grep -c '^tag=' "$release")" -eq 1 ] && [ "$(grep -c '^commit=' "$release")" -eq 1 ] && [ "$simple_repository" = https://github.com/ormastes/simple ] && [ "$simple_tag" = v1.0.1-beta.1 ] && printf '%s' "$simple_commit" | grep -Eq '^[0-9a-f]{40}$' || { echo "FAIL: invalid pinned Simple release" >&2; exit 2; }
+[ "$(grep -c '^repository=' "$release")" -eq 1 ] && [ "$(grep -c '^tag=' "$release")" -eq 1 ] && [ "$(grep -c '^commit=' "$release")" -eq 1 ] && [ "$simple_repository" = https://github.com/ormastes/simple ] && [ "$simple_tag" = rc-1.0.0-rc.84 ] && printf '%s' "$simple_commit" | grep -Eq '^[0-9a-f]{40}$' || { echo "FAIL: invalid pinned Simple release" >&2; exit 2; }
 
 normalize_origin() { printf '%s' "$1" | sed 's/\.git$//'; }
 canonical_path() {

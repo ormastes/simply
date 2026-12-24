@@ -30,11 +30,11 @@ git -C "$simple_checkout" config user.email proof@example.invalid
 git -C "$simple_checkout" remote add origin https://github.com/ormastes/simple
 git -C "$simple_checkout" add bin/simple_native
 git -C "$simple_checkout" commit -qm release
-git -C "$simple_checkout" tag v1.0.1-beta.1
+git -C "$simple_checkout" tag rc-1.0.0-rc.84
 simple_commit=$(git -C "$simple_checkout" rev-parse HEAD)
 cat > "$fixture/data/simple_release.sdn" <<EOF
 repository=https://github.com/ormastes/simple
-tag=v1.0.1-beta.1
+tag=rc-1.0.0-rc.84
 commit=$simple_commit
 EOF
 

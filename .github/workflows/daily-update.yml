@@ -55,7 +55,7 @@ jobs:
         run: sh scripts/check_worktree_clean.sh
       - name: Refresh test results (when a simple binary is available)
         # `simple test --json` is the ONLY source of the dashboard's numbers.
-        # The pinned beta currently has no downloadable release assets, so this
+        # The pinned release candidate has no test runner yet, so this
         # refreshes only when `simple` is explicitly on PATH; otherwise the committed
         # data/test_results.json is used as-is and the generator decides
         # whether it is still fresh. Nothing here ever synthesises results.
@@ -110,9 +110,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ormastes/simple
-          # Pin exact commit from data/simple_release.sdn; tag v1.0.1-beta.1 is currently absent upstream.
-          ref: 62eada434c050cb688598bef1ab4f5a25b5cb404
-          path: simple-beta
+          # Pin the exact commit from data/simple_release.sdn (tag rc-1.0.0-rc.84).
+          ref: b0e47dbd9f07025b970c5a3e1447a4889e9e838f
+          path: simple-pinned
       - name: Prove portable project-proof behavior
         working-directory: simply
         run: |
@@ -124,17 +124,17 @@ jobs:
           sh test/site_visual_compare_test.sh
           sh test/collect_project_proof_test.sh
           sh test/worktree_clean_guard_test.sh
-      - name: Attempt exact-beta executable SSpec
-        id: beta_sspec
+      - name: Attempt pinned release-candidate SSpec
+        id: pinned_sspec
         continue-on-error: true
-        working-directory: simple-beta
+        working-directory: simple-pinned
         run: |
-          test "$(git rev-parse HEAD)" = 62eada434c050cb688598bef1ab4f5a25b5cb404
+          test "$(git rev-parse HEAD)" = b0e47dbd9f07025b970c5a3e1447a4889e9e838f
           bin/simple_native --version
           SIMPLE_LIB=src bin/simple_native test "$GITHUB_WORKSPACE/simply/test/03_system/project_proof/project_provenance_showcase_spec.spl" --mode=interpreter
-      - name: Record beta runtime blocker
-        if: steps.beta_sspec.outcome != 'success'
+      - name: Record pinned runtime blocker
+        if: steps.pinned_sspec.outcome != 'success'
         run: |
-          echo "::warning::Exact-beta SSpec is blocked by ormastes/simple#497; portable behavior gates passed, but this is not beta runtime proof."
-          echo "### Beta SSpec blocked" >> "$GITHUB_STEP_SUMMARY"
-          echo "The exact v1.0.1-beta.1 Linux artifact fails before SSpec execution. See https://github.com/ormastes/simple/issues/497." >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::Pinned SSpec did not run: rc-1.0.0-rc.84 tracks no bin/simple_native and ships no test runner. Portable behavior gates passed, but this is not runtime proof."
+          echo "### Pinned SSpec blocked" >> "$GITHUB_STEP_SUMMARY"
+          echo "rc-1.0.0-rc.84 ships its compiler as a release asset and has no test runner, so no SSpec can run against it yet." >> "$GITHUB_STEP_SUMMARY"
