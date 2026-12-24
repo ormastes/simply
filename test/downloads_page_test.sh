@@ -627,4 +627,9 @@ else
   done < "$TMP/prod.urls"
 fi
 
-echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + P3/P4 release+debug coexistence + no-release state + committed production data)"
+# 15) The regenerate job pushes to its branch, so it must check out the branch
+# tip: a run that waited in the queue is otherwise behind and its push rejected.
+awk '/^  regenerate:/ { j = 1; next } /^  [a-z]/ { j = 0 } j' "$ROOT/.github/workflows/daily-update.yml" |
+  grep -Fq 'ref: ${{ github.ref }}' || { echo "FAIL: daily-update regenerate does not check out the branch tip" >&2; exit 1; }
+
+echo "PASS: downloads_page_test (baseline + 7 Cut A fixtures + 2 negative capability/receipt checks + optional-tools/split-release links + windows-msvc MSI installer checks + P3/P4 release+debug coexistence + no-release state + committed production data + branch-tip checkout)"

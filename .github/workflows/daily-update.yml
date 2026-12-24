@@ -50,6 +50,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # scripts/update_site.sh reads commit times for its freshness check
+          ref: ${{ github.ref }}   # branch tip, not the trigger commit: a queued run must not push from a stale base
       - name: Verify pristine checkout before maintenance
         run: sh scripts/check_worktree_clean.sh
       - name: Refresh test results (when a simple binary is available)
