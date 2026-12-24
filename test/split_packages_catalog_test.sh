@@ -6,10 +6,10 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
 split_file="$root/data/split_packages.sdn"
 doc_file="$root/doc/plan/split_ecosystem_downloads.md"
 
-expected_projects="simple-restaurant simple-payment simple.nvim simple-erp simple-browser simple-caret-suite simple-ide simple-os"
+expected_projects="simple-restaurant simple-payment simple.nvim simple-erp simple-browser simple-caret-suite simple-ide simple-os simple-media-editor"
 
 count=$(grep -cv '^#' "$split_file")
-[ "$count" -eq 8 ]
+[ "$count" -eq 9 ]
 
 for id in $expected_projects; do
   url="https://github.com/ormastes/$id"
@@ -62,4 +62,4 @@ set -e
 test "$rc" -ne 0
 test ! -e "$tmp/out.html"
 
-echo "PASS: split_packages_catalog_test verified all 8 split repos across catalog, docs, projects, and downloads"
+echo "PASS: split_packages_catalog_test verified all 9 split repos across catalog, docs, projects, and downloads"
