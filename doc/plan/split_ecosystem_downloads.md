@@ -11,7 +11,7 @@ Every split ecosystem project below lives in its canonical `ormastes/<repo>` rep
 ## Getting `spm` Today (checked 2026-12-24)
 
 - **Download:** `simple-tools-1.0.0-rc.82-<platform>.tar.gz` and its `.sha256` from the prerelease [`tools-1.0.0-rc.82`](https://github.com/ormastes/simple/releases/tag/tools-1.0.0-rc.82), for `linux-x86_64`, `linux-aarch64` or `windows-x86_64`. There is no macOS archive. Verify the checksum, extract, and run `bin/spm` (`bin/spm.exe` on Windows). The rc.82 Linux archives lost the execute bit, so run `chmod +x bin/spm bin/simple_build_runner` first.
-- **Tested:** on Windows x86_64, `spm install <name>` returned 0 and left a `package.sdn` for all nine packages: three from `.spk`, six from Git source. Linux is not yet verified.
+- **Tested:** on Windows x86_64, `spm install <name>` returned 0 and left a `package.sdn` for all nine packages: three from `.spk`, six from Git source. The same nine passed on Linux x86_64 (Ubuntu 24.04) in [run 51484286496](https://github.com/ormastes/simply/actions/runs/51484286496), which restored the execute bit itself and used a GitHub token. Linux aarch64 and running the installed packages are not verified.
 - **Compiler:** [`rc-1.0.0-rc.82`](https://github.com/ormastes/simple/releases/tag/rc-1.0.0-rc.82) has bootstrap `.spk` files for `linux-x86_64`, `linux-aarch64`, `linux-riscv64` and `freebsd-x86_64`, none for Windows or macOS. The prerelease SDK [`sdk-1.0.0-rc.1`](https://github.com/ormastes/simple/releases/tag/sdk-1.0.0-rc.1) is Linux x86_64 only and also contains `spm`; its release notes list known limits. It was not tested here.
 
 ## Split Ecosystem Projects
