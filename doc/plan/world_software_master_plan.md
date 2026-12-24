@@ -40,11 +40,11 @@ Work state is independent. `not_started` marks a new scoped work package where t
 | P3 | Civil vehicle CAD profiles, verified domain solvers, expanded markets, device targets and medical research features. |
 | P4 | Weather research, physical target and specialized qualification, optional factoring, separately governed clinical evaluation. |
 
-All new profile owners shown below are proposals. Keep common contracts in Simple SDK and product policy in the owning app. Simply records IDs, evidence and design links. Factory-related planning is core scope. Invoice factoring is an optional ERP profile, recorded separately to cover the ambiguous wording.
+The new owners below, `simple-engineering` and `simple-medical`, exist as repositories but hold no code yet. Keep common contracts in Simple SDK and product policy in the owning app. Simply records IDs, evidence and design links. Factory-related planning is core scope. Invoice factoring is an optional ERP profile, recorded separately to cover the ambiguous wording.
 
 ## Focused delivery work packages
 
-| ID / workflow | Phase | Work state | Quality | Proposed or existing owner | Next verification event |
+| ID / workflow | Phase | Work state | Quality | Owner | Next verification event |
 |---|---|---|---:|---|---|
 | `SDK-LINUX` · Linux Developer SDK clean install | P0 | evidence_pending | E3 | simple | Install the sealed archive on a clean host, run bundled SPM, build and test an external project, then record a release receipt. [Baseline](https://ormastes.github.io/simply/downloads/) |
 | `OS-DESKTOP` · SimpleOS desktop release | P1 | evidence_pending | E3 | simple-os | Boot the installed x86-64 image, use persistent files, deliver keyboard and pointer input, and verify recovery. [Baseline](https://github.com/ormastes/simple-os/pull/83) |

@@ -14,9 +14,9 @@ project catalog + project_proofs/*.sdn + materialized simulator fixtures
 ```
 
 Each receipt has a canonical GitHub URL, branch, immutable project commit,
-optional tag, pinned Simple beta tag+commit, tree cleanliness, test command,
+optional tag, pinned Simple tag+commit, tree cleanliness, test command,
 result, `checked_at`, explicit `valid_until`, and follow-up state. The verifier
-accepts a `verified` receipt only when every required field is valid, the beta
+accepts a `verified` receipt only when every required field is valid, the pinned
 tag resolves to its recorded commit, and `checked_at <= PROOF_NOW <
 valid_until`. Otherwise it renders `unverified`/`failed`; it never upgrades a
 missing or malformed receipt. Receipts must be regular files, never symlinks.
@@ -40,7 +40,7 @@ integrity is unsafe and publication stops.
 simulator corpus for every accept/reject state. Live checkout collection is a
 separate maintenance command, `scripts/collect_project_proof.sh`, and is
 prohibited in page generation. The manual `project-proof` workflow resolves
-the target from the catalog, checks out the pinned beta toolchain, retains the
+the target from the catalog, checks out the pinned toolchain, retains the
 test log as an artifact, and never commits a receipt automatically.
 
 The strict root guard rejects all tracked and untracked changes for an evidence

@@ -54,7 +54,7 @@ sh scripts/collect_project_proof.sh PROJECT PROJECT_CHECKOUT test/path/proof_spe
 
 `SIMPLE_CHECKOUT` must be a clean checkout at the pinned tag and commit with its tracked production `bin/simple_native`. The collector uses that exact binary and rejects PATH substitutes, seed/debug binaries, mutated checkouts and output paths inside either checkout. The `project-proof` GitHub Actions workflow runs the same operation manually and uploads the receipt and raw test log.
 
-Known issue: the baseline is `rc-1.0.0-rc.84`. It ships its compiler as a release asset, tracks no `bin/simple_native` and has no test runner yet, so the collector cannot produce a receipt against it. CI runs the portable behavior gates and attempts the SSpec, but labels that step blocked rather than presenting it as proof.
+Known issue: the baseline is `rc-1.0.0-rc.84`. It ships its compiler as a release asset, tracks no `bin/simple_native` and ships no test runner, so the collector cannot produce a receipt against it. CI runs the portable behavior gates and attempts the SSpec, but labels that step blocked rather than presenting it as proof.
 
 ## License
 

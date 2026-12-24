@@ -55,7 +55,7 @@ jobs:
         run: sh scripts/check_worktree_clean.sh
       - name: Refresh test results (when a simple binary is available)
         # `simple test --json` is the ONLY source of the dashboard's numbers.
-        # The pinned release candidate has no test runner yet, so this
+        # The pinned release candidate ships no test runner, so this
         # refreshes only when `simple` is explicitly on PATH; otherwise the committed
         # data/test_results.json is used as-is and the generator decides
         # whether it is still fresh. Nothing here ever synthesises results.
@@ -137,4 +137,4 @@ jobs:
         run: |
           echo "::warning::Pinned SSpec did not run: rc-1.0.0-rc.84 tracks no bin/simple_native and ships no test runner. Portable behavior gates passed, but this is not runtime proof."
           echo "### Pinned SSpec blocked" >> "$GITHUB_STEP_SUMMARY"
-          echo "rc-1.0.0-rc.84 ships its compiler as a release asset and has no test runner, so no SSpec can run against it yet." >> "$GITHUB_STEP_SUMMARY"
+          echo "rc-1.0.0-rc.84 ships its compiler as a release asset and no test runner, so no SSpec can run against it yet." >> "$GITHUB_STEP_SUMMARY"
