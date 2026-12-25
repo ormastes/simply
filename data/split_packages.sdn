@@ -4,8 +4,8 @@ simple-restaurant|https://github.com/ormastes/simple-restaurant|spm install simp
 simple-payment|https://github.com/ormastes/simple-payment|spm install simple-payment|available|available|v0.1.0|@ormastes/simple-payment|pending_admission
 simple.nvim|https://github.com/ormastes/simple.nvim|spm install simple.nvim|available|available|v0.1.0-alpha.2|@ormastes/simple.nvim|pending_admission
 simple-erp|https://github.com/ormastes/simple-erp|spm install simple-erp|available|available|v0.1.0|@ormastes/simple-erp|pending_admission
-simple-browser|https://github.com/ormastes/simple-browser|spm install simple-browser|available|available|v0.1.0|@ormastes/simple-browser|pending_admission
+simple-browser|https://github.com/ormastes/simple-browser|spm install simple-browser|available|available|v0.1.1|@ormastes/simple-browser|pending_admission
 simple-caret-suite|https://github.com/ormastes/simple-caret-suite|spm install simple-caret-suite|available|pending_tag|none|@ormastes/simple-caret-suite|pending_admission
 simple-ide|https://github.com/ormastes/simple-ide|spm install simple-ide|available|available|v0.1.0|@ormastes/simple-ide|pending_admission
-simple-os|https://github.com/ormastes/simple-os|spm install simple-os|available|available|v0.1.0|@ormastes/simple-os|pending_admission
-simple-media-editor|https://github.com/ormastes/simple-media-editor|spm install simple-media-editor|available|available|v0.1.0|@ormastes/simple-media-editor|pending_admission
+simple-os|https://github.com/ormastes/simple-os|spm install simple-os|available|available|v0.1.1|@ormastes/simple-os|pending_admission
+simple-media-editor|https://github.com/ormastes/simple-media-editor|spm install simple-media-editor|available|available|v0.1.1|@ormastes/simple-media-editor|pending_admission
