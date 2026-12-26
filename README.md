@@ -27,6 +27,8 @@ Showcase, capability registry and example corpus for implementing the world's ma
 | `scripts/` | Site generation, project proof and maintenance scripts |
 | `test/` | Checks and visual baselines for the site |
 
+See the [userland feature and quality matrix](doc/plan/userland_feature_and_quality_matrix.md) for planned Ubuntu and common-tool coverage, open-source provider choices, and scoped evidence.
+
 ## Ecosystem packages
 
 The split ecosystem repositories (`simple-restaurant`, `simple-payment`, `simple.nvim`, `simple-erp`, `simple-browser`, `simple-caret-suite`, `simple-ide`, `simple-os`, `simple-media-editor`) are installable with `spm install <name>`, from a published release or from Git source. Release and public-registry channels are tracked on the site's downloads page.
