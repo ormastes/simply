@@ -42,7 +42,7 @@ search-engine|kind|search-engine|Search and indexing service|in_progress|2|—|s
 message-broker|kind|message-broker|Messaging and event streaming|planned|1|—|simple / simple-spostgre|Standalone durable broker and restart/duplicate-delivery tests.|https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md
 workflow-engine|kind|workflow-engine|Workflow orchestration|in_progress|2|—|simple / simple-spostgre|General-purpose durable scheduling and recovery receipt.|https://github.com/ormastes/simple-erp
 data-integration|kind|data-integration|Data integration|planned|1|—|simple / simple-spostgre|A reproducible external source-to-sink import.|https://github.com/ormastes/simply/blob/main/doc/plan/implementation_map.md
-ml-serving|kind|ml-serving|AI model serving|in_progress|1|—|simple / simple-spostgre|Prove model load, generation and service operation.|https://github.com/ormastes/svllm
+ml-serving|kind|ml-serving|AI model serving|in_progress|1|—|simple / simple-spostgre|Prove model load, generation and service operation.|https://github.com/ormastes/slang
 end-user|kind|end-user|End-user software|in_progress|2|—|simple-ide / product owner|Qualify released product workflows independently.|https://github.com/ormastes/simple-ide
 browser|kind|browser|Web browser|evidence_pending|3|—|simple-ide / product owner|Broad real-site, script, streaming and input workflows.|https://github.com/ormastes/simple-browser/pull/24
 office-suite|kind|office-suite|Office suite|in_progress|2|—|simple-ide / product owner|Format fidelity, file reopen and collaboration evidence.|https://github.com/ormastes/simple-ide
