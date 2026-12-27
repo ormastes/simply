@@ -6,7 +6,7 @@ catalog="$root/data/projects.sdn"; current="$root/data/project_observations.sdn"
 command -v gh >/dev/null 2>&1 || { echo 'FAIL: gh is required to refresh project observations' >&2; exit 2; }
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
-gh repo list ormastes --limit 200 --json name,isPrivate --jq '.[] | select(.isPrivate == false and ((.name | startswith("simple")) or .name == "svllm")) | .name' | sort > "$tmp/live-public"
+gh repo list ormastes --limit 200 --json name,isPrivate --jq '.[] | select(.isPrivate == false and ((.name | startswith("simple")) or .name == "slang")) | .name' | sort > "$tmp/live-public"
 # Several catalog projects can share one public repository.
 awk -F'|' '
   FNR == NR { if ($1 !~ /^#/ && $6 == "public") public[$1] = 1; next }
