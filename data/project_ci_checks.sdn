@@ -1,0 +1,9 @@
+# id|workflow|event|job
+# The approved workflows and the exact job names that count for a connected project. Jobs not listed here never change a result.
+# Only runs of this event on the default branch at its current head count, so a scheduled or pull request run cannot replace a push result.
+# Do not list a workflow with a push path filter: a head outside the filter would read as missing.
+simple|.github/workflows/ci-round-robin-precheck.yml|push|Round-Robin Build, Test & SPM Check (<5 min)
+simple|.github/workflows/repo-hygiene.yml|push|Repo Hygiene Regression Gate
+simple-ide|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)
+simple-office|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)
+simple-browser|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-browser)
