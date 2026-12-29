@@ -23,12 +23,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test the collector
         run: sh test/ci_status_test.sh
+      # Only by hand: a pull request must not fail because GitHub is unreachable.
       - name: Collect
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: sh scripts/update_ci_status.sh ci-status
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with:
           name: ci-status
           path: ci-status

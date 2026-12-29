@@ -125,6 +125,28 @@ jobs 11 "$(job Office completed '"success"'),$(job Office completed '"failure"')
 if collect 2026-12-29T05:10:00Z; then fail 'two jobs of one name passed'; fi
 is office '.checks[0].error' 'the run has two jobs of this name'
 
+# An answer of another shape is a failed read, not a missing run.
+for answer in '{}' '[{}]' '[]x' ''; do
+  github; printf '%s' "$answer" > "$API_DIR/repos_o_ide_actions_runs"
+  if collect 2026-12-29T05:12:00Z; then fail "accepted the runs '$answer'"; fi
+  is office '.checks[0].error | startswith("the ")' true
+  is office '.checks[0].observed_at' 2026-12-29T03:00:00Z
+  is office '.checks[0].state' failed
+done
+github; runs "$(run_json 11 1 1 completed $A push main $W)"; echo '{}' > "$API_DIR/repos_o_ide_actions_runs_11_jobs"
+if collect 2026-12-29T05:13:00Z; then fail 'accepted jobs of another shape'; fi
+is office '.checks[0].error' 'the answer about the jobs is not understood'
+github; echo '{"id":7,"private":false,"default_branch":"trunk"}' > "$API_DIR/repos_o_ide"
+if collect 2026-12-29T05:14:00Z; then fail 'accepted another default branch'; fi
+is office '.checks[0].error' 'the default branch is not the recorded one'
+
+# The run and the job may be on a later page.
+github
+printf '[{"workflow_runs":[]},{"workflow_runs":[%s]}]' "$(run_json 11 1 1 completed $A push main $W)" > "$API_DIR/repos_o_ide_actions_runs"
+printf '[{"jobs":[]},{"jobs":[%s,%s]}]' "$(job 'Build & <Test>' completed '"success"')" "$(job Office completed '"success"')" > "$API_DIR/repos_o_ide_actions_runs_11_jobs"
+collect 2026-12-29T05:15:00Z || fail 'the later page'
+is ide '.checks[0].state' passed
+
 # A damaged snapshot is not overwritten.
 echo broken > "$tmp/out/ci-status.json"
 if collect 2026-12-29T05:20:00Z; then fail 'a damaged snapshot was accepted'; fi

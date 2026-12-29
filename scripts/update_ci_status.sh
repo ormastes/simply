@@ -21,7 +21,8 @@ now=${CI_STATUS_NOW:-$(date -u '+%Y-%m-%dT%H:%M:%SZ')}
 [ $# -eq 1 ] || { echo 'usage: update_ci_status.sh <output directory>' >&2; exit 2; }
 out=$1; mkdir -p "$out"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-jq() { command jq "$@" | tr -d '\r'; }
+# Not a pipe: a pipe would hide that jq failed.
+jq() { command jq "$@" > "$tmp/jq" || return 1; tr -d '\r' < "$tmp/jq"; }
 
 tr -d '\r' < "$repositories" > "$tmp/repositories"
 tr -d '\r' < "$checks" > "$tmp/all-checks"
@@ -33,6 +34,9 @@ if [ -f "$previous" ]; then
 else
   echo '{"projects":[]}' > "$tmp/previous.json"
 fi
+
+# The answer must be a list of pages that all have the field; anything else is an error.
+pages='def pages(f): if type == "array" and length > 0 and all(.[]; type == "object" and (f | type) == "array") then .[] | f[] else error("not pages") end;'
 
 # get <file> <api arguments>: one request per file, so that a repository with two
 # products is read once.
@@ -67,10 +71,11 @@ read_repository() {
 observe() {
   read_repository "$1" "$2" "$3" || return 1
   # The query is not trusted to filter: another commit, event or branch never counts.
-  jq -c --arg head "$head" --arg branch "$3" --arg workflow "$4" --arg event "$5" '
-    [.[].workflow_runs[] | select(.head_sha == $head and .head_branch == $branch
+  jq -c --arg head "$head" --arg branch "$3" --arg workflow "$4" --arg event "$5" "$pages"'
+    [pages(.workflow_runs) | select(.head_sha == $head and .head_branch == $branch
       and .event == $event and .path == $workflow)] | max_by(.run_number) // empty
-    | {id, run_attempt, status}' "$dir/runs.json" > "$tmp/run"
+    | {id, run_attempt, status}' "$dir/runs.json" 2>/dev/null > "$tmp/run" ||
+    { problem='the answer about the workflow runs is not understood'; return 1; }
   if [ ! -s "$tmp/run" ]; then
     jq -nc --arg head "$head" '{state: "missing", commit: $head, run: null, completed_at: null}'
     return 0
@@ -79,10 +84,10 @@ observe() {
   case $run in ''|*[!0-9]*) problem='the run has no id'; return 1;; esac
   get "$dir/jobs-$run.json" --paginate --slurp "repos/$2/actions/runs/$run/jobs?filter=latest&per_page=100" ||
     { problem='the jobs of the run could not be read'; return 1; }
-  jq -c --arg head "$head" --arg job "$6" --arg base "https://github.com/$2/actions/runs/$run" --slurpfile run "$tmp/run" '
-    [.[].jobs[] | select(.name == $job)] as $found
-    | if ($found | length) > 1 then error("two jobs") else . end
-    | ($found[0] // null) as $j
+  jq -c --arg head "$head" --arg job "$6" --arg base "https://github.com/$2/actions/runs/$run" --slurpfile run "$tmp/run" "$pages"'
+    [pages(.jobs) | select(.name == $job)] as $found
+    | if ($found | length) > 1 then {two: true} else
+      ($found[0] // null) as $j
     | (if $j == null then (if $run[0].status == "completed" then "missing" else "queued" end)
        elif $j.status == "in_progress" then "running"
        elif $j.status != "completed" then "queued"
@@ -91,8 +96,9 @@ observe() {
        elif $j.conclusion == "skipped" then "skipped"
        else "failed" end) as $state
     | {state: $state, commit: $head, run: $base, attempt: $run[0].run_attempt,
-       completed_at: (if $j == null then null else $j.completed_at end)}' "$dir/jobs-$run.json" 2>/dev/null > "$tmp/observation"
-  [ -s "$tmp/observation" ] || { problem='the run has two jobs of this name'; return 1; }
+       completed_at: (if $j == null then null else $j.completed_at end)} end' "$dir/jobs-$run.json" 2>/dev/null > "$tmp/observation" ||
+    { problem='the answer about the jobs is not understood'; return 1; }
+  ! grep -q '"two":true' "$tmp/observation" || { problem='the run has two jobs of this name'; return 1; }
   cat "$tmp/observation"
 }
 
