@@ -1,0 +1,32 @@
+# id|repository_id|repository|former_names|visibility|default_branch|release_branch|connection
+# One row for each project in data/projects.sdn. repository_id is the immutable GitHub id; the name may change, the id does not. A private repository records no id.
+# former_names: comma-separated owner/name, none = none known. release_branch: none = no release/* branch exists. It is recorded, not polled.
+# connection: connected = data/project_ci_checks.sdn names the jobs that count; awaiting-connection = CI is not read.
+simple|1175797696|ormastes/simple|none|public|main|release/1.0.0|connected
+simple-os|1199045408|ormastes/simple-os|none|public|main|none|awaiting-connection
+simple-erp|1287885596|ormastes/simple-erp|none|public|main|none|awaiting-connection
+simple-ubs|1268155090|ormastes/simple-ubs|none|public|main|none|awaiting-connection
+simple-ide|1259245569|ormastes/simple-ide|none|public|main|none|connected
+simple-office|1259245569|ormastes/simple-ide|none|public|main|none|connected
+simple-browser|1261840319|ormastes/simple-browser|none|public|main|release/1.0.0|connected
+simple-baremetal|1261840300|ormastes/simple-baremetal|none|public|main|none|awaiting-connection
+simple-qemu|1261844093|ormastes/simple-qemu|none|public|main|none|awaiting-connection
+simple-riscv|1261840238|ormastes/simple-riscv|none|public|main|none|awaiting-connection
+simple_cuda_example|1177333178|ormastes/simple_cuda_example|none|public|main|none|awaiting-connection
+simple-restaurant|1259271287|ormastes/simple-restaurant|none|public|main|none|awaiting-connection
+simple-payment|1259246271|ormastes/simple-payment|none|public|main|none|awaiting-connection
+simple-spostgre|private|ormastes/simple-spostgre|none|private|main|none|awaiting-connection
+simple-llm-cli-tools|private|ormastes/simple-llm-cli-tools|none|private|main|none|awaiting-connection
+simple_deeplearning_study|1179314344|ormastes/simple_deeplearning_study|none|public|main|none|awaiting-connection
+simple_game|1181749949|ormastes/simple_game|none|public|main|none|awaiting-connection
+simple.nvim|1182160500|ormastes/simple.nvim|none|public|main|none|awaiting-connection
+simple_obsidian_tools|1182803128|ormastes/simple_obsidian_tools|none|public|main|none|awaiting-connection
+simple_cmake_tutorial|907656901|ormastes/simple_cmake_tutorial|none|public|main|none|awaiting-connection
+simple-mllvm-qemu-rtl|1261840269|ormastes/simple-mllvm-qemu-rtl|none|public|main|none|awaiting-connection
+slang|1213969033|ormastes/slang|ormastes/svllm|public|main|none|awaiting-connection
+simple-caret-suite|1498653844|ormastes/simple-caret-suite|none|public|main|none|awaiting-connection
+simple-package-greeting|1477678732|ormastes/simple-package-greeting|none|public|main|none|awaiting-connection
+simple_registry|1477469937|ormastes/simple_registry|none|public|main|none|awaiting-connection
+simple-media-editor|1507251327|ormastes/simple-media-editor|none|public|main|none|awaiting-connection
+simple-engineering|1510688587|ormastes/simple-engineering|none|public|main|none|awaiting-connection
+simple-medical|1510688664|ormastes/simple-medical|none|public|main|none|awaiting-connection

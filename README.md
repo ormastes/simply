@@ -15,6 +15,8 @@ Showcase, capability registry and example corpus for implementing the world's ma
 | `data/registry.sdn` | Capability registry: each row is scored for feature, usability and performance, with a done % and an SSpec test link |
 | `data/project_groups.sdn` | Assigns every catalog project to one group (Language & SDK, Developer Tools, Systems & Hardware, Applications, Libraries & Examples) |
 | `data/project_observations.sdn` | Last-observed default-branch commit and selected tag per public project (observed, not proof) |
+| `data/project_repositories.sdn` | Repository, id, visibility and branches of each project, and whether its CI is read |
+| `data/project_ci_checks.sdn` | The CI jobs that count for a connected project, and what each one shows |
 | `data/downloads_manifest.sdn`, `data/split_packages.sdn` | Download channels for Simple releases and the split ecosystem packages |
 | `doc/plan/implementation_map.md` | Implementation map: infrastructure and application-domain catalogs, scoring model, dependency map and wave plan |
 | `data/software_catalog_seed.sql` | SQLite seed for library subjects, software kinds and named software products |
@@ -41,6 +43,12 @@ sh scripts/project_proof.sh          # regenerate the projects page; fails unles
 sh scripts/check_worktree_clean.sh   # run before recording evidence
 sh scripts/install_hooks.sh          # install the pre-commit guard
 ```
+
+## CI status
+
+`sh scripts/update_ci_status.sh <directory>` reads the listed jobs at the current head of each connected project and writes `ci-status.json` and `ci-status.html`. It needs `gh` and `jq`. Private repositories are never read. When GitHub cannot be read, the last result stays with its date and is marked stale after an hour.
+
+The `ci-status` workflow runs it by hand and keeps the snapshot as an artifact. The site does not show it yet. A passed job is not a proof receipt and changes no grade.
 
 ## Project proof receipts
 
