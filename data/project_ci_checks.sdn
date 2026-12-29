@@ -8,3 +8,9 @@ simple|.github/workflows/repo-hygiene.yml|push|Repo Hygiene Regression Gate|Repo
 simple-ide|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)|Manifest and a sample build; the listed spec does not run, because the released compiler has no test runner
 simple-office|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)|Manifest and a sample build; the listed spec does not run, because the released compiler has no test runner
 simple-browser|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-browser)|Manifest, a compile check and a small native program; no spec runs
+simple-game-terrace-sluice|.github/workflows/ci.yml|push|Native: game|The game builds as a native Linux program and runs 120 frames without a window; no graphics card, sound or player test
+simple-game-terrace-sluice|.github/workflows/ci.yml|push|Native: specs|All 11 examples pass as native code on Linux with scripted input; no real window, graphics card, sound or player test
+simple-game-terrace-sluice|.github/workflows/ci.yml|push|Native: wrong-spec|One wrong expectation makes the native examples fail, as it should; this tests the test method, not the game
+simple-game-gale-gantry|.github/workflows/ci.yml|push|Native: game|The game builds as a native Linux program and runs 120 frames without a window; no graphics card, sound or player test
+simple-game-gale-gantry|.github/workflows/ci.yml|push|Native: specs|All 11 examples pass as native code on Linux with scripted input; no real window, graphics card, sound or player test
+simple-game-gale-gantry|.github/workflows/ci.yml|push|Native: wrong-spec|One wrong expectation makes the native examples fail, as it should; this tests the test method, not the game
