@@ -1,9 +1,10 @@
-# id|workflow|event|job
+# id|workflow|event|job|proves
+# proves: what a passed job shows. It is printed beside the result, because the job names promise more.
 # The approved workflows and the exact job names that count for a connected project. Jobs not listed here never change a result.
 # Only runs of this event on the default branch at its current head count, so a scheduled or pull request run cannot replace a push result.
 # Do not list a workflow with a push path filter: a head outside the filter would read as missing.
-simple|.github/workflows/ci-round-robin-precheck.yml|push|Round-Robin Build, Test & SPM Check (<5 min)
-simple|.github/workflows/repo-hygiene.yml|push|Repo Hygiene Regression Gate
-simple-ide|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)
-simple-office|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)
-simple-browser|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-browser)
+simple|.github/workflows/ci-round-robin-precheck.yml|push|Round-Robin Build, Test & SPM Check (<5 min)|The quick build and package check of the compiler repository; not the full test suite
+simple|.github/workflows/repo-hygiene.yml|push|Repo Hygiene Regression Gate|Repository structure rules; no product test
+simple-ide|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)|Manifest and a sample build; the listed spec does not run, because the released compiler has no test runner
+simple-office|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)|Manifest and a sample build; the listed spec does not run, because the released compiler has no test runner
+simple-browser|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-browser)|Manifest, a compile check and a small native program; no spec runs

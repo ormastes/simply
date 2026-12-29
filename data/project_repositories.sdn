@@ -1,5 +1,5 @@
 # id|repository_id|repository|former_names|visibility|default_branch|release_branch|connection
-# One row for each project in data/projects.sdn. repository_id is the immutable GitHub id; the name may change, the id does not.
+# One row for each project in data/projects.sdn. repository_id is the immutable GitHub id; the name may change, the id does not. A private repository records no id.
 # former_names: comma-separated owner/name, none = none known. release_branch: none = no release/* branch exists. It is recorded, not polled.
 # connection: connected = data/project_ci_checks.sdn names the jobs that count; awaiting-connection = CI is not read.
 simple|1175797696|ormastes/simple|none|public|main|release/1.0.0|connected
@@ -15,8 +15,8 @@ simple-riscv|1261840238|ormastes/simple-riscv|none|public|main|none|awaiting-con
 simple_cuda_example|1177333178|ormastes/simple_cuda_example|none|public|main|none|awaiting-connection
 simple-restaurant|1259271287|ormastes/simple-restaurant|none|public|main|none|awaiting-connection
 simple-payment|1259246271|ormastes/simple-payment|none|public|main|none|awaiting-connection
-simple-spostgre|1213966799|ormastes/simple-spostgre|none|private|main|none|awaiting-connection
-simple-llm-cli-tools|1181414422|ormastes/simple-llm-cli-tools|none|private|main|none|awaiting-connection
+simple-spostgre|private|ormastes/simple-spostgre|none|private|main|none|awaiting-connection
+simple-llm-cli-tools|private|ormastes/simple-llm-cli-tools|none|private|main|none|awaiting-connection
 simple_deeplearning_study|1179314344|ormastes/simple_deeplearning_study|none|public|main|none|awaiting-connection
 simple_game|1181749949|ormastes/simple_game|none|public|main|none|awaiting-connection
 simple.nvim|1182160500|ormastes/simple.nvim|none|public|main|none|awaiting-connection
