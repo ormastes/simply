@@ -92,6 +92,10 @@ Planning baseline 2026-12-30 KST. This portfolio prepares **49 software families
 | [simple-infra-workflow](https://github.com/ormastes/simple-infra-workflow) | infra (Systems & Hardware) | APP-FLOW | public | Planned service with a visual workflow designer, a connector catalog and a durable runner. |
 | [simple-lib-communications](https://github.com/ormastes/simple-lib-communications) | lib (Libraries & Examples) | APP-COMMS | public | Planned library of mail, SMS and chat provider adapters with templates, quotas and receipts. |
 
+## Embedded, firmware and chip gaps
+
+The [gap index](embedded_firmware_and_chip_gap_index.md) lists each embedded, firmware and chip gap with its owning repository and tracking ID.
+
 ## Shared logic
 
 The [shared component design](https://github.com/ormastes/simple/blob/release/1.0.0/doc/03_plan/app/universal_platform/simply_portfolio_shared_components.md) assigns each shared mechanism an owner. In short:
