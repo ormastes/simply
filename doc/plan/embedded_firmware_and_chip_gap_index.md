@@ -1,6 +1,6 @@
 # Embedded, firmware and chip gap index
 
-Baseline 2026-12-30 KST. Each row is a consolidated gap from the four Simply gap reports: embedded software (EG), firmware (FG), chips (CH) and the chip model work package. The owning repository tracks it in `doc/08_tracking/feature/feature_db.sdn`. Every row is planned; none is a claim of implementation. App features are in the [application portfolio](software_application_portfolio_plan.md).
+Baseline 2026-12-30 KST. Each row is a consolidated gap from the unpublished 2026-12-30 gap reports: embedded software (EG), firmware (FG), chips (CH) and the chip model work package. The owning repository tracks it in `doc/08_tracking/feature/feature_db.sdn`. Every row is planned; none is a claim of implementation. App features are in the [application portfolio](software_application_portfolio_plan.md).
 
 | Gap | Feature | Phase | Owner | Tracking ID |
 |---|---|---|---|---|
