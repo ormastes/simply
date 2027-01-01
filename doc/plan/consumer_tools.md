@@ -26,21 +26,45 @@ consumer verify FILE EXPECTED_LOWERCASE_SHA256
 
 | Tool | First workflow |
 | --- | --- |
-| [Linux monitor](https://github.com/ormastes/simple-os/tree/45d98045cd3ab75e4bf77acd70333a74d5c1816c/tools/consumer) | Type c or m and press Enter to sort by CPU or RSS. Use n and p to page, q to exit. Compare logical and allocated bytes to inspect sparse files. |
-| [Remote shell](https://github.com/ormastes/simple-caret-suite/tree/378b20f1d1779b89b1a796e72cb50492bb6c88c0/tools/remote) | After independently verifying and enrolling the SSH host key, use `remote shell HOST` or `remote exec HOST uname -s`. |
-| [HTTPS downloader](https://github.com/ormastes/simple-os/tree/45d98045cd3ab75e4bf77acd70333a74d5c1816c/tools/consumer/download) | From a trusted private working directory run `download "$PUBLIC_HTTPS_URL" archive.bin "$TRUSTED_SHA256"`. Use a new local name and an independent lowercase digest. Avoid credentials in URLs. Keep download.https alongside download. |
+| [Linux monitor](https://github.com/ormastes/simple-os/tree/1cba3d8703dc16d6422041034b679c1b5523d2e6/tools/consumer) | Type c or m and press Enter to sort by CPU or RSS. Use n and p to page, q to exit. Compare logical and allocated bytes to inspect sparse files. |
+| [Remote shell](https://github.com/ormastes/simple-caret-suite/tree/15e9fff3a07bad2b8157535d3a40592c6e629cbe/tools/remote) | After independently verifying and enrolling the SSH host key, use `remote shell HOST` or `remote exec HOST uname -s`. |
+| [HTTPS downloader](https://github.com/ormastes/simple-os/tree/1cba3d8703dc16d6422041034b679c1b5523d2e6/tools/consumer/download) | From a trusted private working directory run `download "$PUBLIC_HTTPS_URL" archive.bin "$TRUSTED_SHA256"`. Use a new local name and an independent lowercase digest. Avoid credentials in URLs. Keep download.https alongside download. |
 | [Collaboration](https://github.com/ormastes/simple-app-collaboration) | Separate authenticated SPM install for authorized users. See the repository's outbox guide. The public installer skips private packages. Local persistence alone does not establish encrypted message delivery. |
+
+## Storage, resume and remote scripts
+
+* [Storage inspection](https://github.com/ormastes/simple-os/pull/750) requires
+  Linux openat2 headers and kernel support. Keep consumer.scan alongside
+  consumer. Run `consumer scan ROOT --ndjson` to report logical and allocated
+  regular-file bytes, skipped entries, duplicate links and the largest file.
+  Child symlinks and nested mounts are excluded. Interrupt with Ctrl-C.
+  A local fixture with 100 directories, 100 files and 999,800 additional hard
+  links took 1.45 seconds to scan. Cancellation and rejection of entry
+  1,000,001 passed. This fixture does not measure a million distinct inodes.
+* [HTTPS resume](https://github.com/ormastes/simple-os/pull/751) requires
+  Linux user xattrs. Append `--resume` on the first attempt and every retry.
+  Keep the URL, target and expected digest unchanged. Seven local TLS cases
+  covered a 16,777,472-byte transfer, server restart from byte zero, invalid
+  ranges, changed and weak validators, digest failure and symlink rejection.
+* [Remote scripts](https://github.com/ormastes/simple-caret-suite/pull/110)
+  use `remote run HOST SCRIPT [ARG ...]` with a trusted SHS on the host.
+  Loopback OpenSSH tests used a recording provider to check private staging,
+  quoted arguments, digest checks, cleanup and exit status. The native SHS
+  build timed out after 90 seconds. Actual SHS execution remains unverified.
+* Authorized Collaboration users can test local ordered history, checkpoint
+  recovery and replay suppression with opaque references. Matrix transport
+  and encrypted delivery still require independent client tests.
 
 ## Combined install evidence
 
 On 2027-01-01 KST a fresh Linux x86-64 install with SPM rc.84.2, compiler
-rc.85 and the linked SDK built the three public commands and HTTPS helper.
+rc.85 and the linked SDK built the three public commands and their helpers.
 The installed monitor returned NDJSON and both other commands displayed usage.
 The individual PR tests cover [terminal refresh and paging](https://github.com/ormastes/simple-os/pull/747),
 [loopback SSH with PTY, quoting, exit status and changed keys](https://github.com/ormastes/simple-caret-suite/pull/109),
 [local HTTPS, binary data, digest failures and destination conflicts](https://github.com/ormastes/simple-os/pull/748)
 and [helper lookup through PATH](https://github.com/ormastes/simple-os/pull/749).
-Remote panes, resumable jobs and Browser integration remain open.
+Remote panes, shared queue management and Browser integration remain open.
 
 ## Earlier monitor evidence
 
