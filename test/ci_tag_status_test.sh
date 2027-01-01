@@ -73,12 +73,14 @@ run_expect_ok() {
 run_expect_fail_unchanged() {
   name=$1; p=$2
   cp "$store" "$tmp/store.before"
+  cp "$out_json" "$tmp/out.before"
   : > "$gh_out"
   if sh "$script" --payload "$p" --store "$store" --repositories "$repos" \
       --out-json "$out_json" --github-output "$gh_out" > "$tmp/run.log" 2>&1; then
     fail "$name unexpectedly succeeded"
   fi
   cmp -s "$tmp/store.before" "$store" || fail "$name mutated store on rejection"
+  cmp -s "$tmp/out.before" "$out_json" || fail "$name mutated out-json on rejection"
   pass
 }
 
@@ -161,10 +163,12 @@ printf '{"event":"workflow_dispatch","ref":"refs/heads/main"}\n' > "$tmp/p_wd.js
 run_expect_fail_unchanged "workflow_dispatch without tag schema" "$tmp/p_wd.json"
 
 # 10. Non-SemVer tag rejections.
-for bad_tag in "rc-1.0.0-rc.92" "tools-1.0.0-rc.92" "sdk-1.0.0-rc.2" "compiler-1.0.0-rc.1" "" "1.0.0" "v01.0.0" "v1.0.0-alpha.1" "v1.0.0-rc.01"; do
+for bad_tag in "rc-1.0.0-rc.92" "tools-1.0.0-rc.92" "sdk-1.0.0-rc.2" "compiler-1.0.0-rc.1" "" "1.0.0" "v01.0.0" "v1.01.0" "v1.0.01" "v1.0.0-alpha.1" "v1.0.0-beta.1" "v1.0.0-rc.01" "v1.0.0+build.1" "v1.0.0-rc.1+build.1"; do
   make_payload "$tmp/p_bad_tag.json" "simple-ci-release-tag" "ormastes/simple" 1175797696 "release/1.0.0" "$bad_tag" "$A" "$D1"
   run_expect_fail_unchanged "bad tag '$bad_tag'" "$tmp/p_bad_tag.json"
 done
+command jq '.tag = "v1.0.1\n"' "$tmp/p_rc2.json" > "$tmp/p_bad_tag_nl.json"
+run_expect_fail_unchanged "tag with trailing newline" "$tmp/p_bad_tag_nl.json"
 
 # 11. Malformed JSON rejections.
 printf '{broken' > "$tmp/p_malformed1.json"
@@ -184,11 +188,16 @@ for bad_digest in "deadbeef" "sha256:short" "md5:$D1" "$(printf '%s' "$D1" | tr 
   run_expect_fail_unchanged "bad digest '$bad_digest'" "$tmp/p_bad_digest.json"
 done
 
-# 13. Artifact URL rejections (only https:// allowed).
-for bad_url in "http://example.com/a" "javascript:alert(1)" "file:///etc/passwd" "https://evil.com@github.com/a"; do
+# 13. Artifact URL rejections (only https:// allowed) and empty array allowed.
+for bad_url in "http://example.com/a" "javascript:alert(1)" "file:///etc/passwd" "https://evil.com@github.com/a" "https://../a" "https://example.com:99999/a"; do
   command jq --arg u "$bad_url" '.tag = "v1.0.1" | .artifact_links = [$u]' "$tmp/p_rc2.json" > "$tmp/p_bad_url.json"
   run_expect_fail_unchanged "bad artifact URL '$bad_url'" "$tmp/p_bad_url.json"
 done
+empty_links_store="$tmp/empty_links.sdn"
+command jq '.artifact_links = []' "$tmp/p_rc2.json" > "$tmp/p_empty_links.json"
+sh "$script" --payload "$tmp/p_empty_links.json" --store "$empty_links_store" --repositories "$repos" >/dev/null 2>&1 ||
+  fail "empty artifact_links array rejected"
+pass
 
 # 14. Unknown repo, private repo, and mismatched repository_id rejections.
 make_payload "$tmp/p_unknown.json" "simple-ci-release-tag" "ormastes/does-not-exist" 999999 "release/1.0.0" "v1.0.1" "$A" "$D1"
@@ -213,10 +222,22 @@ for filter in \
   '.tag = "v1.0.1" | .platforms = []' \
   '.tag = "v1.0.1" | .profiles = []' \
   '.tag = "v1.0.1" | .signing_state = ""' \
+  '.tag = "v1.0.1" | .signing_state = "   "' \
+  '.tag = "v1.0.1" | .signing_state = "signed\\evil"' \
   '.tag = "v1.0.1" | .signing_state = "signed|evil"' \
   '.tag = "v1.0.1" | .signing_state = "signed\nevil"' \
+  '.tag = "v1.0.1" | .signing_state = "signed\tevil"' \
+  '.tag = "v1.0.1" | .signing_state = "signed\u009bevil"' \
+  '.tag = "v1.0.1" | .platforms = ["linux\\x64"]' \
+  '.tag = "v1.0.1" | .platforms = ["linux,x64"]' \
   '.tag = "v1.0.1" | del(.check_counts)' \
-  '.tag = "v1.0.1" | del(.durations)'
+  '.tag = "v1.0.1" | .check_counts = {}' \
+  '.tag = "v1.0.1" | .check_counts = {"passed": -1}' \
+  '.tag = "v1.0.1" | .check_counts = {"passed": 1.5}' \
+  '.tag = "v1.0.1" | del(.durations)' \
+  '.tag = "v1.0.1" | .durations = {}' \
+  '.tag = "v1.0.1" | .durations = {"total_ms": -1}' \
+  '.tag = "v1.0.1" | .durations = {"total_ms": "fast"}'
 do
   command jq "$filter" "$tmp/p_rc2.json" > "$tmp/p_bad_field.json"
   run_expect_fail_unchanged "bad field ($filter)" "$tmp/p_bad_field.json"
@@ -230,13 +251,59 @@ fi
 [ ! -e "$missing_store" ] || fail "missing store was created on rejected payload"
 pass
 
-# 17. Damaged existing store is refused and never overwritten.
+# 17. Damaged existing store cases (bad header, bad_cols, bad_repo_id, bad_tag, dup_key) are refused cleanly and never overwritten.
+hdr=$(sed -n '1p' "$store")
 damaged_store="$tmp/damaged.sdn"
 printf 'not a valid sdn store\n' > "$damaged_store"
 if sh "$script" --payload "$tmp/p_rc2.json" --store "$damaged_store" --repositories "$repos" >/dev/null 2>&1; then
-  fail "accepted damaged store"
+  fail "accepted damaged store (bad header)"
 fi
 [ "$(cat "$damaged_store")" = "not a valid sdn store" ] || fail "damaged store was overwritten"
+pass
+
+for corrupt_case in bad_cols bad_repo_id bad_tag dup_key; do
+  cs="$tmp/corrupt_${corrupt_case}.sdn"
+  case $corrupt_case in
+    bad_cols)
+      printf '%s\nonly|three|cols\n' "$hdr" > "$cs" ;;
+    bad_repo_id)
+      printf '%s\n' "$hdr" > "$cs"
+      sed -n '2p' "$store" | awk -F'|' 'BEGIN{OFS="|"} {$2="notanid"; print}' >> "$cs" ;;
+    bad_tag)
+      printf '%s\n' "$hdr" > "$cs"
+      sed -n '2p' "$store" | awk -F'|' 'BEGIN{OFS="|"} {$4="rc-1.0.0-rc.1"; print}' >> "$cs" ;;
+    dup_key)
+      printf '%s\n' "$hdr" > "$cs"
+      sed -n '2p' "$store" >> "$cs"
+      sed -n '2p' "$store" >> "$cs" ;;
+  esac
+  cp "$cs" "$tmp/cs.before"
+  if sh "$script" --payload "$tmp/p_rc2.json" --store "$cs" --repositories "$repos" > "$tmp/corrupt.err" 2>&1; then
+    fail "accepted corrupt store ($corrupt_case)"
+  fi
+  grep -q "store is corrupt ($corrupt_case):" "$tmp/corrupt.err" || fail "unexpected error for $corrupt_case: $(cat "$tmp/corrupt.err")"
+  cmp -s "$tmp/cs.before" "$cs" || fail "corrupt store ($corrupt_case) was overwritten"
+  pass
+done
+
+# 18. Failed --out-json path does not mutate --store.
+cp "$store" "$tmp/store.before"
+bad_out_parent="$tmp/not_a_dir"
+printf 'blocker\n' > "$bad_out_parent"
+make_payload "$tmp/p_v101.json" "simple-ci-release-tag" "ormastes/simple" 1175797696 "release/1.0.0" "v1.0.1" "$C" "$D5"
+if sh "$script" --payload "$tmp/p_v101.json" --store "$store" --repositories "$repos" --out-json "$bad_out_parent/out.json" >/dev/null 2>&1; then
+  fail "expected failure when --out-json parent is a file"
+fi
+cmp -s "$tmp/store.before" "$store" || fail "store was mutated despite --out-json failure"
+pass
+
+# 19. Workflow guard checks: client_payload.payload envelope (GitHub 10-property cap) and refs/heads/main guard.
+grep -q 'toJson(github.event.client_payload.payload)' "$root/.github/workflows/ci-tag-status.yml" ||
+  fail "workflow missing client_payload.payload envelope extraction"
+grep -q 'refs/heads/main' "$root/.github/workflows/ci-tag-status.yml" ||
+  fail "workflow missing refs/heads/main commit guard"
+grep -q 'BASE_SHA' "$root/.github/workflows/ci-tag-status.yml" ||
+  fail "workflow missing base SHA drift guard"
 pass
 
 echo "PASS: ci_tag_status_test.sh ($pass_count/$pass_count checks passed)"

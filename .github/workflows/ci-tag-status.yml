@@ -30,10 +30,15 @@ jobs:
       processing_ms: ${{ steps.ingest.outputs.processing_ms }}
       idempotency_key: ${{ steps.ingest.outputs.idempotency_key }}
       should_commit: ${{ steps.decide.outputs.should_commit }}
+      base_sha: ${{ steps.checkout_sha.outputs.base_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
+
+      - name: Record checkout SHA
+        id: checkout_sha
+        run: echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Run tag-CI receiver tests
         run: sh test/ci_tag_status_test.sh
@@ -41,7 +46,9 @@ jobs:
       - name: Write dispatch payload
         env:
           EVENT_NAME: ${{ github.event_name }}
-          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          # GitHub repository_dispatch caps client_payload at 10 top-level properties,
+          # so callers wrap the 14-field event object under client_payload.payload.
+          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload.payload) }}
           MANUAL_PAYLOAD: ${{ inputs.payload_json }}
         run: |
           if [ "$EVENT_NAME" = "repository_dispatch" ]; then
@@ -64,10 +71,11 @@ jobs:
         id: decide
         env:
           EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
           DRY_RUN: ${{ inputs.dry_run }}
           CHANGED: ${{ steps.ingest.outputs.changed }}
         run: |
-          if [ "$CHANGED" = "true" ] && { [ "$EVENT_NAME" = "repository_dispatch" ] || [ "$DRY_RUN" = "false" ]; }; then
+          if [ "$CHANGED" = "true" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && { [ "$EVENT_NAME" = "repository_dispatch" ] || [ "$DRY_RUN" = "false" ]; }; then
             echo "should_commit=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_commit=false" >> "$GITHUB_OUTPUT"
@@ -109,6 +117,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Verify main has not moved since ingest
+        env:
+          BASE_SHA: ${{ needs.ingest.outputs.base_sha }}
+        run: |
+          head_sha=$(git rev-parse HEAD)
+          if [ "$head_sha" != "$BASE_SHA" ]; then
+            echo "::error::main moved from $BASE_SHA to $head_sha during ingest; refusing to overwrite."
+            exit 1
+          fi
 
       - name: Download updated store artifact
         uses: actions/download-artifact@v4

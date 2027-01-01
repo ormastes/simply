@@ -150,10 +150,10 @@ write_projection_json() {
   store_src=$1
   dest=$2
   dest_dir=$(dirname "$dest")
-  mkdir -p "$dest_dir"
-  out_tmp=$(mktemp "$dest_dir/.release_tag_ci_status_json.XXXXXX")
+  mkdir -p "$dest_dir" || die "cannot create directory for --out-json: $dest_dir" 1
+  out_tmp=$(mktemp "$dest_dir/.release_tag_ci_status_json.XXXXXX") || die "cannot create temp file for --out-json: $dest" 1
   : > "$tmp/entries.ndjson"
-  awk -F'|' '!/^#/ && NF == 15 { print }' "$store_src" > "$tmp/store_rows"
+  tr -d '\r' < "$store_src" | awk -F'|' '!/^#/ && NF == 15 { print }' > "$tmp/store_rows"
   while IFS='|' read -r r_repo r_repoid r_line r_tag r_commit r_digest r_key r_run_ids r_platforms r_profiles r_signing r_links r_counts r_durations r_recorded; do
     jqr -nc \
       --arg repository "$r_repo" \
@@ -194,8 +194,6 @@ write_projection_json() {
     '{schema: "simply/release-tag-ci-status/1", generated_at: $generated_at, entries: .}' \
     "$tmp/entries.ndjson" > "$out_tmp" || die "failed to write projection JSON" 1
   [ -s "$out_tmp" ] || die "projection JSON is empty" 1
-  mv "$out_tmp" "$dest"
-  out_tmp=""
 }
 
 # 1. Parse and validate JSON payload shape and fields.
@@ -206,7 +204,9 @@ command jq -es 'length == 1 and (.[0] | type == "object")' "$tmp/payload.raw" >/
 default_recorded_at=${INGEST_RELEASE_TAG_NOW:-$(date -u '+%Y-%m-%dT%H:%M:%SZ')}
 jqr -r --arg default_now "$default_recorded_at" '
   def safe_str:
-    type == "string" and length > 0 and (explode | all(. >= 32 and . != 127 and . != 124));
+    type == "string" and length > 0
+    and test("\\S")
+    and (explode | all(. >= 32 and (. < 127 or . > 159) and . != 92 and . != 124));
   def safe_token:
     safe_str and (test("[,[:space:]]") | not);
   def safe_repo:
@@ -230,7 +230,8 @@ jqr -r --arg default_now "$default_recorded_at" '
     or (safe_token and test("^[A-Za-z0-9._:-]+$"));
   def safe_https_url:
     safe_str and (test("[[:space:]<>\"'\''`\\\\]") | not)
-    and test("^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[^[:space:]<>\"'\''`\\\\|]*)?$");
+    and test("^https://([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)(\\.([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?))*(:([1-9][0-9]{0,4}))?(/[^[:space:]<>\"'\''`\\\\|]*)?$")
+    and (capture("^https://[^:/]+(?::(?<port>[0-9]+))?").port as $p | ($p == null or ($p | tonumber) <= 65535));
   def safe_counts:
     type == "object" and length > 0
     and (keys | all(safe_token and test("^[A-Za-z0-9._-]+$")))
@@ -285,8 +286,8 @@ IFS='	' read -r repo repo_id release_line tag commit result_digest run_ids platf
 [ -n "$repo" ] && [ -n "$repo_id" ] && [ -n "$release_line" ] && [ -n "$tag" ] || die "missing required payload fields" 1
 
 artifact_links=$(printf '%s' "$artifact_links_raw" | jqr -c '.')
-check_counts=$(printf '%s' "$check_counts_raw" | jqr -cS '.')
-durations=$(printf '%s' "$durations_raw" | jqr -cS '.')
+check_counts=$(printf '%s' "$check_counts_raw" | jqr -cS 'with_entries(.value |= (if . == 0 then 0 else . end))')
+durations=$(printf '%s' "$durations_raw" | jqr -cS 'with_entries(.value |= (if . == 0 then 0 else . end))')
 
 # 2. Verify repository & repository_id match a public entry in project_repositories.sdn.
 tr -d '\r' < "$repositories" > "$tmp/repositories.sdn"
@@ -294,7 +295,7 @@ repo_check=$(awk -F'|' -v want_repo="$repo" -v want_id="$repo_id" '
   BEGIN { match_ok = 0; bad = 0; saw_repo = 0 }
   /^#/ || /^[ \t]*$/ { next }
   {
-    if (NF < 5) next
+    if (NF != 8) next
     rid = $2; rname = $3; vis = $5
     if (rname == want_repo) {
       saw_repo = 1
@@ -347,29 +348,38 @@ if [ -f "$store" ]; then
     [ "$first_line" = "$header" ] || die "store header is invalid or corrupt: $store" 2
     awk -F'|' -v want_repo="$repo" -v want_line="$release_line" \
       -v others="$tmp/other_rows" -v match_file="$tmp/match_row" '
+      BEGIN { bad = "" }
       NR == 1 { next }
       /^[ \t]*$/ { next }
       /^#/ { next }
       {
         if (NF != 15) {
-          print "bad_cols"
-          exit 0
+          bad = "bad_cols"
+          exit 1
+        }
+        if ($2 !~ /^[1-9][0-9]*$/) {
+          bad = "bad_repo_id"
+          exit 1
         }
         if ($4 !~ /^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc\.(0|[1-9][0-9]*))?$/) {
-          print "bad_tag"
-          exit 0
+          bad = "bad_tag"
+          exit 1
+        }
+        k = $1 SUBSEP $3
+        if (seen[k]++) {
+          bad = "dup_key"
+          exit 1
         }
         if ($1 == want_repo && $3 == want_line) {
-          if (seen++) {
-            print "dup_key"
-            exit 0
-          }
           print $0 > match_file
         } else {
           print $0 > others
         }
       }
-      END { print "ok" }' "$tmp/store.in" > "$tmp/store_status"
+      END {
+        if (bad != "") print bad
+        else print "ok"
+      }' "$tmp/store.in" > "$tmp/store_status" || true
     store_status=$(cat "$tmp/store_status")
     [ "$store_status" = "ok" ] || die "store is corrupt ($store_status): $store" 2
     if [ -s "$tmp/match_row" ]; then
@@ -381,7 +391,9 @@ fi
 # 5. Idempotency check & SemVer monotonic guard.
 if [ -n "$existing_key" ] && [ "$existing_key" = "$idempotency_key" ]; then
   if [ -n "$out_json" ] && [ ! -f "$out_json" ]; then
-    write_projection_json "$store" "$out_json"
+    write_projection_json "$tmp/store.in" "$out_json"
+    mv "$out_tmp" "$out_json"
+    out_tmp=""
   fi
   emit_github_output "false" "$idempotency_key"
   echo "NOOP: $repo $release_line $tag already ingested (idempotency_key=$idempotency_key)"
@@ -395,10 +407,10 @@ if [ -n "$existing_tag" ]; then
   fi
 fi
 
-# 6. Atomically write updated store sorted deterministically by (repository, release_line).
+# 6. Atomically stage updated store & optional projection JSON before committing either.
 store_dir=$(dirname "$store")
-mkdir -p "$store_dir"
-store_tmp=$(mktemp "$store_dir/.release_tag_ci_status.XXXXXX")
+mkdir -p "$store_dir" || die "cannot create directory for --store: $store_dir" 1
+store_tmp=$(mktemp "$store_dir/.release_tag_ci_status.XXXXXX") || die "cannot create temp file for --store: $store" 1
 {
   printf '%s\n' "$header"
   {
@@ -408,11 +420,17 @@ store_tmp=$(mktemp "$store_dir/.release_tag_ci_status.XXXXXX")
 } > "$store_tmp"
 
 [ -s "$store_tmp" ] || die "generated store is empty" 1
+
+if [ -n "$out_json" ]; then
+  write_projection_json "$store_tmp" "$out_json"
+fi
+
 mv "$store_tmp" "$store"
 store_tmp=""
 
 if [ -n "$out_json" ]; then
-  write_projection_json "$store" "$out_json"
+  mv "$out_tmp" "$out_json"
+  out_tmp=""
 fi
 
 emit_github_output "true" "$idempotency_key"
