@@ -40,12 +40,12 @@ source_package() {
     git -C "$checkout" diff --exit-code --quiet HEAD
 }
 
-source_package simple-caret-suite 378b20f1d1779b89b1a796e72cb50492bb6c88c0
+source_package simple-caret-suite 15e9fff3a07bad2b8157535d3a40592c6e629cbe
 sh packages/simple-caret-suite/tools/remote/build.sh "$root/bin/remote"
-source_package simple-os 45d98045cd3ab75e4bf77acd70333a74d5c1816c
+source_package simple-os 1cba3d8703dc16d6422041034b679c1b5523d2e6
 sh packages/simple-os/tools/consumer/build.sh "$root/bin/consumer"
 sh packages/simple-os/tools/consumer/download/build.sh "$root/bin/download"
-for program in consumer download download.https remote; do
+for program in consumer consumer.scan download download.https remote; do
     test -x "$root/bin/$program"
 done
 printf 'Installed Linux tools in %s/bin\n' "$root"
