@@ -8,6 +8,8 @@ Showcase, capability registry and example corpus for implementing the world's ma
 
 `simply` is the umbrella repository of the Simple ecosystem. The language and toolchain live in [ormastes/simple](https://github.com/ormastes/simple); sibling repositories are referenced by URL only and are never vendored here (`scripts/update_site.sh` fails on any nested checkout).
 
+[Consumer tools](doc/plan/consumer_tools.md) · Install the Linux process monitor, disk usage analyzer and SHA-256 verifier through SPM.
+
 ## Contents
 
 | Path | What it is |
