@@ -1,0 +1,147 @@
+name: ci-tag-status
+on:
+  repository_dispatch:
+    types: [simple-ci-release-tag]
+  workflow_dispatch:
+    inputs:
+      payload_json:
+        description: "JSON payload matching the simple-ci-release-tag schema"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate and ingest without committing data/release_tag_ci_status.sdn"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-tag-status
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.ingest.outputs.changed }}
+      processing_ms: ${{ steps.ingest.outputs.processing_ms }}
+      idempotency_key: ${{ steps.ingest.outputs.idempotency_key }}
+      should_commit: ${{ steps.decide.outputs.should_commit }}
+      base_sha: ${{ steps.checkout_sha.outputs.base_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Record checkout SHA
+        id: checkout_sha
+        run: echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Run tag-CI receiver tests
+        run: sh test/ci_tag_status_test.sh
+
+      - name: Write dispatch payload
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          # GitHub repository_dispatch caps client_payload at 10 top-level properties,
+          # so callers wrap the 14-field event object under client_payload.payload.
+          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload.payload) }}
+          MANUAL_PAYLOAD: ${{ inputs.payload_json }}
+        run: |
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            printf '%s' "$DISPATCH_PAYLOAD" > "$RUNNER_TEMP/payload.json"
+          else
+            printf '%s' "$MANUAL_PAYLOAD" > "$RUNNER_TEMP/payload.json"
+          fi
+
+      - name: Ingest release tag CI payload
+        id: ingest
+        run: |
+          sh scripts/ingest_release_tag_ci.sh \
+            --payload "$RUNNER_TEMP/payload.json" \
+            --store data/release_tag_ci_status.sdn \
+            --repositories data/project_repositories.sdn \
+            --out-json "$RUNNER_TEMP/release_tag_ci_status.json" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Decide commit eligibility
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHANGED: ${{ steps.ingest.outputs.changed }}
+        run: |
+          if [ "$CHANGED" = "true" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && { [ "$EVENT_NAME" = "repository_dispatch" ] || [ "$DRY_RUN" = "false" ]; }; then
+            echo "should_commit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_commit=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write step summary
+        if: always()
+        env:
+          CHANGED: ${{ steps.ingest.outputs.changed }}
+          PROCESSING_MS: ${{ steps.ingest.outputs.processing_ms }}
+          IDEMPOTENCY_KEY: ${{ steps.ingest.outputs.idempotency_key }}
+          SHOULD_COMMIT: ${{ steps.decide.outputs.should_commit }}
+        run: |
+          {
+            echo "### Release Tag CI Ingestion"
+            echo "- changed: \`${CHANGED:-unknown}\`"
+            echo "- processing_ms: \`${PROCESSING_MS:-unknown}\`"
+            echo "- idempotency_key: \`${IDEMPOTENCY_KEY:-none}\`"
+            echo "- should_commit: \`${SHOULD_COMMIT:-false}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload updated store artifact
+        if: steps.decide.outputs.should_commit == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-tag-ci-status
+          path: data/release_tag_ci_status.sdn
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    needs: ingest
+    if: needs.ingest.outputs.should_commit == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify main has not moved since ingest
+        env:
+          BASE_SHA: ${{ needs.ingest.outputs.base_sha }}
+        run: |
+          head_sha=$(git rev-parse HEAD)
+          if [ "$head_sha" != "$BASE_SHA" ]; then
+            echo "::error::main moved from $BASE_SHA to $head_sha during ingest; refusing to overwrite."
+            exit 1
+          fi
+
+      - name: Download updated store artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-tag-ci-status
+          path: data
+
+      - name: Commit updated release tag CI status
+        run: |
+          git config user.name "simply-bot"
+          git config user.email "ormastespq@gmail.com"
+          git add -- data/release_tag_ci_status.sdn
+          if git diff --cached --quiet; then
+            echo "No release tag CI status diff to commit."
+            exit 0
+          fi
+          git commit -m "chore(ci): update release tag CI status"
+          git push origin HEAD:main
