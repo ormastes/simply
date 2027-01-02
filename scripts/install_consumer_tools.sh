@@ -49,9 +49,9 @@ source_package() {
     git -C "$checkout" diff --exit-code --quiet HEAD
 }
 
-source_package simple-caret-suite 0c00f495a0a2e0cd344a071fcbe44fa587fb31a0
+source_package simple-caret-suite 6da96182498e411956ce7a6db5c7ad680d925622
 sh packages/simple-caret-suite/tools/remote/build.sh "$root/bin/remote"
-source_package simple-os 995f2b203dac28f69ccf99d60c58f3e80b4e3fe8
+source_package simple-os 1e7d5d997dacd01bc0161d15572a6795457788fa
 sh packages/simple-os/tools/consumer/build.sh "$root/bin/consumer"
 sh packages/simple-os/tools/consumer/download/build.sh "$root/bin/download"
 sh packages/simple-os/tools/consumer/wget/build.sh "$root/bin/simple-wget"
@@ -61,7 +61,7 @@ if [ "$torrent" = yes ]; then
     sh packages/simple-os/tools/consumer/torrent/build.sh "$root/bin/torrent"
     test -x "$root/bin/torrent" && test -x "$root/bin/torrent.peer" || exit 1
 fi
-source_package simple-browser bdc51faf90fafe0c925513756413754e29ff1bea
+source_package simple-browser 44ab8b9540be64ce70f6af8ebc73e666b5a283ea
 sh packages/simple-browser/tools/downloads/build.sh "$root/bin/browser-downloads"
 sh packages/simple-browser/tools/tor/build.sh "$root/bin/browser-tor"
 for program in consumer consumer.scan download download.https remote simple-wget \
