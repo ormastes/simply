@@ -59,6 +59,20 @@ def workflow(binaries, root, url):
         if second.read_bytes() != payload:
             raise RuntimeError("background transfer bytes changed")
         print("PASS detached worker, watch and Browser status")
+    if "--parallel" in sys.argv:
+        batch = {}
+        for name in ("left.bin", "right.bin"):
+            token = invoke("browser-downloads", worker, "submit", url, name, digest)
+            batch[token] = root / name
+        reports = invoke("download", "drain", "2", "8388608").splitlines()
+        if len(batch) != 2 or sorted(reports) != sorted(f"{job} exit 0" for job in batch):
+            raise RuntimeError("incomplete batch")
+        for token, target in batch.items():
+            if invoke("browser-downloads", worker, "status", token) != "published":
+                raise RuntimeError("missing batch publication")
+            if target.read_bytes() != payload:
+                raise RuntimeError("wrong batch bytes")
+        print("PASS parallel Browser queue handoff and independent byte comparisons")
     original = file.stat().st_ino
     preview = invoke("consumer-trash", "preview", file.name).splitlines()[1].split()[0]
     invoke("consumer-trash", "move", file.name, preview)
