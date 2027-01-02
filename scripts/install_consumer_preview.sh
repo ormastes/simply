@@ -8,13 +8,23 @@ if [ "$#" -ne 2 ] || [ "$(uname -sm)" != "Linux x86_64" ]; then
 fi
 source=$(realpath -e -- "$1")
 # Select one generation for the entire installation. Reject partial sets.
-for version in 0.1.0-preview.3 0.1.0-preview.2 0.1.0-preview.1; do
-    if [ -f "$source/simple-os-$version-linux-x86_64.tar.gz" ]; then break; fi
+for version in 0.1.0-preview.4 0.1.0-preview.3 0.1.0-preview.2 0.1.0-preview.1; do
+    for owner in simple-caret-suite simple-os simple-browser; do
+        file=$source/$owner-$version-linux-x86_64.tar.gz
+        if [ -f "$file" ] || [ -f "$file.sha256" ]; then break 2; fi
+    done
 done
 for owner in simple-caret-suite simple-os simple-browser; do
     file=$source/$owner-$version-linux-x86_64.tar.gz
     if [ ! -f "$file" ] || [ ! -f "$file.sha256" ]; then
         echo "Missing archive or checksum for $owner ($version)" >&2
+        exit 2
+    fi
+    # Verify the exact basename and bytes without interpreting sidecar paths.
+    expected=$(cat "$file.sha256")
+    actual=$(cd "$source" && sha256sum "${file##*/}")
+    if [ "$actual" != "$expected" ]; then
+        echo "SHA-256 mismatch for $owner ($version)" >&2
         exit 2
     fi
 done
