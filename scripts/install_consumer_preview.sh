@@ -7,8 +7,17 @@ if [ "$#" -ne 2 ] || [ "$(uname -sm)" != "Linux x86_64" ]; then
     exit 2
 fi
 source=$(realpath -e -- "$1")
-version=0.1.0-preview.2
-if [ ! -f "$source/simple-os-$version-linux-x86_64.tar.gz" ]; then version=0.1.0-preview.1; fi
+# Select one generation for the entire installation. Reject partial sets.
+for version in 0.1.0-preview.3 0.1.0-preview.2 0.1.0-preview.1; do
+    if [ -f "$source/simple-os-$version-linux-x86_64.tar.gz" ]; then break; fi
+done
+for owner in simple-caret-suite simple-os simple-browser; do
+    file=$source/$owner-$version-linux-x86_64.tar.gz
+    if [ ! -f "$file" ] || [ ! -f "$file.sha256" ]; then
+        echo "Missing archive or checksum for $owner ($version)" >&2
+        exit 2
+    fi
+done
 mkdir -- "$2"
 root=$(realpath -e -- "$2")
 mkdir "$root/bin" "$root/receipts"
