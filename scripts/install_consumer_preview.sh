@@ -9,10 +9,11 @@ fi
 source=$(realpath -e -- "$1")
 mkdir -- "$2"
 root=$(realpath -e -- "$2")
-mkdir "$root/bin"
+mkdir "$root/bin" "$root/receipts"
 for owner in simple-caret-suite simple-os simple-browser; do
     file=$source/$owner-0.1.0-preview.1-linux-x86_64.tar.gz
     spm install "$owner" --binary-only --archive="$file" --sha256-file="$file.sha256" --install-dir="$root/bin"
+    cp "$root/bin/tools-install.sdn" "$root/receipts/$owner.sdn"
 done
 for tool in remote consumer consumer.scan consumer-process consumer-trash consumer-trash.files download download.https simple-wget browser-downloads browser-tor; do
     test -x "$root/bin/$tool" || { echo "Missing $tool" >&2; exit 1; }

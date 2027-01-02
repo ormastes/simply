@@ -53,6 +53,8 @@ stay separate. Only use archives and SHA-256 sidecars from a trusted source.
 SPM rejected a modified archive before installation in the Linux test.
 A sidecar detects corruption but cannot establish publisher identity.
 These local preview filenames do not imply a public release.
+SPM replaces its bin receipt on each install. The installer preserves one
+receipt per owner inside the new installation under `receipts/`.
 
 ## Desktop and terminal workflows
 
