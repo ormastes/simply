@@ -17,7 +17,7 @@ package() (
     rev=$(awk -v owner="$owner" '$1=="source_package" && $2==owner { print $3 }' "$manifest")
     test -n "$rev" && test "$(git -C "$source" rev-parse HEAD)" = "$rev" || exit 1
     git -C "$source" diff --exit-code --quiet HEAD
-    name=$owner-0.1.0-preview.1-linux-x86_64
+    name=$owner-0.1.0-preview.2-linux-x86_64
     stage=$dest/$name
     mkdir -p "$stage/bin"
     cp "$source/LICENSE" "$stage/LICENSE"

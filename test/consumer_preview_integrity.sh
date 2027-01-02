@@ -2,7 +2,8 @@
 # Verify rejection of changed bytes before SPM puts any program in bin.
 set -eu
 test "$#" -eq 1
-file=simple-os-0.1.0-preview.1-linux-x86_64.tar.gz
+file=simple-os-0.1.0-preview.2-linux-x86_64.tar.gz
+if [ ! -f "$1/$file" ]; then file=simple-os-0.1.0-preview.1-linux-x86_64.tar.gz; fi
 work=$(mktemp -d)
 trap 'rm -f "$work/$file" "$work/result"; rmdir "$work/bin" "$work"' EXIT
 mkdir "$work/bin"
