@@ -1,6 +1,26 @@
 # Consumer tools
 
-## Install on Linux x86-64
+## Install the Linux x86-64 binary preview
+
+The [0.1.0-alpha.1 prerelease](https://github.com/ormastes/simply/releases/tag/tools-v0.1.0-alpha.1)
+includes the offline bundle, checksums and individual SPM packages.
+Use a new directory with compatible system libraries. The following
+installation passed the Browser, transfer, verification and recovery
+workflow on Linux x86-64 with SPM rc.84.2.
+
+```sh
+mkdir -p "$HOME/consumer-alpha/bin"
+for owner in simple-os simple-browser simple-caret-suite; do
+    spm install "$owner" --repo=ormastes/simply --tag=tools-v0.1.0-alpha.1 --prerelease --binary-only --install-dir="$HOME/consumer-alpha/bin" || exit 1
+done
+export PATH="$HOME/consumer-alpha/bin:$PATH"
+consumer snapshot --ndjson
+```
+
+The optional torrent provider needs a source build. Collaboration remains
+a separate private package.
+
+## Build from source on Linux x86-64
 
 Run the [installer](../../scripts/install_consumer_tools.sh) from a Simply
 checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/db5b7476cd341c705b0c47b822f18e1acb997760/tools/consumer),
@@ -52,7 +72,7 @@ metadata. The optional torrent provider and private Collaboration package
 stay separate. Only use archives and SHA-256 sidecars from a trusted source.
 SPM rejected a modified archive before installation in the Linux test.
 A sidecar detects corruption but cannot establish publisher identity.
-These local preview filenames do not imply a public release.
+The published offline bundle preserves these local filenames.
 SPM replaces its bin receipt on each install. The installer preserves one
 receipt per owner inside the new installation under `receipts/`.
 
