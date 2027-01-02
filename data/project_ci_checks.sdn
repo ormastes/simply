@@ -6,7 +6,7 @@
 simple|.github/workflows/ci-round-robin-precheck.yml|push|Round-Robin Build, Test & SPM Check (<5 min)|The quick build and package check of the compiler repository; not the full test suite
 simple|.github/workflows/repo-hygiene.yml|push|Repo Hygiene Regression Gate|Repository structure rules; no product test
 simple-ide|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)|Manifest and a sample build; the listed spec does not run, because the released compiler has no test runner
-simple-office|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-ide)|Manifest and a sample build; the listed spec does not run, because the released compiler has no test runner
+simple-office|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-office)|Verify the Office manifest, compile the Office probes and check spec coverage
 simple-browser|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-browser)|Manifest, a compile check and a small native program; no spec runs
 simple-game-terrace-sluice|.github/workflows/ci.yml|push|Native: game|The game builds as a native Linux program and runs 120 frames without a window; no graphics card, sound or player test
 simple-game-terrace-sluice|.github/workflows/ci.yml|push|Native: specs|All 11 examples pass as native code on Linux with scripted input; no real window, graphics card, sound or player test
