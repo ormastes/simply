@@ -23,8 +23,8 @@ a separate private package.
 ## Build from source on Linux x86-64
 
 Run the [installer](../../scripts/install_consumer_tools.sh) from a Simply
-checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/db5b7476cd341c705b0c47b822f18e1acb997760/tools/consumer),
-[Caret](https://github.com/ormastes/simple-caret-suite/tree/400fe12cfcf5aa238879489e102ed79785cc1b19/tools/remote)
+checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/7d600a8b8d7b37715836ca6ca21fc03f57897bce/tools/consumer),
+[Caret](https://github.com/ormastes/simple-caret-suite/tree/2dacb3f8c29b1f240cef157a1e629727bbb295b8/tools/remote)
 and [Browser](https://github.com/ormastes/simple-browser/tree/44ab8b9540be64ce70f6af8ebc73e666b5a283ea/tools)
 sources through SPM and builds native commands. Choose a new absolute directory
 under a trusted parent. No installed copy is overwritten. Keep the generated
@@ -53,6 +53,40 @@ before the installation directory. That option also requires a C++17 compiler,
 pkg-config, Boost headers and libtorrent-rasterbar 2.x development and runtime
 packages. Use `torrent inspect META` on a local metainfo file.
 
+## New in the source build
+
+These additions follow alpha.1. Use the source installer above or the local
+preview.2 archives. The alpha.1 binaries retain their original behavior.
+
+* [Background transfers](https://github.com/ormastes/simple-os/pull/767)
+  require glibc 2.34 or newer. Choose Start in the desktop manager or
+  run `download start JOB_ID`. Use `download background` to launch one
+  sequential pass over the current queue. Launch success only confirms
+  worker startup. `download watch JOB_ID` displays staged bytes twice per
+  second. The count changes as staging files and checkpoints are replaced.
+  Check for published before opening a file.
+* [X11 dragging](https://github.com/ormastes/simple-caret-suite/pull/115)
+  requires a live view. The host issues
+  `remote grant-pointer :N VIEW_GRANT drag START_X START_Y`. The viewer uses
+  `remote point HOST POINTER_GRANT END_X END_Y`. The single-use grant lasts
+  30 seconds. In the private Xvfb test the host released the button after
+  viewer loss. A release at the starting point can register as a click.
+* [Desktop Trash](https://github.com/ormastes/simple-os/pull/768) is
+  opt-in through `consumer-trash desktop-preview FILE` followed by
+  `consumer-trash desktop-move FILE PREVIEW_ID`. Keep the new recovery ID
+  or use `consumer-trash desktop-list`, then run
+  `consumer-trash desktop-restore RECOVERY_ID` in the original directory.
+  Use a private, user-owned 0700 working directory with no concurrent
+  writers on the same mount as the private desktop trash store. Build
+  with the gio-2.0 development files and use a GVfs session. Desktop
+  retention policies apply. The GUI still uses private recovery.
+* [Collaboration](https://github.com/ormastes/simple-app-collaboration)
+  provides a separate named-account lab for authorized users. Follow
+  `doc/accounts.md` in that private repository. Local tests covered an
+  invitation, a join, two-way encrypted messages and reopening the same
+  device. The lab assumes one trusted OS user and one device per account.
+  External servers and independent device verification remain open.
+
 ## Local binary preview
 
 From the Simply checkout, package a fresh trusted source installation
@@ -63,7 +97,7 @@ SPM rc.84.2 can install the resulting local archives without a compiler.
 ```sh
 sh scripts/package_consumer_tools.sh "$HOME/consumer-tools" "$HOME/consumer-archives"
 sh scripts/install_consumer_preview.sh "$HOME/consumer-archives" "$HOME/consumer-preview"
-python3 test/consumer_install_test.py "$HOME/consumer-preview"
+python3 test/consumer_install_test.py "$HOME/consumer-preview" --background
 sh test/consumer_preview_integrity.sh "$HOME/consumer-archives"
 ```
 
@@ -72,7 +106,8 @@ metadata. The optional torrent provider and private Collaboration package
 stay separate. Only use archives and SHA-256 sidecars from a trusted source.
 SPM rejected a modified archive before installation in the Linux test.
 A sidecar detects corruption but cannot establish publisher identity.
-The published offline bundle preserves these local filenames.
+The installer also reads the original preview.1 archives if preview.2 is absent.
+Omit `--background` when testing preview.1.
 SPM replaces its bin receipt on each install. The installer preserves one
 receipt per owner inside the new installation under `receipts/`.
 

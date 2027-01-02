@@ -49,9 +49,9 @@ source_package() {
     git -C "$checkout" diff --exit-code --quiet HEAD
 }
 
-source_package simple-caret-suite 400fe12cfcf5aa238879489e102ed79785cc1b19
+source_package simple-caret-suite 2dacb3f8c29b1f240cef157a1e629727bbb295b8
 sh packages/simple-caret-suite/tools/remote/build.sh "$root/bin/remote"
-source_package simple-os db5b7476cd341c705b0c47b822f18e1acb997760
+source_package simple-os 7d600a8b8d7b37715836ca6ca21fc03f57897bce
 sh packages/simple-os/tools/consumer/build.sh "$root/bin/consumer"
 sh packages/simple-os/tools/consumer/download/build.sh "$root/bin/download"
 sh packages/simple-os/tools/consumer/wget/build.sh "$root/bin/simple-wget"

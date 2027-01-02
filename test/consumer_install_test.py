@@ -47,6 +47,18 @@ def workflow(binaries, root, url):
     if invoke("browser-downloads", worker, "status", job) != "published":
         raise RuntimeError("browser did not observe publication")
     invoke("consumer", "verify", file.name, digest)
+    if "--background" in sys.argv:
+        second = root / "background.bin"
+        token = invoke("browser-downloads", worker, "submit", url, second.name, digest)
+        invoke("download", "start", token)
+        progress = invoke("download", "watch", token)
+        if not progress.endswith("published staged_bytes=-"):
+            raise RuntimeError("detached worker did not complete")
+        if invoke("browser-downloads", worker, "status", token) != "published":
+            raise RuntimeError("browser missed background publication")
+        if second.read_bytes() != payload:
+            raise RuntimeError("background transfer bytes changed")
+        print("PASS detached worker, watch and Browser status")
     original = file.stat().st_ino
     preview = invoke("consumer-trash", "preview", file.name).splitlines()[1].split()[0]
     invoke("consumer-trash", "move", file.name, preview)
