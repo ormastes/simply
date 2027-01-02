@@ -14,3 +14,6 @@ simple-game-terrace-sluice|.github/workflows/ci.yml|push|Native: wrong-spec|One 
 simple-game-gale-gantry|.github/workflows/ci.yml|push|Native: game|The game builds as a native Linux program and runs 120 frames without a window; no graphics card, sound or player test
 simple-game-gale-gantry|.github/workflows/ci.yml|push|Native: specs|All 11 examples pass as native code on Linux with scripted input; no real window, graphics card, sound or player test
 simple-game-gale-gantry|.github/workflows/ci.yml|push|Native: wrong-spec|One wrong expectation makes the native examples fail, as it should; this tests the test method, not the game
+simple-os|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-os)|Package manifest, source checks and Linux native probe. Guest boot and installed desktop workflows require separate evidence.
+simple-caret-suite|.github/workflows/ci.yml|push|Manifest, Build & No-Crash Test (simple-caret-suite)|Manifest, compiler probe and spec conversion checks. This job does not run the full spec matrix.
+simple-caret-suite|.github/workflows/ci.yml|push|Every spec group succeeded|Aggregate verdict for the Caret spec matrix. Cancelled or missing groups do not qualify a release.

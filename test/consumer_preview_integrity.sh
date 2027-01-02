@@ -2,7 +2,7 @@
 # Verify rejection of changed bytes before SPM puts any program in bin.
 set -eu
 test "$#" -eq 1
-for version in 0.1.0-preview.4 0.1.0-preview.3 0.1.0-preview.2 0.1.0-preview.1; do
+for version in 0.1.0-preview.5 0.1.0-preview.4 0.1.0-preview.3 0.1.0-preview.2 0.1.0-preview.1; do
     file=simple-os-$version-linux-x86_64.tar.gz
     if [ -f "$1/$file" ]; then break; fi
 done

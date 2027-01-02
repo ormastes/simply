@@ -17,11 +17,12 @@ package() (
     rev=$(awk -v owner="$owner" '$1=="source_package" && $2==owner { print $3 }' "$manifest")
     test -n "$rev" && test "$(git -C "$source" rev-parse HEAD)" = "$rev" || exit 1
     git -C "$source" diff --exit-code --quiet HEAD
-    name=$owner-0.1.0-preview.4-linux-x86_64
+    name=$owner-0.1.0-preview.5-linux-x86_64
     stage=$dest/$name
     mkdir -p "$stage/bin"
     cp "$source/LICENSE" "$stage/LICENSE"
     printf 'owner: "%s"\ncommit: "%s"\nplatform: "linux-x86_64"\n' "$owner" "$rev" > "$stage/consumer.sdn"
+    cat "$root/sdk.sdn" >> "$stage/consumer.sdn"
     for file do
         test -f "$root/bin/$file" && test ! -L "$root/bin/$file" && test -x "$root/bin/$file" || exit 1
         install -m 755 "$root/bin/$file" "$stage/bin/$file"

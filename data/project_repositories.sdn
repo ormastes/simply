@@ -3,7 +3,7 @@
 # former_names: comma-separated owner/name, none = none known. release_branch: none = no release/* branch exists. It is recorded, not polled.
 # connection: connected = data/project_ci_checks.sdn names the jobs that count; awaiting-connection = CI is not read.
 simple|1175797696|ormastes/simple|none|public|main|release/1.0.0|connected
-simple-os|1199045408|ormastes/simple-os|none|public|main|none|awaiting-connection
+simple-os|1199045408|ormastes/simple-os|none|public|main|none|connected
 simple-erp|1287885596|ormastes/simple-erp|none|public|main|none|awaiting-connection
 simple-ubs|1268155090|ormastes/simple-ubs|none|public|main|none|awaiting-connection
 simple-ide|1259245569|ormastes/simple-ide|none|public|main|none|connected
@@ -24,7 +24,7 @@ simple_obsidian_tools|1182803128|ormastes/simple_obsidian_tools|none|public|main
 simple_cmake_tutorial|907656901|ormastes/simple_cmake_tutorial|none|public|main|none|awaiting-connection
 simple-mllvm-qemu-rtl|1261840269|ormastes/simple-mllvm-qemu-rtl|none|public|main|none|awaiting-connection
 slang|1213969033|ormastes/slang|ormastes/svllm|public|main|none|awaiting-connection
-simple-caret-suite|1498653844|ormastes/simple-caret-suite|none|public|main|none|awaiting-connection
+simple-caret-suite|1498653844|ormastes/simple-caret-suite|none|public|main|none|connected
 simple-package-greeting|1477678732|ormastes/simple-package-greeting|none|public|main|none|awaiting-connection
 simple_registry|1477469937|ormastes/simple_registry|none|public|main|none|awaiting-connection
 simple-media-editor|1507251327|ormastes/simple-media-editor|none|public|main|none|awaiting-connection
