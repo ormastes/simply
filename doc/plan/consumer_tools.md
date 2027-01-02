@@ -3,8 +3,8 @@
 ## Install on Linux x86-64
 
 Run the [installer](../../scripts/install_consumer_tools.sh) from a Simply
-checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/1e7d5d997dacd01bc0161d15572a6795457788fa/tools/consumer),
-[Caret](https://github.com/ormastes/simple-caret-suite/tree/6da96182498e411956ce7a6db5c7ad680d925622/tools/remote)
+checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/db5b7476cd341c705b0c47b822f18e1acb997760/tools/consumer),
+[Caret](https://github.com/ormastes/simple-caret-suite/tree/400fe12cfcf5aa238879489e102ed79785cc1b19/tools/remote)
 and [Browser](https://github.com/ormastes/simple-browser/tree/44ab8b9540be64ce70f6af8ebc73e666b5a283ea/tools)
 sources through SPM and builds native commands. Choose a new absolute directory
 under a trusted parent. No installed copy is overwritten. Keep the generated
@@ -32,6 +32,56 @@ For offline torrent inspection and loopback testing add `--with-torrent`
 before the installation directory. That option also requires a C++17 compiler,
 pkg-config, Boost headers and libtorrent-rasterbar 2.x development and runtime
 packages. Use `torrent inspect META` on a local metainfo file.
+
+## Local binary preview
+
+From the Simply checkout, package a fresh trusted source installation
+and install it into another new directory. Use Linux x86-64 machines with
+compatible system libraries. Only the first step needs the built tree.
+SPM rc.84.2 can install the resulting local archives without a compiler.
+
+```sh
+sh scripts/package_consumer_tools.sh "$HOME/consumer-tools" "$HOME/consumer-archives"
+sh scripts/install_consumer_preview.sh "$HOME/consumer-archives" "$HOME/consumer-preview"
+python3 test/consumer_install_test.py "$HOME/consumer-preview"
+sh test/consumer_preview_integrity.sh "$HOME/consumer-archives"
+```
+
+The three archives contain 11 executables plus owner licenses and revision
+metadata. The optional torrent provider and private Collaboration package
+stay separate. Only use archives and SHA-256 sidecars from a trusted source.
+SPM rejected a modified archive before installation in the Linux test.
+A sidecar detects corruption but cannot establish publisher identity.
+These local preview filenames do not imply a public release.
+
+## Desktop and terminal workflows
+
+* [Download Manager](https://github.com/ormastes/simple-os/pull/766)
+  opens with `download --gui` or `download --tui`. Use `download list`
+  for a snapshot and `download drain` in a second terminal for one
+  sequential pass over queued jobs. Refresh to see changes.
+* [Remote files](https://github.com/ormastes/simple-os/pull/764) support
+  anonymous implicit FTPS and SFTP through an SSH agent. Set SIMPLE_SFTP_USER
+  and an absolute SIMPLE_SFTP_KNOWN_HOSTS with verified host keys in
+  the worker environment. Plain FTP requires `submit-plaintext-ftp`.
+  All three restart at byte zero. Local tests rejected an untrusted
+  certificate and unknown or changed host keys.
+* [File recovery](https://github.com/ormastes/simple-os/pull/765) opens
+  from Storage → Files in `consumer --gui` or with
+  `consumer-trash --gui DIRECTORY`. The dialog lists up to 200 eligible
+  files in a private 0700 directory. Moving a file keeps its disk space
+  allocated. Xvfb tests covered stale identities and restore conflicts.
+* [Pointer control](https://github.com/ormastes/simple-caret-suite/pull/114)
+  requires a separate grant during a live same-account X11 view. On the
+  host run `remote grant-pointer :N VIEW_GRANT move` or use `click`.
+  On the viewer run `remote point HOST POINTER_GRANT X Y`. The grant
+  expires after one action or 30 seconds. Host dependencies include
+  Bash, flock and xdotool. Only virtual X11 displays were tested.
+* Authorized Collaboration users can follow `doc/chat.md` in the private
+  repository for the two-account terminal lab. Restart after a withheld
+  acknowledgement and wrong-passphrase rejection passed locally. GnuPG
+  seals credentials, drafts and recent history. Other profile files may
+  remain readable. Independent account login and device testing remain open.
 
 ## Share a download between Browser and CLI
 
@@ -92,7 +142,7 @@ inode and every byte. No external messages or public peers were needed.
 | [Monitor](https://github.com/ormastes/simple-os/pull/755) | In an isolated X11 session the GUI switched CPU and RSS ordering, refreshed and opened a storage summary for a six-byte file. The TUI accepts c, m, n, p or q followed by Enter. |
 | [Process actions](https://github.com/ormastes/simple-os/pull/760) | `consumer-process terminate PID` previews a user-owned local target, retains a pidfd and requires identity confirmation. Only disposable child processes were tested. No remote or force action. |
 | [Recovery](https://github.com/ormastes/simple-os/pull/761) | Use `consumer-trash preview FILE`, `move FILE PREVIEW_ID`, `list` and `restore ID` in a trusted user-owned 0700 directory with other writers stopped. Regular single-link files only. This is a private recovery directory, separate from system trash. No permanent deletion. |
-| [Shell](https://github.com/ormastes/simple-caret-suite/pull/111) and [viewer](https://github.com/ormastes/simple-caret-suite/pull/112) | Enroll the trusted host key first. Use `remote shell HOST`, `remote exec HOST uname -s` or `remote run HOST SCRIPT`. Real hosted SHS passed arithmetic and exit status on loopback SSH. `remote share :N` and `remote view HOST GRANT` transferred changing pixels between two virtual X11 displays and refused a second viewer. Short-lived view only. No input control or physical host evidence. |
+| [Shell](https://github.com/ormastes/simple-caret-suite/pull/111) and [viewer](https://github.com/ormastes/simple-caret-suite/pull/112) | Enroll the trusted host key first. Use `remote shell HOST`, `remote exec HOST uname -s` or `remote run HOST SCRIPT`. Real hosted SHS passed arithmetic and exit status on loopback SSH. `remote share :N` and `remote view HOST GRANT` transferred changing pixels between two virtual X11 displays and refused a second viewer. This view is read-only by default. Separate pointer tests are described above. |
 | [Queue](https://github.com/ormastes/simple-os/pull/756), [Browser](https://github.com/ormastes/simple-browser/pull/35) and [hosted wget](https://github.com/ormastes/simple-os/pull/759) | Local TLS tests covered binary publication, worker exclusion, interrupted transfers and reopening job state across processes. [10 GiB fixture](https://github.com/ormastes/simple-os/pull/758) completed in 11.55 seconds, with 15,908 KiB peak sampled worker-tree RSS. Every byte matched. |
 | [BitTorrent](https://github.com/ormastes/simple-os/pull/757) | Private single-file v1, v2 and hybrid loopback fixtures passed. Both peers used libtorrent. No external discovery, public swarms or magnet support. |
 | [Tor Browser](https://github.com/ormastes/simple-browser/tree/44ab8b9540be64ce70f6af8ebc73e666b5a283ea/tools/tor) | Follow the signer enrollment guide before using `browser-tor verify` or `launch`. A signed synthetic archive launched and wrong-signer and tamper fixtures were rejected. No upstream GUI, Tor connectivity or anonymity qualification. |
@@ -154,8 +204,8 @@ Keep catalog grades unchanged.
 | Phase | Owners and evidence still needed |
 | --- | --- |
 | P0 | [SDK](https://github.com/ormastes/simple/tree/release/1.0.0) and [SimpleOS](https://github.com/ormastes/simple-os) pin PTY, process identity and file actions. Boot a guest and exercise named USERLAND routes. Record package hash, commit, SDK, host, permissions, provider and result per target. |
-| P1 | [Caret](https://github.com/ormastes/simple-caret-suite) still needs pane integration and smux attachment with private token handling. Test resize and reconnect across hosts. Integrate process and recovery actions into Monitor and Explorer. Confirm the guest SimpleOS wget route and [Browser](https://github.com/ormastes/simple-browser) share durable transfer semantics with the hosted tools. |
-| P2 | Test capture and revocable input on named host pairs. Verify signed upstream Tor Browser launch separately. Exercise FTP, FTPS, SFTP and independent v1, v2 and hybrid torrent peers. [Collaboration](https://github.com/ormastes/simple-app-collaboration) owns encrypted Matrix chat. For CHAT-TEAM test two installed clients, offline replay and one event per transaction after restart. |
+| P1 | [Caret](https://github.com/ormastes/simple-caret-suite) still needs pane integration and smux attachment with private token handling. Test resize and reconnect across hosts. Integrate process actions and native desktop trash into Monitor and Explorer. Confirm the guest SimpleOS wget route and [Browser](https://github.com/ormastes/simple-browser) share durable transfer semantics with the hosted tools. |
+| P2 | Test capture and revocable input on named host pairs. Verify signed upstream Tor Browser launch separately. Qualify remote-file resume and independent v1, v2 and hybrid torrent peers. [Collaboration](https://github.com/ormastes/simple-app-collaboration) owns encrypted Matrix chat. For CHAT-TEAM test two installed clients, offline replay and one event per transaction after restart. |
 | P3 | Qualify virtual displays, encrypted attachments, signed distribution, private file recovery and backup restore. Require zero direct egress on Tor provider failure. Keep torrents outside that profile. |
 
 [Monitor paging](https://github.com/ormastes/simple-os/pull/763) passed on Xvfb.
