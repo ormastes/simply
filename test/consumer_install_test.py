@@ -39,6 +39,10 @@ def workflow(binaries, root, url):
     job = invoke("browser-downloads", worker, "submit", url, file.name, digest)
     if not re.fullmatch("[0-9a-f]{32}", job) or invoke("download", "status", job) != "queued":
         raise RuntimeError("queue handoff failed")
+    for action, state in [("pause", "paused"), ("resume", "queued")]:
+        invoke("download", action, job)
+        if invoke("browser-downloads", worker, "status", job) != state:
+            raise RuntimeError(f"browser missed {state}")
     invoke("simple-wget", "-c", job)
     if invoke("browser-downloads", worker, "status", job) != "published":
         raise RuntimeError("browser did not observe publication")
