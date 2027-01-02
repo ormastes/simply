@@ -8,7 +8,7 @@ if [ "$#" -ne 2 ] || [ "$(uname -sm)" != "Linux x86_64" ]; then
 fi
 source=$(realpath -e -- "$1")
 # Select one generation for the entire installation. Reject partial sets.
-for version in 0.1.0-preview.4 0.1.0-preview.3 0.1.0-preview.2 0.1.0-preview.1; do
+for version in 0.1.0-preview.5 0.1.0-preview.4 0.1.0-preview.3 0.1.0-preview.2 0.1.0-preview.1; do
     for owner in simple-caret-suite simple-os simple-browser; do
         file=$source/$owner-$version-linux-x86_64.tar.gz
         if [ -f "$file" ] || [ -f "$file.sha256" ]; then break 2; fi

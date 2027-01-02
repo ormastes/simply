@@ -32,7 +32,22 @@ test -f "$SIMPLE_PROJECT_ROOT/src/runtime/runtime.c" || {
 for provider in spm "${SIMPLE:-simple}" git "${CC:-cc}" ssh; do
     command -v "$provider" >/dev/null || { echo "Missing $provider" >&2; exit 2; }
 done
+# Keep custom SDK checkouts usable, but never describe one as the tested pin.
+sdk_pin=2f715d75e97656d181b00b167503cf630d2eac75
+sdk_commit=$(git -C "$SIMPLE_PROJECT_ROOT" rev-parse --verify HEAD 2>/dev/null || printf unknown)
+sdk_match=false
+if [ "$sdk_commit" = "$sdk_pin" ] && git -C "$SIMPLE_PROJECT_ROOT" diff --quiet HEAD -- src/runtime tools/counterpart; then
+    sdk_match=true
+else
+    echo "Using a custom SDK. Reference revision is $sdk_pin." >&2
+fi
+if grep -q 'tools/counterpart/sdk/c/simple_counterpart_abi.h' "$SIMPLE_PROJECT_ROOT/src/runtime/counterpart_abi_runtime.c" 2>/dev/null &&
+   [ ! -f "$SIMPLE_PROJECT_ROOT/tools/counterpart/sdk/c/simple_counterpart_abi.h" ]; then
+    echo 'Incomplete Simple checkout. Include tools/counterpart in the SDK source tree.' >&2
+    exit 2
+fi
 mkdir "$root"
+printf 'sdk_commit: "%s"\nsdk_reference: "%s"\nruntime_matches_reference: %s\n' "$sdk_commit" "$sdk_pin" "$sdk_match" > "$root/sdk.sdn"
 mkdir "$root/bin" "$root/packages"
 cd "$root"
 
@@ -49,9 +64,9 @@ source_package() {
     git -C "$checkout" diff --exit-code --quiet HEAD
 }
 
-source_package simple-caret-suite 34761c478b4b89d444c6579a8f3d9300bfc69fa2
+source_package simple-caret-suite 5cd0efe6e4d7e228a90fb7219c97c6fd21a3aec2
 sh packages/simple-caret-suite/tools/remote/build.sh "$root/bin/remote"
-source_package simple-os 0fbbf0677fc1438c11db67fbe95e9ec5e35b2a9e
+source_package simple-os 557e2b5e5aede5628165216894de5ee703c57cbf
 sh packages/simple-os/tools/consumer/build.sh "$root/bin/consumer"
 sh packages/simple-os/tools/consumer/download/build.sh "$root/bin/download"
 sh packages/simple-os/tools/consumer/wget/build.sh "$root/bin/simple-wget"

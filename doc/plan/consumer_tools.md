@@ -23,15 +23,19 @@ a separate private package.
 ## Build from source on Linux x86-64
 
 Run the [installer](../../scripts/install_consumer_tools.sh) from a Simply
-checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/0fbbf0677fc1438c11db67fbe95e9ec5e35b2a9e/tools/consumer),
-[Caret](https://github.com/ormastes/simple-caret-suite/tree/34761c478b4b89d444c6579a8f3d9300bfc69fa2/tools/remote)
+checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/557e2b5e5aede5628165216894de5ee703c57cbf/tools/consumer),
+[Caret](https://github.com/ormastes/simple-caret-suite/tree/5cd0efe6e4d7e228a90fb7219c97c6fd21a3aec2/tools/remote)
 and [Browser](https://github.com/ormastes/simple-browser/tree/44ab8b9540be64ce70f6af8ebc73e666b5a283ea/tools)
 sources through SPM and builds native commands. Choose a new absolute directory
 under a trusted parent. No installed copy is overwritten. Keep the generated
 helper executables together in bin.
 
 Set SIMPLE_PROJECT_ROOT to the absolute path of a [Simple release/1.0.0
-checkout](https://github.com/ormastes/simple/tree/69a8847290c0c4dccd97c0367067a2ec9939378a).
+checkout](https://github.com/ormastes/simple/tree/2f715d75e97656d181b00b167503cf630d2eac75).
+Include `tools/counterpart` in sparse SDK checkouts. The installer records
+the SDK commit and reference in `sdk.sdn` and carries them into each
+archive. A custom checkout can still build. The runtime match flag covers
+the reference commit and tracked runtime and counterpart changes only.
 Use SPM, a self-hosted Simple compiler, Git, OpenSSH, procps, coreutils,
 a C compiler, Linux openat2 headers, a GNU-compatible linker, OpenSSL
 development files and libcurl headers and runtime (8.4 or later).
@@ -69,7 +73,7 @@ multi-piece v2 hash exchange and resumed magnet jobs remain open.
 ## New in the source build
 
 These additions follow alpha.1. Use the source installer above or the local
-preview.4 archives. The alpha.1 binaries retain their original behavior.
+preview.5 archives. The alpha.1 binaries retain their original behavior.
 
 * [Background transfers](https://github.com/ormastes/simple-os/pull/767)
   require glibc 2.34 or newer. Choose Start in the desktop manager or
@@ -124,8 +128,10 @@ preview.4 archives. The alpha.1 binaries retain their original behavior.
   section of `doc/accounts.md`. Explicit saves write owner-only plaintext.
   Local search is opt-in per peer and limited to a sealed 20-message
   snapshot. Searches are literal and case-sensitive. Refresh history
-  before searching for newer messages. External servers and independent
-  device verification remain open.
+  before searching for newer messages. The optional GTK 4 lab opens
+  with `chat dana gui sam` for two configured local accounts. See
+  `doc/accounts.md` in Collaboration for setup. External servers and
+  independent device verification remain open.
 
 ## Local binary preview
 
@@ -148,7 +154,7 @@ SPM rejected a modified archive before installation in the Linux test.
 A sidecar detects corruption but cannot establish publisher identity.
 Use a separate directory per generation. The installer checks every owner
 archive and digest before creating the destination. An incomplete newer
-generation blocks installation. Preview.1 through preview.3 remain usable.
+generation blocks installation. Preview.1 through preview.4 remain usable.
 Omit `--parallel` on those builds and `--background` on preview.1.
 SPM replaces its bin receipt on each install. The installer preserves one
 receipt per owner inside the new installation under `receipts/`.
@@ -163,8 +169,10 @@ receipt per owner inside the new installation under `receipts/`.
   anonymous implicit FTPS and SFTP through an SSH agent. Set SIMPLE_SFTP_USER
   and an absolute SIMPLE_SFTP_KNOWN_HOSTS with verified host keys in
   the worker environment. Plain FTP requires `submit-plaintext-ftp`.
-  All three restart at byte zero. Local tests rejected an untrusted
-  certificate and unknown or changed host keys.
+  [Queued FTPS and SFTP transfers](https://github.com/ormastes/simple-os/pull/778)
+  can resume with a known length and Linux user xattrs. The worker
+  authenticates again and checks the whole SHA-256 before publication.
+  A mismatch discards the prefix. Plain FTP restarts at byte zero.
 * [File recovery](https://github.com/ormastes/simple-os/pull/765) opens
   from Storage → Files in `consumer --gui` or with
   `consumer-trash --gui DIRECTORY`. The dialog lists up to 200 eligible
@@ -222,17 +230,49 @@ sessions with `remote workspaces HOST` and attach using
 preserved a shell variable after forced disconnect on Linux loopback and
 rejected a changed host key. Reconnect requires the exact name.
 
+Use [hosted pane commands](https://github.com/ormastes/simple-caret-suite/pull/124)
+with an existing named workspace. List references using `remote panes HOST NAME`,
+split with `remote split HOST NAME right` or `below`, then attach with
+`remote pane HOST NAME REF`. Refresh the list when a reference is stale.
+The Linux SSH fixture used tmux. It rejected prefix matches and panes
+from another session. Native smux integration is pending.
+
 ## Test the installed workflow
 
 Run `python3 test/consumer_install_test.py "$HOME/consumer-tools"` from Simply
 with OpenSSL on PATH and a temporary filesystem supporting user xattrs,
 birth times and mount IDs. The January 2 Linux x86-64 run used SPM rc.84.2,
-compiler rc.85 and the SDK revision above. The installer built all three
+compiler rc.85 and the [earlier SDK](https://github.com/ormastes/simple/tree/69a8847290c0c4dccd97c0367067a2ec9939378a). The installer built all three
 public packages with the torrent option. Browser submitted a 2 MiB loopback
 fixture, Browser observed pause and resume, hosted wget ran the job,
 Browser observed publication, and the
 monitor verified its SHA-256. Private recovery restored both the original
 inode and every byte. No external messages or public peers were needed.
+
+## Preview.5 installation record
+
+The [delivery tracker](../../data/software_delivery_plan.sdn) lists nine
+CONSUMER work packages at E2. These rows identify implementations.
+They do not qualify guest USERLAND or CHAT-TEAM workflows. Simply reads
+the SimpleOS manifest job and the Caret manifest and aggregate spec jobs
+on main pushes. Private Collaboration CI is excluded.
+
+On Linux x86-64 kernel 7.0.0-56-generic with glibc 2.43, SPM rc.84.2
+and compiler rc.85 built the pinned sources with the SDK above. A local
+binary-only installation passed `test/consumer_install_test.py` with
+`--background --parallel` and `test/consumer_preview_integrity.sh`.
+The loopback fixture used a temporary TLS certificate and private file
+recovery. All 11 installed executables matched their build outputs and
+the three receipt digests matched their archives. The compiler reported
+eight postbuild cache metadata conflicts. Reproducible builds remain
+unverified. The independent tiny SDK fixture stopped on a missing header
+before the sparse checkout was expanded and remains unqualified.
+
+| Local archive owner | SHA-256 |
+| --- | --- |
+| simple-os | `e1d4ba45021254444fd1179dffbe08c9b70821d703ee203e737a34ad360cca63` |
+| simple-caret-suite | `d6b48913a52b090b50c634e4942ee2819dca1ad924a138c9f4d6cb712079edda` |
+| simple-browser | `f71240596dd74e1a24f67aaf6274a353716f3b661ef43f498d49f8a371e609dd` |
 
 ## Linux workflow evidence, January 2, 2027 KST
 
@@ -303,8 +343,8 @@ Keep catalog grades unchanged.
 | Phase | Owners and evidence still needed |
 | --- | --- |
 | P0 | [SDK](https://github.com/ormastes/simple/tree/release/1.0.0) and [SimpleOS](https://github.com/ormastes/simple-os) pin PTY, process identity and file actions. Boot a guest and exercise named USERLAND routes. Record package hash, commit, SDK, host, permissions, provider and result per target. |
-| P1 | [Caret](https://github.com/ormastes/simple-caret-suite) still needs pane integration and smux attachment with private token handling. Test resize and reconnect across hosts. Integrate process actions and qualify desktop recovery on physical hosts. Confirm the guest SimpleOS wget route and [Browser](https://github.com/ormastes/simple-browser) share durable transfer semantics with the hosted tools. |
-| P2 | Test capture and revocable input on named host pairs. Verify signed upstream Tor Browser launch separately. Qualify remote-file resume and torrent metadata exchange with external client implementations. [Collaboration](https://github.com/ormastes/simple-app-collaboration) owns encrypted Matrix chat. For CHAT-TEAM test two installed clients, offline replay and one event per transaction after restart. |
+| P1 | [Caret](https://github.com/ormastes/simple-caret-suite) still needs GUI pane integration and smux attachment with private token handling. Test resize and reconnect across hosts. Integrate process actions and qualify desktop recovery on physical hosts. Confirm the guest SimpleOS wget route and [Browser](https://github.com/ormastes/simple-browser) share durable transfer semantics with the hosted tools. |
+| P2 | Test capture and revocable input on named host pairs. Verify signed upstream Tor Browser launch separately. Qualify remote-file resume across hosts and torrent metadata exchange with external clients. [Collaboration](https://github.com/ormastes/simple-app-collaboration) owns encrypted Matrix chat. For CHAT-TEAM test two installed clients, offline replay and one event per transaction after restart. |
 | P3 | Qualify virtual displays, multi-device attachments, signed distribution, private file recovery and backup restore. Require zero direct egress on Tor provider failure. Keep torrents outside that profile. |
 
 [Monitor paging](https://github.com/ormastes/simple-os/pull/763) passed on Xvfb.
