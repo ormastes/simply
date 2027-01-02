@@ -2,8 +2,17 @@
 # Build reviewed source revisions in a new, user-owned installation directory.
 set -eu
 umask 077
+torrent=no
+if [ "${1:-}" = --with-torrent ]; then
+    torrent=yes
+    shift
+    pkg-config --atleast-version=2.0 libtorrent-rasterbar || {
+        echo 'Install libtorrent-rasterbar 2.x development files and pkg-config' >&2
+        exit 2
+    }
+fi
 if [ "$#" -ne 1 ] || [ "$(uname -sm)" != 'Linux x86_64' ]; then
-    echo 'Usage on Linux x86-64: sh scripts/install_consumer_tools.sh NEW_ABSOLUTE_DIRECTORY' >&2
+    echo 'Usage on Linux x86-64: sh scripts/install_consumer_tools.sh [--with-torrent] NEW_ABSOLUTE_DIRECTORY' >&2
     exit 2
 fi
 root=$1
@@ -40,12 +49,23 @@ source_package() {
     git -C "$checkout" diff --exit-code --quiet HEAD
 }
 
-source_package simple-caret-suite 15e9fff3a07bad2b8157535d3a40592c6e629cbe
+source_package simple-caret-suite 0c00f495a0a2e0cd344a071fcbe44fa587fb31a0
 sh packages/simple-caret-suite/tools/remote/build.sh "$root/bin/remote"
-source_package simple-os 1cba3d8703dc16d6422041034b679c1b5523d2e6
+source_package simple-os 995f2b203dac28f69ccf99d60c58f3e80b4e3fe8
 sh packages/simple-os/tools/consumer/build.sh "$root/bin/consumer"
 sh packages/simple-os/tools/consumer/download/build.sh "$root/bin/download"
-for program in consumer consumer.scan download download.https remote; do
+sh packages/simple-os/tools/consumer/wget/build.sh "$root/bin/simple-wget"
+sh packages/simple-os/tools/consumer/process/build.sh "$root/bin/consumer-process"
+sh packages/simple-os/tools/consumer/trash/build.sh "$root/bin/consumer-trash"
+if [ "$torrent" = yes ]; then
+    sh packages/simple-os/tools/consumer/torrent/build.sh "$root/bin/torrent"
+    test -x "$root/bin/torrent" && test -x "$root/bin/torrent.peer" || exit 1
+fi
+source_package simple-browser bdc51faf90fafe0c925513756413754e29ff1bea
+sh packages/simple-browser/tools/downloads/build.sh "$root/bin/browser-downloads"
+sh packages/simple-browser/tools/tor/build.sh "$root/bin/browser-tor"
+for program in consumer consumer.scan download download.https remote simple-wget \
+        consumer-process consumer-trash consumer-trash.files browser-downloads browser-tor; do
     test -x "$root/bin/$program"
 done
 printf 'Installed Linux tools in %s/bin\n' "$root"

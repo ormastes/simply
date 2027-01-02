@@ -3,35 +3,84 @@
 ## Install on Linux x86-64
 
 Run the [installer](../../scripts/install_consumer_tools.sh) from a Simply
-checkout. It uses SPM source packages and builds the reviewed revisions in a
-new private directory. Choose a fresh absolute path under a trusted parent.
-It refuses to overwrite an installation. If a build fails, inspect the log
-and retry with a different directory after fixing the prerequisite.
+checkout. It downloads the reviewed [SimpleOS](https://github.com/ormastes/simple-os/tree/995f2b203dac28f69ccf99d60c58f3e80b4e3fe8/tools/consumer),
+[Caret](https://github.com/ormastes/simple-caret-suite/tree/0c00f495a0a2e0cd344a071fcbe44fa587fb31a0/tools/remote)
+and [Browser](https://github.com/ormastes/simple-browser/tree/bdc51faf90fafe0c925513756413754e29ff1bea/tools)
+sources through SPM and builds native commands. Choose a new absolute directory
+under a trusted parent. No installed copy is overwritten. Keep the generated
+helper executables together in bin.
 
-You need SPM, a self-hosted Simple compiler, Git, OpenSSH, procps, coreutils,
-a C compiler with a GNU-compatible linker and libcurl development headers
-and runtime (8.4 or later). Put the tools on PATH. Set SIMPLE_PROJECT_ROOT
-to the absolute path of a [Simple release/1.0.0 checkout](https://github.com/ormastes/simple/tree/69a8847290c0c4dccd97c0367067a2ec9939378a).
+Set SIMPLE_PROJECT_ROOT to the absolute path of a [Simple release/1.0.0
+checkout](https://github.com/ormastes/simple/tree/69a8847290c0c4dccd97c0367067a2ec9939378a).
+Use SPM, a self-hosted Simple compiler, Git, OpenSSH, procps, coreutils,
+a C compiler, Linux openat2 headers, a GNU-compatible linker, OpenSSL
+development files and libcurl headers and runtime (8.4 or later).
+Zenity 4 is required for graphical dialogs. See each provider guide for
+additional runtime dependencies.
 
 ```sh
 sh scripts/install_consumer_tools.sh "$HOME/consumer-tools"
 export PATH="$HOME/consumer-tools/bin:$PATH"
 consumer watch
+consumer --gui
 consumer snapshot --ndjson
-consumer volumes
-consumer usage .
-consumer logical .
-consumer verify FILE EXPECTED_LOWERCASE_SHA256
+consumer scan . --ndjson
+consumer-process inspect "$$"
 ```
 
-| Tool | First workflow |
-| --- | --- |
-| [Linux monitor](https://github.com/ormastes/simple-os/tree/1cba3d8703dc16d6422041034b679c1b5523d2e6/tools/consumer) | Type c or m and press Enter to sort by CPU or RSS. Use n and p to page, q to exit. Compare logical and allocated bytes to inspect sparse files. |
-| [Remote shell](https://github.com/ormastes/simple-caret-suite/tree/15e9fff3a07bad2b8157535d3a40592c6e629cbe/tools/remote) | After independently verifying and enrolling the SSH host key, use `remote shell HOST` or `remote exec HOST uname -s`. |
-| [HTTPS downloader](https://github.com/ormastes/simple-os/tree/1cba3d8703dc16d6422041034b679c1b5523d2e6/tools/consumer/download) | From a trusted private working directory run `download "$PUBLIC_HTTPS_URL" archive.bin "$TRUSTED_SHA256"`. Use a new local name and an independent lowercase digest. Avoid credentials in URLs. Keep download.https alongside download. |
-| [Collaboration](https://github.com/ormastes/simple-app-collaboration) | Separate authenticated SPM install for authorized users. See the repository's outbox guide. The public installer skips private packages. Local persistence alone does not establish encrypted message delivery. |
+For offline torrent inspection and loopback testing add `--with-torrent`
+before the installation directory. That option also requires a C++17 compiler,
+pkg-config, Boost headers and libtorrent-rasterbar 2.x development and runtime
+packages. Use `torrent inspect META` on a local metainfo file.
 
-## Storage, resume and remote scripts
+## Share a download between Browser and CLI
+
+Use a private downloads directory and a public HTTPS URL without credentials,
+signed query parameters or fragments. Get the expected lowercase SHA-256
+from an independent trusted source. The queue records the URL and local
+filename on disk. Do not submit private browser data.
+
+```sh
+worker="$HOME/consumer-tools/bin/download"
+job=$(browser-downloads "$worker" submit "$PUBLIC_HTTPS_URL" archive.bin "$TRUSTED_SHA256") || exit 1
+download status "$job"
+download run "$job"
+browser-downloads "$worker" status "$job"
+```
+
+Use `browser-downloads "$worker" --gui` for the submission and status dialog.
+Keep the same working directory and job ID across sessions. Use
+`download retry "$job"` after a failure and then run it again. A second
+submission creates another job. The hosted `simple-wget` command also uses
+this queue. It preserves SimpleOS `-o FILE` and accepts `-O FILE` as an alias.
+Use `simple-wget -c "$job"` to continue a job. This executable has a distinct
+name so it cannot replace a system command on PATH.
+
+## Test the installed workflow
+
+Run `python3 test/consumer_install_test.py "$HOME/consumer-tools"` from Simply
+with OpenSSL on PATH and a temporary filesystem supporting user xattrs,
+birth times and mount IDs. The January 2 Linux x86-64 run used SPM rc.84.2,
+compiler rc.85 and the SDK revision above. The installer built all three
+public packages with the torrent option. Browser submitted a 2 MiB loopback
+fixture, hosted wget ran the job, Browser observed publication, and the
+monitor verified its SHA-256. Private recovery restored both the original
+inode and every byte. No external messages or public peers were needed.
+
+## Linux workflow evidence, January 2, 2027 KST
+
+| Workflow | Evidence and limits |
+| --- | --- |
+| [Monitor](https://github.com/ormastes/simple-os/pull/755) | In an isolated X11 session the GUI switched CPU and RSS ordering, refreshed and opened a storage summary for a six-byte file. The TUI accepts c, m, n, p or q followed by Enter. |
+| [Process actions](https://github.com/ormastes/simple-os/pull/760) | `consumer-process terminate PID` previews a user-owned local target, retains a pidfd and requires identity confirmation. Only disposable child processes were tested. No remote or force action. |
+| [Recovery](https://github.com/ormastes/simple-os/pull/761) | Use `consumer-trash preview FILE`, `move FILE PREVIEW_ID`, `list` and `restore ID` in a trusted user-owned 0700 directory with other writers stopped. Regular single-link files only. This is a private recovery directory, separate from system trash. No permanent deletion. |
+| [Shell](https://github.com/ormastes/simple-caret-suite/pull/111) and [viewer](https://github.com/ormastes/simple-caret-suite/pull/112) | Enroll the trusted host key first. Use `remote shell HOST`, `remote exec HOST uname -s` or `remote run HOST SCRIPT`. Real hosted SHS passed arithmetic and exit status on loopback SSH. `remote share :N` and `remote view HOST GRANT` transferred changing pixels between two virtual X11 displays and refused a second viewer. Short-lived view only. No input control or physical host evidence. |
+| [Queue](https://github.com/ormastes/simple-os/pull/756), [Browser](https://github.com/ormastes/simple-browser/pull/35) and [hosted wget](https://github.com/ormastes/simple-os/pull/759) | Local TLS tests covered binary publication, worker exclusion, interrupted transfers and reopening job state across processes. [10 GiB fixture](https://github.com/ormastes/simple-os/pull/758) completed in 11.55 seconds, with 15,908 KiB peak sampled worker-tree RSS. Every byte matched. |
+| [BitTorrent](https://github.com/ormastes/simple-os/pull/757) | Private single-file v1, v2 and hybrid loopback fixtures passed. Both peers used libtorrent. No external discovery, public swarms or magnet support. |
+| [Tor Browser](https://github.com/ormastes/simple-browser/tree/bdc51faf90fafe0c925513756413754e29ff1bea/tools/tor) | Follow the signer enrollment guide before using `browser-tor verify` or `launch`. A signed synthetic archive launched and wrong-signer and tamper fixtures were rejected. No upstream GUI, Tor connectivity or anonymity qualification. |
+| [Collaboration](https://github.com/ormastes/simple-app-collaboration) | Private package, installed separately with authenticated SPM. See its Matrix guide. Two disposable SDK clients on local Synapse exchanged encrypted text and replayed a withheld acknowledgement without duplication. Only the Simple CLI restarted. Full client key persistence remains open. |
+
+## Earlier storage, resume and remote script checks
 
 * [Storage inspection](https://github.com/ormastes/simple-os/pull/750) requires
   Linux openat2 headers and kernel support. Keep consumer.scan alongside
@@ -49,13 +98,13 @@ consumer verify FILE EXPECTED_LOWERCASE_SHA256
 * [Remote scripts](https://github.com/ormastes/simple-caret-suite/pull/110)
   use `remote run HOST SCRIPT [ARG ...]` with a trusted SHS on the host.
   Loopback OpenSSH tests used a recording provider to check private staging,
-  quoted arguments, digest checks, cleanup and exit status. The native SHS
-  build timed out after 90 seconds. Actual SHS execution remains unverified.
+  quoted arguments, digest checks, cleanup and exit status. The later real SHS
+  qualification is recorded above.
 * Authorized Collaboration users can test local ordered history, checkpoint
   recovery and replay suppression with opaque references. Matrix transport
   and encrypted delivery still require independent client tests.
 
-## Combined install evidence
+## Earlier three-command install evidence
 
 On 2027-01-01 KST a fresh Linux x86-64 install with SPM rc.84.2, compiler
 rc.85 and the linked SDK built the three public commands and their helpers.
@@ -64,7 +113,7 @@ The individual PR tests cover [terminal refresh and paging](https://github.com/o
 [loopback SSH with PTY, quoting, exit status and changed keys](https://github.com/ormastes/simple-caret-suite/pull/109),
 [local HTTPS, binary data, digest failures and destination conflicts](https://github.com/ormastes/simple-os/pull/748)
 and [helper lookup through PATH](https://github.com/ormastes/simple-os/pull/749).
-Remote panes, shared queue management and Browser integration remain open.
+Later queue and Browser results are recorded above.
 
 ## Earlier monitor evidence
 
@@ -87,11 +136,10 @@ Keep catalog grades unchanged.
 | Phase | Owners and evidence still needed |
 | --- | --- |
 | P0 | [SDK](https://github.com/ormastes/simple/tree/release/1.0.0) and [SimpleOS](https://github.com/ormastes/simple-os) pin PTY, process identity and file actions. Boot a guest and exercise named USERLAND routes. Record package hash, commit, SDK, host, permissions, provider and result per target. |
-| P1 | [Caret](https://github.com/ormastes/simple-caret-suite) reuses SSH panes for shell, exec, SHS run and smux attach. Test host-key changes, resize, Unicode, reconnect and exit status. Monitor and Explorer must revalidate handles before stopping a fixture or trashing and restoring files. SimpleOS wget and [Browser](https://github.com/ormastes/simple-browser) share one durable queue with binary HTTPS resume, validator checks and atomic publication. |
+| P1 | [Caret](https://github.com/ormastes/simple-caret-suite) still needs pane integration and smux attachment with private token handling. Test resize and reconnect across hosts. Integrate process and recovery actions into Monitor and Explorer. Confirm the guest SimpleOS wget route and [Browser](https://github.com/ormastes/simple-browser) share durable transfer semantics with the hosted tools. |
 | P2 | Test capture and revocable input on named host pairs. Verify signed upstream Tor Browser launch separately. Exercise FTP, FTPS, SFTP and independent v1, v2 and hybrid torrent peers. [Collaboration](https://github.com/ormastes/simple-app-collaboration) owns encrypted Matrix chat. For CHAT-TEAM test two installed clients, offline replay and one event per transaction after restart. |
 | P3 | Qualify virtual displays, encrypted attachments, signed distribution, private file recovery and backup restore. Require zero direct egress on Tor provider failure. Keep torrents outside that profile. |
 
-Measure 10,000 processes at 1 Hz with p95 refresh within 250 ms, cancellation
-over a million entries, and 10 GiB transfer with at most 128 MiB additional
-RSS. For wired 1080p60 at up to 5 ms RTT target p95 input-to-photon within
+Measure 10,000 processes at 1 Hz with p95 refresh within 250 ms. Extend
+the scoped scan and transfer results to distinct files and concurrent jobs. For wired 1080p60 at up to 5 ms RTT target p95 input-to-photon within
 80 ms. These are proposed gates.
